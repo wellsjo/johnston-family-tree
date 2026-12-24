@@ -1,872 +1,3288 @@
 {
-  "title": "Johnston family tree",
-  "dedication": "For Mom and Dad, Christmas 2026",
-  "root": "wells",
-  "families": {
-    "label": "Mom’s parents",
-    "default": "both",
-    "options": [
-      {
-        "id": "both",
-        "label": "Both"
-      },
-      {
-        "id": "birth",
-        "label": "Birth family"
-      },
-      {
-        "id": "adoptive",
-        "label": "Adoptive family"
-      }
-    ]
+ "title": "Johnston family tree",
+ "dedication": "For Mom and Dad, Christmas 2026",
+ "root": "wells",
+ "families": {
+  "label": "Mom’s parents",
+  "default": "both",
+  "options": [
+   {
+    "id": "both",
+    "label": "Both"
+   },
+   {
+    "id": "birth",
+    "label": "Birth family"
+   },
+   {
+    "id": "adoptive",
+    "label": "Adoptive family"
+   }
+  ]
+ },
+ "chart": {
+  "layout": "fan",
+  "layouts": [
+   {
+    "id": "fan",
+    "label": "Fan"
+   },
+   {
+    "id": "tree",
+    "label": "Tree"
+   },
+   {
+    "id": "timeline",
+    "label": "Timeline"
+   }
+  ]
+ },
+ "backdrop": {
+  "image": "forest.jpg",
+  "show": true
+ },
+ "people": [
+  {
+   "id": "wells",
+   "name": "Wells Johnston",
+   "sex": "m",
+   "living": true,
+   "father": "bill",
+   "mother": "vickie"
   },
-  "chart": {
-    "layout": "fan",
-    "layouts": [
-      {
-        "id": "fan",
-        "label": "Fan"
-      },
-      {
-        "id": "tree",
-        "label": "Tree"
-      },
-      {
-        "id": "timeline",
-        "label": "Timeline"
-      }
-    ]
+  {
+   "id": "bill",
+   "name": "Bill Johnston",
+   "sex": "m",
+   "living": true,
+   "father": "george-jr",
+   "mother": "cynthia"
   },
-  "backdrop": {
-    "image": "forest.jpg",
-    "show": true
-  },
-  "people": [
-    {
-      "id": "wells",
-      "name": "Wells Johnston",
-      "sex": "m",
-      "living": true,
-      "father": "bill",
-      "mother": "vickie"
-    },
-    {
-      "id": "bill",
-      "name": "Bill Johnston",
-      "sex": "m",
-      "living": true,
-      "father": "george-jr",
-      "mother": "cynthia"
-    },
-    {
-      "id": "vickie",
-      "name": "Vickie Johnston",
-      "sex": "f",
-      "living": true,
-      "parentSets": [
-        {
-          "family": "birth",
-          "label": "Birth",
-          "father": "templeman-1926",
-          "mother": "alyce"
-        },
-        {
-          "family": "adoptive",
-          "label": "Adoptive",
-          "father": "jack-eidell",
-          "mother": "barbara-eidell"
-        }
-      ]
-    },
-    {
-      "id": "george-jr",
-      "name": "George Sim Johnston Jr.",
-      "sex": "m",
-      "years": "1924–1991",
-      "place": "Born Memphis, Tennessee. Died New York.",
-      "note": "Yale 1948. Led the investment firm Scudder, Stevens & Clark.",
-      "link": "record",
-      "father": "george-sr",
-      "mother": "marguerite"
-    },
-    {
-      "id": "cynthia",
-      "name": "Cynthia Cogswell",
-      "sex": "f",
-      "years": "1930–2021",
-      "place": "Born New York City. Died West Palm Beach, Florida.",
-      "note": "Married 1951. Buried Southampton, New York.",
-      "link": "record",
-      "father": "wf-cogswell",
-      "mother": "estelle"
-    },
-    {
-      "id": "george-sr",
-      "name": "George Sim Johnston Sr.",
-      "sex": "m",
-      "years": "1893–1971",
-      "place": "Memphis, Tennessee",
-      "link": "record",
-      "father": "henry-bascom",
-      "mother": "mattie",
-      "note": "Listed with Marguerite Aden in the index of The Gentle Johnstons and Their Kin (1966), page 337. Married in Shelby County, 1915."
-    },
-    {
-      "id": "marguerite",
-      "name": "Marguerite Aden",
-      "sex": "f",
-      "years": "1897–1988",
-      "place": "Memphis, Tennessee",
-      "link": "record",
-      "father": "percy-aden",
-      "mother": "may-irion"
-    },
-    {
-      "id": "henry-bascom",
-      "name": "Rev. Henry Bascom Johnston",
-      "sex": "m",
-      "years": "1860–1922",
-      "place": "Born near Ripley, Tennessee. Died Ripley.",
-      "link": "record",
-      "father": "rev-george",
-      "mother": "elizabeth-lindsay",
-      "note": "Methodist minister in the Memphis Conference. Married Mattie Erwin, 1886."
-    },
-    {
-      "id": "mattie",
-      "name": "Mattie Erwin",
-      "sex": "f",
-      "years": "1861–1925",
-      "place": "Tennessee. Buried Ripley.",
-      "note": "Married 1886.",
-      "link": "record",
-      "father": "alexander-p-erwin",
-      "mother": "elizabeth-moody"
-    },
-    {
-      "id": "rev-george",
-      "name": "Rev. George Johnston",
-      "sex": "m",
-      "years": "1821–1904",
-      "place": "Born Alamance, North Carolina. Died Ripley, Tennessee.",
-      "link": "record",
-      "father": "george-1792",
-      "mother": "jennet",
-      "note": "Cabinet-maker, county clerk and Methodist minister. Moved to Tennessee in 1848."
-    },
-    {
-      "id": "elizabeth-lindsay",
-      "name": "Elizabeth Lindsay",
-      "sex": "f",
-      "years": "1819–1878",
-      "place": "Born Alamance, North Carolina. Died Ripley, Tennessee.",
-      "note": "Married 1841.",
-      "link": "record",
-      "father": "arthur-lindsay"
-    },
-    {
-      "id": "george-1792",
-      "name": "George Johnston",
-      "sex": "m",
-      "years": "1792–1827",
-      "place": "Orange County, North Carolina",
-      "note": "Buried at Hawfields Presbyterian Church, Mebane. Married Jane Thompson, 1816.",
-      "link": "record",
-      "father": "james-johnston",
-      "mother": "margaret-craig"
-    },
-    {
-      "id": "jennet",
-      "name": "Jane “Jennet” Thompson",
-      "sex": "f",
-      "years": "1798–1882",
-      "place": "Born Orange County, North Carolina. Died Saline County, Arkansas.",
-      "note": "Married 1816.",
-      "link": "record",
-      "father": "john-thompson",
-      "mother": "margaret-anderson"
-    },
-    {
-      "id": "john-thompson",
-      "name": "John “the Miller” Thompson",
-      "sex": "m",
-      "place": "North Carolina",
-      "link": "lead"
-    },
-    {
-      "id": "margaret-anderson",
-      "name": "Margaret Jane “Jennett” Anderson",
-      "sex": "f",
-      "link": "lead"
-    },
-    {
-      "id": "alexander-p-erwin",
-      "name": "Alexander P. Erwin",
-      "sex": "m",
-      "years": "1820–1866",
-      "place": "Born Lewis County, Tennessee. Died Henry County.",
-      "link": "lead",
-      "father": "theodorick",
-      "mother": "lucy-parrish"
-    },
-    {
-      "id": "elizabeth-moody",
-      "name": "Elizabeth Ann Moody",
-      "sex": "f",
-      "years": "1835–1906",
-      "link": "lead"
-    },
-    {
-      "id": "theodorick",
-      "name": "Theodorick Webb Erwin",
-      "sex": "m",
-      "years": "1800–1872",
-      "place": "Born South Carolina. Died Hickman County, Tennessee.",
-      "link": "lead",
-      "father": "alexander-samuel",
-      "mother": "priscilla-webb"
-    },
-    {
-      "id": "lucy-parrish",
-      "name": "Lucy S. Parrish",
-      "sex": "f",
-      "years": "1799–1836",
-      "note": "Married 1820.",
-      "link": "lead"
-    },
-    {
-      "id": "alexander-samuel",
-      "name": "Alexander Samuel Erwin",
-      "sex": "m",
-      "years": "1774–1843",
-      "place": "Born Mecklenburg County, North Carolina. Died Maury County, Tennessee.",
-      "note": "Fought in the War of 1812.",
-      "link": "lead",
-      "father": "nathaniel-erwin",
-      "mother": "leah-julian"
-    },
-    {
-      "id": "priscilla-webb",
-      "name": "Priscilla E. Webb",
-      "sex": "f",
-      "years": "1777–1862",
-      "place": "Married in York County, South Carolina, 1798. Died Hickman County, Tennessee.",
-      "link": "lead",
-      "father": "theodoric-webb"
-    },
-    {
-      "id": "nathaniel-erwin",
-      "name": "Nathaniel Erwin Sr.",
-      "sex": "m",
-      "link": "lead"
-    },
-    {
-      "id": "leah-julian",
-      "name": "Leah Julian",
-      "sex": "f",
-      "link": "lead"
-    },
-    {
-      "id": "theodoric-webb",
-      "name": "Theodoric Webb",
-      "sex": "m",
-      "note": "Revolutionary War soldier.",
-      "link": "lead"
-    },
-    {
-      "id": "wf-cogswell",
-      "name": "William Francis Cogswell",
-      "sex": "m",
-      "years": "1891–1963",
-      "place": "Born Rochester, New York. Died Southampton.",
-      "link": "record",
-      "father": "wn-cogswell",
-      "mother": "anna-gaffney",
-      "note": "Harvard class of 1913."
-    },
-    {
-      "id": "estelle",
-      "name": "Estelle O’Brien",
-      "sex": "f",
-      "years": "1892–1972",
-      "place": "New York",
-      "note": "Married 15 October 1925, Manhattan.",
-      "link": "record",
-      "father": "morgan-obrien",
-      "mother": "rose-obrien"
-    },
-    {
-      "id": "wn-cogswell",
-      "name": "William Nathaniel Cogswell",
-      "sex": "m",
-      "years": "1857–1913",
-      "place": "Rochester, New York",
-      "link": "record",
-      "father": "wf-cogswell-1824",
-      "mother": "martha-breck"
-    },
-    {
-      "id": "anna-gaffney",
-      "name": "Anna Gaffney",
-      "sex": "f",
-      "link": "record",
-      "years": "1867–1934",
-      "note": "Dates from an index entry, still to check."
-    },
-    {
-      "id": "morgan-obrien",
-      "name": "Morgan Joseph O’Brien",
-      "sex": "m",
-      "place": "New York City",
-      "link": "record",
-      "years": "1852–1937",
-      "note": "New York judge. Married Rose Crimmins, 5 February 1880.",
-      "father": "morgan-obrien-sr",
-      "mother": "mary-burke"
-    },
-    {
-      "id": "rose-obrien",
-      "name": "Rose Mary Crimmins",
-      "sex": "f",
-      "link": "record",
-      "years": "1856–1940",
-      "place": "New York",
-      "father": "thomas-crimmins",
-      "mother": "johanna-okeefe"
-    },
-    {
-      "id": "templeman-1926",
-      "name": "William Templeman",
-      "sex": "m",
-      "years": "born 1926",
-      "place": "Chicago and Medinah, Illinois",
-      "note": "Loyola Academy 1944, then Northwestern. Ran the family firm, Premier Electric.",
-      "link": "record",
-      "father": "wj-templeman",
-      "mother": "elizabeth-skirpan"
-    },
-    {
-      "id": "alyce",
-      "name": "Alyce Templeman",
-      "sex": "f",
-      "years": "born 1926",
-      "place": "Illinois",
-      "note": "Bookkeeper. Married 21 July 1951, East Alton, Illinois. Maiden name not found yet.",
-      "link": "record"
-    },
-    {
-      "id": "wj-templeman",
-      "name": "William James Templeman",
-      "sex": "m",
-      "place": "Chicago, Illinois",
-      "note": "Ran Premier Electric in Chicago, founded 1902.",
-      "link": "record",
-      "years": "died about 1946"
-    },
-    {
-      "id": "elizabeth-skirpan",
-      "name": "Elizabeth Skirpan",
-      "sex": "f",
-      "place": "Chicago, Illinois",
-      "link": "record"
-    },
-    {
-      "id": "jack-eidell",
-      "name": "John Gerald “Jack” Eidell",
-      "sex": "m",
-      "link": "record",
-      "years": "1916–1993",
-      "place": "Nashville, Tennessee, then San Francisco and Menlo Park, California",
-      "note": "Georgetown 1938, Harvard Business School 1947. Stockbroker.",
-      "father": "ga-eidell",
-      "mother": "mamie-wessel"
-    },
-    {
-      "id": "barbara-eidell",
-      "name": "Barbara Eidell",
-      "sex": "f",
-      "years": "1920–2001",
-      "link": "record",
-      "place": "Born New Orleans. Died Menlo Park, California.",
-      "note": "Navy WAVES officer for five years. Her maiden name has not been found."
-    },
-    {
-      "id": "wf-cogswell-1824",
-      "name": "William Francis Cogswell",
-      "sex": "m",
-      "years": "born 1824",
-      "place": "Born Perinton, New York. Lived in Rochester.",
-      "note": "Lawyer. Married Martha Breck, 1 October 1851.",
-      "link": "record",
-      "father": "capt-william-cogswell",
-      "mother": "mary-dudley"
-    },
-    {
-      "id": "martha-breck",
-      "name": "Martha Breck",
-      "sex": "f",
-      "years": "1828–1881",
-      "place": "Born Newport, New Hampshire. Died Rochester, New York.",
-      "link": "record",
-      "father": "james-breck",
-      "mother": "martha-burr"
-    },
-    {
-      "id": "capt-william-cogswell",
-      "name": "Capt. William Cogswell",
-      "sex": "m",
-      "years": "1784–1853",
-      "place": "Born Gilmanton, New Hampshire. Died Rochester, New York.",
-      "note": "Married Mary Dudley, 1815.",
-      "link": "record",
-      "father": "thomas-cogswell",
-      "mother": "ruth-badger"
-    },
-    {
-      "id": "mary-dudley",
-      "name": "Mary Dudley",
-      "sex": "f",
-      "link": "record"
-    },
-    {
-      "id": "thomas-cogswell",
-      "name": "Hon. Thomas Cogswell",
-      "sex": "m",
-      "years": "1746–1810",
-      "place": "Born Haverhill, Massachusetts.",
-      "note": "Married Ruth Badger, 1770.",
-      "link": "record",
-      "father": "nathaniel-cogswell",
-      "mother": "judith-badger"
-    },
-    {
-      "id": "ruth-badger",
-      "name": "Ruth Badger",
-      "sex": "f",
-      "link": "record"
-    },
-    {
-      "id": "nathaniel-cogswell",
-      "name": "Nathaniel Cogswell",
-      "sex": "m",
-      "years": "1707–1783",
-      "place": "Born Chebacco parish, Ipswich, Massachusetts.",
-      "note": "Married Judith Badger, 1740.",
-      "link": "record",
-      "father": "lt-john-cogswell",
-      "mother": "hannah-goodhue"
-    },
-    {
-      "id": "judith-badger",
-      "name": "Judith Badger",
-      "sex": "f",
-      "link": "record"
-    },
-    {
-      "id": "lt-john-cogswell",
-      "name": "Lt. John Cogswell",
-      "sex": "m",
-      "years": "1665–1710",
-      "place": "Chebacco parish, Ipswich, Massachusetts",
-      "link": "record",
-      "father": "william-cogswell-1619",
-      "mother": "susanna-hawkes"
-    },
-    {
-      "id": "hannah-goodhue",
-      "name": "Hannah Goodhue",
-      "sex": "f",
-      "link": "record"
-    },
-    {
-      "id": "william-cogswell-1619",
-      "name": "William Cogswell",
-      "sex": "m",
-      "years": "1619–1700",
-      "place": "Born Westbury Leigh, Wiltshire, England. Died Chebacco, Massachusetts.",
-      "note": "Married Susanna Hawkes, 1649.",
-      "link": "record",
-      "father": "john-cogswell-1592",
-      "mother": "elizabeth-thompson"
-    },
-    {
-      "id": "susanna-hawkes",
-      "name": "Susanna Hawkes",
-      "sex": "f",
-      "link": "record"
-    },
-    {
-      "id": "john-cogswell-1592",
-      "name": "John Cogswell",
-      "sex": "m",
-      "years": "1592–1669",
-      "place": "Baptised Westbury Leigh, Wiltshire, England. Died Ipswich, Massachusetts.",
-      "note": "Sailed to New England on the Angel Gabriel in 1635, which was wrecked off Maine. Married Elizabeth Thompson, 1615.",
-      "link": "record",
-      "father": "edward-cogswell",
-      "mother": "alice-cogswell"
-    },
-    {
-      "id": "elizabeth-thompson",
-      "name": "Elizabeth Thompson",
-      "sex": "f",
-      "place": "England",
-      "link": "record"
-    },
-    {
-      "id": "edward-cogswell",
-      "name": "Edward Cogswell",
-      "sex": "m",
-      "place": "Westbury Leigh, Wiltshire, England",
-      "link": "record"
-    },
-    {
-      "id": "alice-cogswell",
-      "name": "Alice Cogswell",
-      "sex": "f",
-      "place": "England",
-      "link": "record"
-    },
-    {
-      "id": "james-breck",
-      "name": "James Breck",
-      "sex": "m",
-      "years": "1780–1871",
-      "place": "Born Boston. Moved to Rochester, New York, in 1840.",
-      "note": "Married Martha Burr, 1811.",
-      "link": "record",
-      "father": "william-breck",
-      "mother": "margaret-thomas"
-    },
-    {
-      "id": "martha-burr",
-      "name": "Martha Burr",
-      "sex": "f",
-      "link": "record"
-    },
-    {
-      "id": "william-breck",
-      "name": "William Breck",
-      "sex": "m",
-      "years": "1745–1819",
-      "place": "Born Boston. Died Claremont, New Hampshire.",
-      "link": "record",
-      "father": "john-breck-1705"
-    },
-    {
-      "id": "margaret-thomas",
-      "name": "Margaret Thomas",
-      "sex": "f",
-      "link": "record"
-    },
-    {
-      "id": "john-breck-1705",
-      "name": "John Breck",
-      "sex": "m",
-      "years": "1705–1761",
-      "place": "Boston, Massachusetts",
-      "link": "record",
-      "father": "john-breck-1680",
-      "mother": "ann-patteshall"
-    },
-    {
-      "id": "john-breck-1680",
-      "name": "John Breck",
-      "sex": "m",
-      "years": "1680–1713",
-      "place": "Massachusetts",
-      "link": "record",
-      "father": "capt-john-breck"
-    },
-    {
-      "id": "ann-patteshall",
-      "name": "Ann Patteshall",
-      "sex": "f",
-      "link": "record"
-    },
-    {
-      "id": "capt-john-breck",
-      "name": "Capt. John Breck",
-      "sex": "m",
-      "years": "1651–1691",
-      "place": "Dorchester, Massachusetts",
-      "link": "record",
-      "father": "edward-breck"
-    },
-    {
-      "id": "edward-breck",
-      "name": "Edward Breck",
-      "sex": "m",
-      "years": "born about 1595",
-      "place": "Probably born in Lancashire, England. Settled in Dorchester, Massachusetts.",
-      "link": "record"
-    },
-    {
-      "id": "morgan-obrien-sr",
-      "name": "Morgan O’Brien",
-      "sex": "m",
-      "years": "1820–1871",
-      "place": "Born in Ireland. Merchant in New York.",
-      "link": "lead"
-    },
-    {
-      "id": "mary-burke",
-      "name": "Mary Ann Burke",
-      "sex": "f",
-      "place": "Born in Ireland",
-      "link": "lead"
-    },
-    {
-      "id": "thomas-crimmins",
-      "name": "Thomas Crimmins",
-      "sex": "m",
-      "years": "about 1812–1901",
-      "place": "Born in Ireland. Contractor in New York.",
-      "link": "lead"
-    },
-    {
-      "id": "johanna-okeefe",
-      "name": "Johanna O’Keefe",
-      "sex": "f",
-      "link": "lead"
-    },
-    {
-      "id": "percy-aden",
-      "name": "Percy A. Aden",
-      "sex": "m",
-      "years": "1872–1943",
-      "place": "Born Paris, Tennessee. Died Memphis.",
-      "note": "Railroad conductor. Matched through his death certificate, signed by “Mrs. George S. Johnston”.",
-      "father": "bennett-aden",
-      "mother": "mary-yowell",
-      "link": "lead"
-    },
-    {
-      "id": "may-irion",
-      "name": "May Irion",
-      "sex": "f",
-      "years": "1874–1957",
-      "place": "Memphis, Tennessee",
-      "note": "Matched by address: she died at the Johnston home on Avalon Street.",
-      "father": "john-irion",
-      "mother": "elizabeth-walters",
-      "link": "lead"
-    },
-    {
-      "id": "bennett-aden",
-      "name": "Bennett S. Aden",
-      "sex": "m",
-      "link": "record"
-    },
-    {
-      "id": "mary-yowell",
-      "name": "Mary Yowell",
-      "sex": "f",
-      "link": "record"
-    },
-    {
-      "id": "john-irion",
-      "name": "Dr. John I. Irion",
-      "sex": "m",
-      "link": "record"
-    },
-    {
-      "id": "elizabeth-walters",
-      "name": "Elizabeth Walters",
-      "sex": "f",
-      "link": "record"
-    },
-    {
-      "id": "arthur-lindsay",
-      "name": "Arthur Lindsay",
-      "sex": "m",
-      "note": "Also spelled Lindsley.",
-      "link": "record"
-    },
-    {
-      "id": "james-johnston",
-      "name": "James Johnston",
-      "sex": "m",
-      "years": "born 1765",
-      "place": "Orange County, North Carolina",
-      "note": "Married Margaret Craig, 1788.",
-      "father": "george-ii",
-      "mother": "catherine-mcneil",
-      "link": "record"
-    },
-    {
-      "id": "margaret-craig",
-      "name": "Margaret Craig",
-      "sex": "f",
-      "years": "born 1769",
-      "father": "david-craig",
-      "mother": "eleanor-johnston",
-      "link": "record"
-    },
-    {
-      "id": "david-craig",
-      "name": "David Craig",
-      "sex": "m",
-      "link": "record"
-    },
-    {
-      "id": "eleanor-johnston",
-      "name": "Eleanor Johnston",
-      "sex": "f",
-      "link": "record"
-    },
-    {
-      "id": "george-ii",
-      "name": "George Johnston",
-      "sex": "m",
-      "years": "born 1730s",
-      "place": "Orange County, North Carolina",
-      "note": "Still living in 1790.",
-      "father": "george-i",
-      "link": "record"
-    },
-    {
-      "id": "catherine-mcneil",
-      "name": "Catherine McNeil",
-      "sex": "f",
-      "link": "record"
-    },
-    {
-      "id": "george-i",
-      "name": "George Johnston",
-      "sex": "m",
-      "years": "died 1762",
-      "place": "Hawfields, Orange County, North Carolina",
-      "note": "Came from Ulster by way of Pennsylvania, about 1740. His wife’s name is not certain.",
-      "link": "record"
-    },
-    {
-      "id": "ga-eidell",
-      "name": "Gerald Anthony Eidell",
-      "sex": "m",
-      "years": "1881–1950",
-      "place": "Nashville, Tennessee",
-      "note": "Matched through a Nashville obituary that names a nephew Eidell in San Francisco.",
-      "father": "michael-eidell",
-      "mother": "anna-metz",
-      "link": "lead"
-    },
-    {
-      "id": "mamie-wessel",
-      "name": "Margaret “Mamie” Wessel",
-      "sex": "f",
-      "years": "1873–1965",
-      "place": "Donelson, Tennessee",
-      "note": "Married 1914. Her dates need checking.",
-      "link": "lead"
-    },
-    {
-      "id": "michael-eidell",
-      "name": "Michael Eidell",
-      "sex": "m",
-      "years": "1847–1925",
-      "place": "Born Germany. Died the Bronx, New York.",
-      "link": "lead"
-    },
-    {
-      "id": "anna-metz",
-      "name": "Anna Metz",
-      "sex": "f",
-      "link": "lead"
+  {
+   "id": "vickie",
+   "name": "Vickie Johnston",
+   "sex": "f",
+   "living": true,
+   "parentSets": [
+    {
+     "family": "birth",
+     "label": "Birth",
+     "father": "templeman-1926",
+     "mother": "alyce"
+    },
+    {
+     "family": "adoptive",
+     "label": "Adoptive",
+     "father": "jack-eidell",
+     "mother": "barbara-eidell"
     }
-  ],
-  "about": {
-    "howToRead": "Wells is in the middle of the fan, and each ring out is one generation older. Colour shows the branch of the family. A solid outline means the link comes from family emails, an obituary, a record or a published genealogy. A dashed one comes from a volunteer-compiled tree or an indirect match and still needs checking. In the tree and timeline, squares are men and circles are women, and the heavier line follows the Johnston name. Living people are shown by name only. On the timeline, people with no known birth year are placed by generation and drawn in grey.",
-    "gentleJohnstons": "Three books share this title. Yours is Henry Poellnitz Johnston’s “The Gentle Johnstons and Their Kin” (1966): its index lists George Sim Johnston and Marguerite Aden on page 337, and it carries the line back to George Johnston, who died at Hawfields, North Carolina, in 1762. This was checked from the index and short excerpts only, so page 337 itself is still worth reading.",
-    "stillToFind": [
-      "Alyce Templeman’s maiden name and parents. Her children would know.",
-      "The parents of William James Templeman and Elizabeth Skirpan.",
-      "Barbara Eidell’s maiden name, and a record tying Jack Eidell to Gerald and Mamie Eidell of Nashville.",
-      "Anna Gaffney’s parents in Rochester.",
-      "Where in Ireland the O’Briens and Crimminses came from.",
-      "The wife of the first George Johnston (died 1762), and where in Ulster the family came from.",
-      "Records to confirm each dashed link, starting with Marguerite Aden’s parents."
-    ],
-    "sources": [
-      {
-        "label": "Family emails, October 2018"
-      },
-      {
-        "label": "Cynthia Cogswell Johnston Eaton, Find a Grave",
-        "url": "https://www.findagrave.com/memorial/222563575/cynthia-johnston_eaton"
-      },
-      {
-        "label": "Cynthia Johnston Eaton obituary, Southampton Press",
-        "url": "https://www.27east.com/southampton-press/obituaries/article_5f72b5db-09d8-553d-b744-0647a2514ae8.html"
-      },
-      {
-        "label": "George Sim Johnston Jr., Find a Grave",
-        "url": "https://www.findagrave.com/memorial/286673336/george_sim-johnston"
-      },
-      {
-        "label": "George Sim Johnston obituary, New York Times, 1991",
-        "url": "https://www.nytimes.com/1991/02/14/obituaries/george-sim-johnston-dies-at-66-president-of-investment-concern.html"
-      },
-      {
-        "label": "William Francis Cogswell, Find a Grave",
-        "url": "https://www.findagrave.com/memorial/190133154/william-francis-cogswell"
-      },
-      {
-        "label": "Elizabeth “Bettye” Gray (née Templeman) obituary",
-        "url": "https://www.dignitymemorial.com/obituaries/catonsville-md/elizabeth-gray-9974223"
-      },
-      {
-        "label": "Premier Electric company history",
-        "url": "https://www.premiercorp.net/history/"
-      },
-      {
-        "label": "The Gentle Johnstons and Their Kin, Google Books",
-        "url": "https://books.google.com/books/about/The_gentle_Johnstons_and_their_kin_Bond.html?id=YxYZAQAAMAAJ"
-      },
-      {
-        "label": "E. O. Jameson, The Cogswells in America (1884)",
-        "url": "https://archive.org/details/cogswellsinameri00jame"
-      },
-      {
-        "label": "Harvard College Class of 1913, class report",
-        "url": "https://archive.org/details/n02reportclass1913harvuoft"
-      },
-      {
-        "label": "Genealogy of the Breck Family (1889)",
-        "url": "https://archive.org/details/genealogyofbreck00brec"
-      },
-      {
-        "label": "Morgan J. O’Brien, Historical Society of the New York Courts",
-        "url": "https://history.nycourts.gov/biography/morgan-j-obrien/"
-      },
-      {
-        "label": "Morgan J. O’Brien, Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Morgan_J._O%27Brien"
-      },
-      {
-        "label": "Shelby County, Tennessee, Register of Deeds: marriage and death records",
-        "url": "https://search.register.shelby.tn.us/"
-      },
-      {
-        "label": "Goodspeed’s Lauderdale County biographies (1886)",
-        "url": "http://genealogytrails.com/tenn/lauderdale/bios2.html"
-      },
-      {
-        "label": "Jack Templeman obituary, Patch (2018)",
-        "url": "https://patch.com/illinois/lakeforest/obituary-jack-templeman-86"
-      },
-      {
-        "label": "San Rafael Daily Independent Journal, 27 January 1956",
-        "url": "https://archive.org/details/san-rafael-daily-independent-journal-1956-01-27"
-      },
-      {
-        "label": "Harvard Business School yearbook, 1947",
-        "url": "https://archive.org/details/harvardbusiness1947harv"
-      },
-      {
-        "label": "History Through Homes: Wesdel, Donelson",
-        "url": "https://www.historythroughhomes.com/post/judge-edward-east-home-wesdel"
-      }
-    ]
+   ]
+  },
+  {
+   "id": "george-jr",
+   "name": "George Sim Johnston Jr.",
+   "sex": "m",
+   "years": "1924–1991",
+   "place": "Born Memphis, Tennessee. Died New York.",
+   "link": "record",
+   "father": "george-sr",
+   "mother": "marguerite",
+   "bio": "George Sim Johnston Jr. married Cynthia Cogswell in the early 1950s, as he was being called to serve in the Korean War, and they were married for about 40 years. He had a career in investment management at Scudder, Stevens & Clark in New York. He was president and a director of Scudder Special Fund in 1979, and by 1989, aged 64, he was chairman, president and managing director of Scudder, Stevens & Clark, Inc. and chairman of several of its funds. A Yale class book and Who’s Who are reported to say he was born in Memphis on 30 November 1924, attended Central High School there, graduated from Yale in 1948 (B.S., economics), studied at New York University from 1949 to 1951 and married on 23 February 1951; those pages are still to be checked.",
+   "journey": [
+    {
+     "place": "Memphis, Tennessee",
+     "what": "Born 30 November (reported, still to check)",
+     "year": "1924"
+    },
+    {
+     "place": "New Haven, Connecticut",
+     "what": "Graduated from Yale (reported, still to check)",
+     "year": "1948"
+    },
+    {
+     "place": "New York, New York",
+     "what": "Postgraduate study at New York University, 1949 to 1951 (reported, still to check)",
+     "year": "1949"
+    },
+    {
+     "place": "Southampton, New York",
+     "what": "Listed with his wife in the Summer Social Register at Southampton",
+     "year": "1955"
+    },
+    {
+     "place": "New York, New York",
+     "what": "President and director of Scudder Special Fund; Scudder offices at 345 Park Avenue",
+     "year": "1979"
+    },
+    {
+     "place": "New York, New York",
+     "what": "Chairman, president and managing director of Scudder, Stevens & Clark, Inc.; chairman of the Korea Fund",
+     "year": "1989"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Southampton Press obituary of Cynthia Johnston Eaton",
+     "url": "https://www.27east.com/southampton-press/obituaries/article_5f72b5db-09d8-553d-b744-0647a2514ae8.html"
+    },
+    {
+     "label": "Scudder Special Fund report, 1979",
+     "url": "https://archive.org/details/micro_IA41159633_0111"
+    },
+    {
+     "label": "Korea Fund proxy statement, 1989",
+     "url": "https://archive.org/details/micro_IA41159625_0163"
+    },
+    {
+     "label": "Social Register, Summer 1955",
+     "url": "https://archive.org/details/socialregistersu00soci_1"
+    },
+    {
+     "label": "1948 Class Book, Yale (lending-restricted; search excerpt only, not re-verified)",
+     "url": "https://archive.org/details/1948classbookyal0000unse"
+    },
+    {
+     "label": "Who's Who in America 1988-1989 (lending-restricted; search excerpt only, not re-verified)",
+     "url": "https://archive.org/details/whoswhoinamerica0001unse_k8m2_45ed"
+    },
+    {
+     "label": "Who's Who in America 1980/1981 (lending-restricted; search excerpt only, not re-verified)",
+     "url": "https://archive.org/details/whoswhoinamerica0001unse_j4a4"
+    }
+   ],
+   "tagline": "Investment manager · New York"
+  },
+  {
+   "id": "cynthia",
+   "name": "Cynthia Cogswell",
+   "sex": "f",
+   "years": "1930–2021",
+   "place": "Born New York City. Died West Palm Beach, Florida.",
+   "note": "Buried in Southampton, New York.",
+   "link": "record",
+   "father": "wf-cogswell",
+   "mother": "estelle",
+   "bio": "Cynthia Cogswell was born in New York City on 30 April 1930, to William and Estelle Cogswell, and graduated from the Chapin School. She married George Sim Johnston Jr. at 20 and early in the marriage was a successful fashion model. In her forties she earned a master’s degree in psychology and social work from Fordham and counseled underprivileged and incarcerated women with Wildcat. She served on the boards of the Society for the Prevention of Cruelty to Children, the New York Orthopaedic Hospital and Southampton Hospital, and was president of the Orthopaedic Hospital’s Women’s Auxiliary in 1971-72. She married Frederick Eaton in 2005 (he died in 2019), and she died in West Palm Beach, Florida, on 7 February 2021.",
+   "journey": [
+    {
+     "place": "New York, New York",
+     "what": "Born 30 April",
+     "year": "1930"
+    },
+    {
+     "place": "New York, New York",
+     "what": "Child at 161 East 74th Street",
+     "year": "1935"
+    },
+    {
+     "place": "Southampton, New York",
+     "what": "Family also listed care of Justin O’Brien, Meadow Lane",
+     "year": "1935"
+    },
+    {
+     "place": "Southampton, New York",
+     "what": "Summer house ’Sandpiper’, Gin Lane",
+     "year": "1958"
+    },
+    {
+     "place": "West Palm Beach, Florida",
+     "what": "Died 7 February",
+     "year": "2021"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Southampton Press obituary",
+     "url": "https://www.27east.com/southampton-press/obituaries/article_5f72b5db-09d8-553d-b744-0647a2514ae8.html"
+    },
+    {
+     "label": "Social Directory of the Hamptons, 1935",
+     "url": "https://archive.org/details/socialdirectoryo00lind"
+    },
+    {
+     "label": "Social Register, Summer 1958",
+     "url": "https://archive.org/details/socialregistersu00soci_3"
+    },
+    {
+     "label": "Columbia-Presbyterian Medical Center annual report, 1971-72: Mrs. George S. Johnston Jr., President, Women's Auxiliary of the New York Orthopaedic Hospital",
+     "url": "https://archive.org/details/combinedannualre00colu_3"
+    }
+   ],
+   "tagline": "Model, later a counselor · New York"
+  },
+  {
+   "id": "george-sr",
+   "name": "George Sim Johnston Sr.",
+   "sex": "m",
+   "years": "1893–1971",
+   "place": "Memphis, Tennessee",
+   "link": "record",
+   "father": "henry-bascom",
+   "mother": "mattie",
+   "note": "Listed with Marguerite Aden in the index of The Gentle Johnstons and Their Kin (1966), page 337.",
+   "bio": "George Sim Johnston Sr. was in business in Memphis. In April 1926 he was named general manager of the Linden Motor Company, a Hudson-Essex car dealership at 982 Linden Avenue, of which P. A. Aden was president. He married Marguerite Aden in Shelby County, Tennessee, in 1915.",
+   "journey": [
+    {
+     "place": "Shelby County, Tennessee",
+     "what": "Married Marguerite Aden",
+     "year": "1915"
+    },
+    {
+     "place": "Memphis, Tennessee",
+     "what": "Son George born here (reported, still to check)",
+     "year": "1924"
+    },
+    {
+     "place": "Memphis, Tennessee",
+     "what": "General manager of the Linden Motor Company, 982 Linden Avenue",
+     "year": "1926"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Automotive Daily News, 23 April 1926, 'Fourth Hudson-Essex dealer for Memphis'",
+     "url": "https://archive.org/details/sim_automotive-news_1926-04-23_2_167"
+    },
+    {
+     "label": "1948 Class Book, Yale (lending-restricted; search excerpt only, not re-verified)",
+     "url": "https://archive.org/details/1948classbookyal0000unse"
+    }
+   ],
+   "tagline": "Car dealer · Memphis"
+  },
+  {
+   "id": "marguerite",
+   "name": "Marguerite Aden",
+   "sex": "f",
+   "years": "1897–1988",
+   "place": "Memphis, Tennessee",
+   "link": "record",
+   "father": "percy-aden",
+   "mother": "may-irion",
+   "bio": "Marguerite Aden married George Sim Johnston in Shelby County, Tennessee, in 1915. Their son George is reported to have been born in Memphis in 1924.",
+   "journey": [
+    {
+     "place": "Shelby County, Tennessee",
+     "what": "Married George Sim Johnston",
+     "year": "1915"
+    },
+    {
+     "place": "Memphis, Tennessee",
+     "what": "Son George born (reported, still to check)",
+     "year": "1924"
+    }
+   ],
+   "sources": [
+    {
+     "label": "1948 Class Book, Yale (lending-restricted; search excerpt only, not re-verified)",
+     "url": "https://archive.org/details/1948classbookyal0000unse"
+    }
+   ],
+   "tagline": "Memphis, Tennessee"
+  },
+  {
+   "id": "henry-bascom",
+   "name": "Rev. Henry Bascom Johnston",
+   "sex": "m",
+   "years": "1860–1922",
+   "place": "Born near Ripley, Tennessee. Died Ripley.",
+   "link": "record",
+   "father": "rev-george",
+   "mother": "elizabeth-lindsay",
+   "bio": "Henry Bascom Johnston was born on July 6, 1860, in Lauderdale County, Tennessee, and was educated at McTyeire Institute, the Webb school at Culleoka and Vanderbilt University. He joined the Methodist Episcopal Church, South, in 1878 and the Memphis Conference in 1884, and received a D.D. degree in 1908. He served churches in Tennessee and Kentucky, including Hernando Street in Memphis, First Church in Jackson and Broadway in Paducah, and was several times a presiding elder, over a group of churches. By 1911 he had built seven churches, a district parsonage and two houses for retired preachers and preachers’ widows and orphans. He was pastor at Lexington, Tennessee, in 1922 and was buried in Ripley Cemetery that November, survived by his wife, two daughters (Mrs. Hamner Scott of Dyersburg and Miss Mattie Johnston) and two sons, George and Irwin, of Memphis.",
+   "journey": [
+    {
+     "place": "Lauderdale County, Tennessee",
+     "what": "Born",
+     "year": "1860"
+    },
+    {
+     "place": "McKenzie, Tennessee",
+     "what": "Studied at McTyeire Institute (years not given)"
+    },
+    {
+     "place": "Culleoka, Tennessee",
+     "what": "Studied at the Webb school (years not given)"
+    },
+    {
+     "place": "Nashville, Tennessee",
+     "what": "Studied at Vanderbilt University (years not given)"
+    },
+    {
+     "place": "Huntingdon, Tennessee",
+     "what": "Pastor, Huntingdon and Hollow Rock",
+     "year": "1886"
+    },
+    {
+     "place": "Fulton, Kentucky",
+     "what": "Pastor, Fulton and Water Valley (listed 1887 and 1888)",
+     "year": "1887"
+    },
+    {
+     "place": "Memphis, Tennessee",
+     "what": "Pastor, Hernando Street church (listed 1889 to 1892)",
+     "year": "1889"
+    },
+    {
+     "place": "Jackson, Tennessee",
+     "what": "Pastor, First Church (listed 1893 to 1895)",
+     "year": "1893"
+    },
+    {
+     "place": "Paducah, Kentucky",
+     "what": "Pastor, Broadway church (listed 1896 to 1898)",
+     "year": "1896"
+    },
+    {
+     "place": "Paducah, Kentucky",
+     "what": "Presiding elder, Paducah District (listed 1899 to 1902)",
+     "year": "1899"
+    },
+    {
+     "place": "Brownsville, Tennessee",
+     "what": "Pastor, Brownsville Station (listed 1903 to 1905)",
+     "year": "1903"
+    },
+    {
+     "place": "Union City, Tennessee",
+     "what": "Pastor, Union City Station",
+     "year": "1906"
+    },
+    {
+     "place": "Dyersburg, Tennessee",
+     "what": "Presiding elder, Dyersburg District (listed 1907 to 1910); also listed in 1907 as agent for the Superannuate Homes (houses for retired preachers)",
+     "year": "1907"
+    },
+    {
+     "place": "Jackson, Tennessee",
+     "what": "Presiding elder, Jackson District",
+     "year": "1911"
+    },
+    {
+     "place": "Memphis, Tennessee",
+     "what": "Presiding elder, Memphis District (listed 1912 and 1913)",
+     "year": "1912"
+    },
+    {
+     "place": "Brownsville, Tennessee",
+     "what": "Presiding elder, Brownsville District (listed 1914 to 1916)",
+     "year": "1914"
+    },
+    {
+     "place": "Paris, Tennessee",
+     "what": "Pastor, Paris Station (listed 1917 and 1918)",
+     "year": "1917"
+    },
+    {
+     "place": "Hickman, Kentucky",
+     "what": "Pastor, Hickman Station (listed 1919 and 1920)",
+     "year": "1919"
+    },
+    {
+     "place": "Lexington, Tennessee",
+     "what": "Pastor of the Southern Methodist church",
+     "year": "1922"
+    },
+    {
+     "place": "Ripley, Tennessee",
+     "what": "Buried in Ripley Cemetery (State Gazette, 17 November 1922)",
+     "year": "1922"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Who's Who in Tennessee (1911), Henry Bascom Johnston (transcription at Genealogy Trails)",
+     "url": "http://genealogytrails.com/tenn/lauderdale/bios2.html"
+    },
+    {
+     "label": "Who's Who in Tennessee (1911), TNGenWeb",
+     "url": "https://tngenweb.org/whos-who/johnston-henry-bascom/"
+    },
+    {
+     "label": "Minutes of the Annual Conferences, M.E. Church, South, yearly volumes 1886 to 1920 (change the year in the address)",
+     "url": "https://archive.org/details/27838123.1904.emory.edu"
+    },
+    {
+     "label": "State Gazette (Dyersburg), 17 November 1922, transcription archived at the Wayback Machine",
+     "url": "https://web.archive.org/web/20160323135358/http://tn-roots.com/tndyer/obits/johnshb.html"
+    },
+    {
+     "label": "Lexington Progress, 7 April 1922",
+     "url": "https://www.loc.gov/resource/sn89058168/1922-04-07/ed-1/?sp=2"
+    },
+    {
+     "label": "The States-Graphic (Brownsville), 28 January 1916",
+     "url": "https://www.loc.gov/resource/sn89058012/1916-01-28/ed-1/?sp=5"
+    },
+    {
+     "label": "Lexington Progress, 14 April 1922",
+     "url": "https://www.loc.gov/resource/sn89058168/1922-04-14/ed-1/?sp=3"
+    },
+    {
+     "label": "Lexington Progress, 26 May 1922",
+     "url": "https://www.loc.gov/resource/sn89058168/1922-05-26/ed-1/?sp=3"
+    }
+   ],
+   "tagline": "Methodist minister · West Tennessee"
+  },
+  {
+   "id": "mattie",
+   "name": "Mattie Erwin",
+   "sex": "f",
+   "years": "1861–1925",
+   "place": "Tennessee. Buried Ripley.",
+   "link": "record",
+   "father": "alexander-p-erwin",
+   "mother": "elizabeth-moody",
+   "bio": "Mattie Erwin married Henry Bascom Johnston, a Methodist minister, on December 2, 1886. In 1922 she was living with him at Lexington, Tennessee, where a newspaper noted a visit she made to Jackson with their daughter Martha. She outlived her husband, who was buried at Ripley in November 1922.",
+   "journey": [
+    {
+     "place": "Lexington, Tennessee",
+     "what": "Living here with her husband and family",
+     "year": "1922"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Who's Who in Tennessee (1911), Henry Bascom Johnston",
+     "url": "http://genealogytrails.com/tenn/lauderdale/bios2.html"
+    },
+    {
+     "label": "Lexington Progress, 14 April 1922",
+     "url": "https://www.loc.gov/resource/sn89058168/1922-04-14/ed-1/?sp=3"
+    },
+    {
+     "label": "State Gazette (Dyersburg), 17 November 1922, archived transcription",
+     "url": "https://web.archive.org/web/20160323135358/http://tn-roots.com/tndyer/obits/johnshb.html"
+    }
+   ],
+   "tagline": "Minister’s wife · West Tennessee"
+  },
+  {
+   "id": "rev-george",
+   "name": "Rev. George Johnston",
+   "sex": "m",
+   "years": "1821–1904",
+   "place": "Born Alamance, North Carolina. Died Ripley, Tennessee.",
+   "link": "record",
+   "father": "george-1792",
+   "mother": "jennet",
+   "bio": "George Johnston was born on March 2, 1821, in Orange (now Alamance) County, North Carolina, and spent his early life on a farm before training as a cabinet-maker, starting his own business in 1840. He moved to Tennessee in 1848, where he worked at his trade, farmed and taught school, and was Lauderdale County court clerk for ten years from 1860. He began preaching in 1845 in the Methodist Protestant Church, was recognized by the Memphis Conference of the Methodist Episcopal Church, South, in 1851 and ordained elder in 1856. He married Elizabeth Lindsley in 1841, with whom he had four sons and three daughters, and after her death married Mrs. Pauline J. Smith in 1879. In 1878 he opened a furniture store in Ripley, George Johnston & Co.",
+   "journey": [
+    {
+     "place": "Orange (now Alamance) County, North Carolina",
+     "what": "Born",
+     "year": "1821"
+    },
+    {
+     "place": "Orange County, North Carolina",
+     "what": "Married Elizabeth Lindsey or Lindsley (marriage bond dated 17 May 1841)",
+     "year": "1841"
+    },
+    {
+     "place": "Hardeman County, Tennessee",
+     "what": "Moved here",
+     "year": "1848"
+    },
+    {
+     "place": "Lauderdale County, Tennessee",
+     "what": "Moved here; worked as cabinet-maker, farmer and teacher",
+     "year": "1849"
+    },
+    {
+     "place": "Jackson, Tennessee",
+     "what": "Ordained elder at the annual conference (a visit, not a move)",
+     "year": "1856"
+    },
+    {
+     "place": "Lauderdale County, Tennessee",
+     "what": "Elected county court clerk",
+     "year": "1860"
+    },
+    {
+     "place": "Ripley, Tennessee",
+     "what": "Opened a furniture store",
+     "year": "1878"
+    },
+    {
+     "place": "Gibson County, Tennessee",
+     "what": "Married Mrs. Pauline J. Smith",
+     "year": "1879"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Goodspeed, Lauderdale County biographies (1886), TNGenWeb",
+     "url": "https://tngenweb.org/lauderdale/2022/01/10/johnston-rev-george/"
+    },
+    {
+     "label": "Goodspeed biographies, Genealogy Trails",
+     "url": "http://genealogytrails.com/tenn/lauderdale/bios2.html"
+    },
+    {
+     "label": "Orange County marriage records 1777-1868",
+     "url": "http://piedmontwanderings.blogspot.com/2021/10/orange-county-marriage-records-1777-1868.html"
+    }
+   ],
+   "tagline": "Cabinet-maker and minister · Ripley, Tenn."
+  },
+  {
+   "id": "elizabeth-lindsay",
+   "name": "Elizabeth Lindsay",
+   "sex": "f",
+   "years": "1819–1878",
+   "place": "Born Alamance, North Carolina. Died Ripley, Tennessee.",
+   "link": "record",
+   "father": "arthur-lindsay",
+   "bio": "Elizabeth, daughter of Arthur Lindsley, was born in 1819 and married George Johnston in Orange County, North Carolina (marriage bond dated May 17, 1841). They had four sons and three daughters and moved to Tennessee, settling in Lauderdale County in 1849. She was a member of the Methodist Church, South, and died in 1878.",
+   "journey": [
+    {
+     "place": "Orange County, North Carolina",
+     "what": "Married George Johnston (marriage bond dated 17 May 1841)",
+     "year": "1841"
+    },
+    {
+     "place": "Hardeman County, Tennessee",
+     "what": "Moved here with her husband",
+     "year": "1848"
+    },
+    {
+     "place": "Lauderdale County, Tennessee",
+     "what": "Moved here",
+     "year": "1849"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Goodspeed, Lauderdale County biographies (1886)",
+     "url": "https://tngenweb.org/lauderdale/2022/01/10/johnston-rev-george/"
+    },
+    {
+     "label": "Orange County marriage records 1777-1868",
+     "url": "http://piedmontwanderings.blogspot.com/2021/10/orange-county-marriage-records-1777-1868.html"
+    },
+    {
+     "label": "Who's Who in Tennessee (1911), spells her surname Lindsey",
+     "url": "http://genealogytrails.com/tenn/lauderdale/bios2.html"
+    }
+   ],
+   "tagline": "North Carolina, then Tennessee"
+  },
+  {
+   "id": "george-1792",
+   "name": "George Johnston",
+   "sex": "m",
+   "years": "1792–1827",
+   "place": "Orange County, North Carolina",
+   "link": "record",
+   "father": "james-johnston",
+   "mother": "margaret-craig",
+   "bio": "George Johnston was born in 1792 or 1793 in what was then Orange County, North Carolina, and lived on a farm there. He married Jane (Jennet) Thompson; her father’s will shows they were married by 30 September 1817. He died in 1827, and a Hawfields Presbyterian Church gravestone reading “G Johnston, 1792 - 28 Jul 1827” is probably his. His son George, born in 1821, became a cabinet-maker, county court clerk and Methodist minister in Tennessee.",
+   "journey": [
+    {
+     "place": "New Hope, North Carolina",
+     "what": "Born 18 November (compiled family page only)",
+     "year": "1792"
+    },
+    {
+     "place": "Orange County, North Carolina",
+     "what": "Married to Jane (Jennet) Thompson by 30 September, the date of her father’s will",
+     "year": "1817"
+    },
+    {
+     "place": "Orange County, North Carolina",
+     "what": "Died",
+     "year": "1827"
+    },
+    {
+     "place": "Hawfields Presbyterian Church, near Mebane, North Carolina",
+     "what": "Probably buried here (stone shows the initial G only)",
+     "year": "1827"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Goodspeed Lauderdale County biography of Rev. George Johnston",
+     "url": "http://mygenealogyhound.com/tennessee-biographies/tn-lauderdale-county-biographies/george-johnston-genealogy-lauderdale-county-tennessee-ripley-tn.html"
+    },
+    {
+     "label": "Cemetery Census, Hawfields Presbyterian Church",
+     "url": "https://cemeterycensus.com/nc/alam/cem006.htm"
+    },
+    {
+     "label": "Craig family compiled page",
+     "url": "https://www.oocities.org/heartland/meadows/9791/wmped.htm"
+    },
+    {
+     "label": "George Ely Russell collection (abstract of John Thompson's will)",
+     "url": "https://archive.org/details/geoelyrussellcoll53"
+    },
+    {
+     "label": "H. S. Turner, Church in the Old Fields (date of the church building)",
+     "url": "https://archive.org/details/churchintheoldfi00turn"
+    }
+   ],
+   "tagline": "Farmer · Orange County, N.C."
+  },
+  {
+   "id": "jennet",
+   "name": "Jane “Jennet” Thompson",
+   "sex": "f",
+   "years": "1798–1882",
+   "place": "Born Orange County, North Carolina. Died Saline County, Arkansas.",
+   "link": "record",
+   "father": "john-thompson",
+   "mother": "margaret-anderson",
+   "bio": "Jane (Jennet) Thompson was born in Orange County in 1797 or 1798, a daughter of John Thompson, a farmer, miller and legislator. She married George Johnston, had three sons and a daughter with him, and was widowed in 1827. She then married William Russell (a marriage bond is dated 4 January 1832; a biography says 1831) and had four more children. In 1848 the Russells travelled about two months by wagon to Saline County, Arkansas, where she lived until her death in 1882. A county biography says she was a Methodist and in old age could still read fine print without glasses.",
+   "journey": [
+    {
+     "place": "Orange County, North Carolina",
+     "what": "Born (another source says 1797)",
+     "year": "1798"
+    },
+    {
+     "place": "Orange County, North Carolina",
+     "what": "Already married to George Johnston when her father made his will",
+     "year": "1817"
+    },
+    {
+     "place": "Orange County, North Carolina",
+     "what": "Married William Russell (bond dated 4 January 1832, as Jane Johnston; the biography of her son George says 1831)",
+     "year": "1832"
+    },
+    {
+     "place": "Bryant Township, Saline County, Arkansas",
+     "what": "Moved here by wagon, about two months on the road",
+     "year": "1848"
+    },
+    {
+     "place": "Saline County, Arkansas",
+     "what": "Died",
+     "year": "1882"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Saline County biographies (Alexander Russell sketch)",
+     "url": "https://genealogytrails.com/ark/saline/biosnz.html"
+    },
+    {
+     "label": "Rev. George Johnston biography, TNGenWeb",
+     "url": "https://tngenweb.org/lauderdale/2022/01/10/johnston-rev-george/"
+    },
+    {
+     "label": "George Ely Russell collection (will abstract and Orange County marriage bonds)",
+     "url": "https://archive.org/details/geoelyrussellcoll53"
+    }
+   ],
+   "tagline": "North Carolina, then Arkansas by wagon"
+  },
+  {
+   "id": "john-thompson",
+   "name": "John “the Miller” Thompson",
+   "sex": "m",
+   "place": "Orange County, North Carolina",
+   "link": "record",
+   "bio": "John Thompson of Orange County was a farmer and miller who served several terms in the North Carolina legislature. His will, dated 30 September 1817 and proved in February court 1820, names his wife Jennet and a daughter Jennet, wife of George Johnston. It also names other children, among them Rachel, wife of John Russell.",
+   "journey": [
+    {
+     "place": "Orange County, North Carolina",
+     "what": "Worked as farmer and miller; served in the legislature"
+    },
+    {
+     "place": "Orange County, North Carolina",
+     "what": "Made his will on 30 September",
+     "year": "1817"
+    },
+    {
+     "place": "Orange County, North Carolina",
+     "what": "Will proved at February court, so he had died by then",
+     "year": "1820"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Saline County biographies (Alexander Russell sketch)",
+     "url": "https://genealogytrails.com/ark/saline/biosnz.html"
+    },
+    {
+     "label": "George Ely Russell collection (abstract of John Thompson's 1817 will)",
+     "url": "https://archive.org/details/geoelyrussellcoll53"
+    },
+    {
+     "label": "H. S. Turner, Church in the Old Fields (a John Thompson served in the General Assembly)",
+     "url": "https://archive.org/details/churchintheoldfi00turn"
+    }
+   ],
+   "years": "died by 1820",
+   "tagline": "Miller and legislator · Orange County, N.C."
+  },
+  {
+   "id": "margaret-anderson",
+   "name": "Margaret Jane “Jennett” Anderson",
+   "sex": "f",
+   "link": "lead",
+   "bio": "John Thompson’s 1817 will names his wife as Jennet. Online family trees call her Margaret Jane “Jennett” Anderson, but no record seen so far confirms her maiden name.",
+   "sources": [
+    {
+     "label": "WikiTree Thompson-62789 (search snippet only: married John Thompson 1781; page could not be read)",
+     "url": "https://www.wikitree.com/wiki/Thompson-62789"
+    }
+   ],
+   "tagline": "Orange County, North Carolina"
+  },
+  {
+   "id": "alexander-p-erwin",
+   "name": "Alexander Parrish Erwin",
+   "sex": "m",
+   "years": "1820–about 1863",
+   "place": "Born in Tennessee. Died Henry County, Tennessee.",
+   "link": "lead",
+   "father": "theodorick",
+   "mother": "lucy-parrish",
+   "bio": "Alexander Parrish Erwin was born in Tennessee on December 10, 1820. A compiled genealogy says he married Sarah Ann Hoover in Lewis County on March 20, 1842, and after her death in 1857 married Elizabeth Ann Moody in Henry County on January 9, 1858; it lists Mattie as a daughter of the second marriage. A descendant’s 1997 query reports family stories that he was a marshal or sheriff and was wounded in the line of duty. The genealogy says he died in Henry County about November 1863.",
+   "journey": [
+    {
+     "place": "Tennessee",
+     "what": "Born (December 10)",
+     "year": "1820"
+    },
+    {
+     "place": "Lewis County, Tennessee",
+     "what": "Married Sarah Ann Hoover (March 20)",
+     "year": "1842"
+    },
+    {
+     "place": "Lewis County, Tennessee",
+     "what": "Listed in the census, as reported in a 1997 query",
+     "year": "1850"
+    },
+    {
+     "place": "Henry County, Tennessee",
+     "what": "Married Elizabeth Ann Moody (January 9)",
+     "year": "1858"
+    },
+    {
+     "place": "Henry County, Tennessee",
+     "what": "Died",
+     "year": "about 1863"
+    },
+    {
+     "place": "Manley Chapel (Old Campground) Cemetery, Henry County, Tennessee",
+     "what": "Buried"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Charles T. Erwin, Erwin (Public Domain) compiled genealogy, 2013",
+     "url": "https://tngenweb.org/sullivan/wp-content/uploads/2013/12/ERWIN-PUBLIC-DOMAIN-11-24-13.pdf"
+    },
+    {
+     "label": "Henry County TNGenWeb query, Mike Tyler, 1997",
+     "url": "https://tngenweb.org/henry/henrq297.htm"
+    }
+   ],
+   "tagline": "Henry County, Tennessee"
+  },
+  {
+   "id": "elizabeth-moody",
+   "name": "Elizabeth Ann Moody",
+   "sex": "f",
+   "years": "1835–1906",
+   "link": "lead",
+   "bio": "Elizabeth Ann Moody was born on November 2, 1835. She married Alexander Parrish Erwin, a widower with children, in Henry County, Tennessee, on January 9, 1858. A compiled genealogy lists Elnor and Mattie as their daughters. She died in Henry County on August 9, 1906.",
+   "journey": [
+    {
+     "place": "Henry County, Tennessee",
+     "what": "Married Alexander P. Erwin",
+     "year": "1858"
+    },
+    {
+     "place": "Henry County, Tennessee",
+     "what": "Died (August 9)",
+     "year": "1906"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Charles T. Erwin, Erwin compiled genealogy, 2013",
+     "url": "https://tngenweb.org/sullivan/wp-content/uploads/2013/12/ERWIN-PUBLIC-DOMAIN-11-24-13.pdf"
+    },
+    {
+     "label": "Henry County TNGenWeb query, 1997",
+     "url": "https://tngenweb.org/henry/henrq297.htm"
+    }
+   ],
+   "place": "Henry County, Tennessee",
+   "tagline": "Henry County, Tennessee"
+  },
+  {
+   "id": "theodorick",
+   "name": "Theodorick Webb Erwin",
+   "sex": "m",
+   "years": "1800–1874",
+   "place": "Born in the Carolinas. Died Hickman County, Tennessee.",
+   "link": "lead",
+   "father": "alexander-samuel",
+   "mother": "priscilla-webb",
+   "bio": "Theodorick Webb Erwin was born on November 24, 1800, in one of the Carolinas and was a farmer. He married Lucy S. Parrish in January 1820, Charlotte Embeigh Hoover in 1839 and Mary Caroline Leike in 1866. His son James H. was born in Maury County, Tennessee, in 1830. A Theodric Erwin, probably this man, was among the incorporators of the Columbia, Centerville and Pine River Railroad in the legislative session that met in October 1859. He died on April 11, in 1872 or 1874; the compiled genealogy places his death at Shady Grove, Hickman County.",
+   "journey": [
+    {
+     "place": "South Carolina or North Carolina",
+     "what": "Born",
+     "year": "1800"
+    },
+    {
+     "place": "Maury County, Tennessee",
+     "what": "Son James H. born here",
+     "year": "1830"
+    },
+    {
+     "place": "Shady Grove, Hickman County, Tennessee",
+     "what": "Died (April 11)",
+     "year": "1872 or 1874"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Charles T. Erwin, Erwin compiled genealogy, 2013",
+     "url": "https://tngenweb.org/sullivan/wp-content/uploads/2013/12/ERWIN-PUBLIC-DOMAIN-11-24-13.pdf"
+    },
+    {
+     "label": "Goodspeed, History of Hickman County (1886), James H. Erwin biography",
+     "url": "https://mygenealogyhound.com/tennessee-biographies/tn-hickman-county-biographies/james-h-erwin-genealogy-hickman-county-tennessee.html"
+    },
+    {
+     "label": "Spence, A History of Hickman County (1900)",
+     "url": "https://archive.org/details/historyofhickman00spen"
+    }
+   ],
+   "tagline": "Farmer · Hickman County, Tenn."
+  },
+  {
+   "id": "lucy-parrish",
+   "name": "Lucy S. Parrish",
+   "sex": "f",
+   "years": "1799–1836",
+   "link": "lead",
+   "bio": "Lucy S. Parrish married Theodorick Webb Erwin in January 1820. The compiled genealogy credits them with eight children, including William B. (born December 1826), and an 1886 county history names James H. (born 1830) as their son. That history says she was born in Alabama about 1788 and died in 1833.",
+   "journey": [
+    {
+     "place": "Alabama",
+     "what": "Born (per 1886 county history)",
+     "year": "about 1788"
+    },
+    {
+     "place": "Maury County, Tennessee",
+     "what": "Son James H. born here",
+     "year": "1830"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Goodspeed, History of Hickman County (1886)",
+     "url": "https://mygenealogyhound.com/tennessee-biographies/tn-hickman-county-biographies/james-h-erwin-genealogy-hickman-county-tennessee.html"
+    },
+    {
+     "label": "Charles T. Erwin, Erwin compiled genealogy, 2013",
+     "url": "https://tngenweb.org/sullivan/wp-content/uploads/2013/12/ERWIN-PUBLIC-DOMAIN-11-24-13.pdf"
+    }
+   ],
+   "place": "Maury County, Tennessee",
+   "tagline": "Maury County, Tennessee"
+  },
+  {
+   "id": "alexander-samuel",
+   "name": "Alexander Samuel Erwin",
+   "sex": "m",
+   "years": "1775–1843",
+   "place": "Born Mecklenburg County, North Carolina. Died Maury County, Tennessee.",
+   "link": "lead",
+   "bio": "Alexander Samuel Erwin was born in Mecklenburg County, North Carolina, on September 9, 1775, and was a farmer. He married Priscilla Webb in York County, South Carolina, on March 4, 1798, and they had nine children. The family was in Maury County, Tennessee, by 1806. He died there on August 24, 1843, and is buried at Jones Presbyterian Church Cemetery at Isom.",
+   "journey": [
+    {
+     "place": "Mecklenburg County, North Carolina",
+     "what": "Born",
+     "year": "1775"
+    },
+    {
+     "place": "York County, South Carolina",
+     "what": "Married Priscilla Webb",
+     "year": "1798"
+    },
+    {
+     "place": "Maury County, Tennessee",
+     "what": "Twin sons born here",
+     "year": "1806"
+    },
+    {
+     "place": "Maury County, Tennessee",
+     "what": "Died (August 24)",
+     "year": "1843"
+    },
+    {
+     "place": "Jones Presbyterian Church Cemetery, Isom, Tennessee",
+     "what": "Buried",
+     "year": "1843"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Charles T. Erwin, Erwin compiled genealogy, 2013 (cites a family Bible)",
+     "url": "https://tngenweb.org/sullivan/wp-content/uploads/2013/12/ERWIN-PUBLIC-DOMAIN-11-24-13.pdf"
+    }
+   ],
+   "tagline": "Farmer · Maury County, Tenn."
+  },
+  {
+   "id": "priscilla-webb",
+   "name": "Priscilla E. Webb",
+   "sex": "f",
+   "years": "1777–1862",
+   "place": "Married in York County, South Carolina, 1798. Died Hickman County, Tennessee.",
+   "link": "lead",
+   "father": "theodoric-webb",
+   "bio": "Priscilla Webb married Alexander Samuel Erwin in York County, South Carolina, on March 4, 1798. They had nine children and were living in Maury County, Tennessee, by 1806.",
+   "journey": [
+    {
+     "place": "York County, South Carolina",
+     "what": "Married Alexander Samuel Erwin",
+     "year": "1798"
+    },
+    {
+     "place": "Maury County, Tennessee",
+     "what": "Twin sons born here",
+     "year": "1806"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Charles T. Erwin, Erwin compiled genealogy, 2013",
+     "url": "https://tngenweb.org/sullivan/wp-content/uploads/2013/12/ERWIN-PUBLIC-DOMAIN-11-24-13.pdf"
+    }
+   ],
+   "tagline": "South Carolina, then Tennessee"
+  },
+  {
+   "id": "theodoric-webb",
+   "name": "Theodoric Webb",
+   "sex": "m",
+   "note": "Named as Priscilla’s father only on a memorial page that has not been checked.",
+   "link": "lead"
+  },
+  {
+   "id": "wf-cogswell",
+   "name": "William Francis Cogswell",
+   "sex": "m",
+   "years": "1891–1963",
+   "place": "Born Rochester, New York. Died Southampton.",
+   "link": "record",
+   "father": "wn-cogswell",
+   "mother": "anna-gaffney",
+   "bio": "William Francis Cogswell was born in Rochester on 26 September 1891, the son of William Nathaniel and Anna (Gaffney) Cogswell, and attended the Newman School in Hackensack, New Jersey. He was at Harvard College from 1909 to 1912 and received the A.B. (1913) and the LL.B. (1916). In a class report published by 1917 he wrote that he had graduated from the Law School the previous June and had been with the New York law firm of Simpson, Thacher and Bartlett since September. He was then unmarried, with his home at 102 Waverly Place.",
+   "journey": [
+    {
+     "place": "Rochester, New York",
+     "what": "Born 26 September",
+     "year": "1891"
+    },
+    {
+     "place": "Hackensack, New Jersey",
+     "what": "Attended the Newman School"
+    },
+    {
+     "place": "Cambridge, Massachusetts",
+     "what": "At Harvard College from 1909; A.B. 1913, LL.B. 1916",
+     "year": "1909"
+    },
+    {
+     "place": "New York, New York",
+     "what": "Worked in the law office of Simpson, Thacher and Bartlett; home at 102 Waverly Place",
+     "year": "1917"
+    },
+    {
+     "place": "Southampton, New York",
+     "what": "Weekend guest, with his wife, of former Justice and Mrs. Morgan J. O’Brien at Ville Millefiori",
+     "year": "1926"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Harvard College Class of 1913, Secretary's Second Report (1917)",
+     "url": "https://archive.org/details/n02reportclass1913harvuoft"
+    },
+    {
+     "label": "New York Social Register 1918 (issued December 1917)",
+     "url": "https://archive.org/details/socialregistern00usgoog"
+    },
+    {
+     "label": "New York Times, 17 July 1926, Southampton notes",
+     "url": "https://archive.org/details/sim_new-york-times_the-new-york-times_1926-07-17_75_25011"
+    }
+   ],
+   "tagline": "Lawyer · New York"
+  },
+  {
+   "id": "estelle",
+   "name": "Estelle O’Brien",
+   "sex": "f",
+   "years": "1892–1972",
+   "place": "New York",
+   "note": "Married 15 October 1925, Manhattan.",
+   "link": "record",
+   "father": "morgan-obrien",
+   "mother": "rose-obrien",
+   "bio": "Estelle O’Brien was at Barnard College in New York, where the yearbooks list her in the class of 1915 and in the Craigie Club. Her address then was 729 Park Avenue. In July 1926 Mr. and Mrs. William F. Cogswell were weekend guests of former Justice and Mrs. Morgan J. O’Brien at Ville Millefiori in Southampton.",
+   "journey": [
+    {
+     "place": "New York, New York",
+     "what": "Student at Barnard College (class of 1915); address 729 Park Avenue",
+     "year": "about 1913"
+    },
+    {
+     "place": "Southampton, New York",
+     "what": "Weekend guest with her husband at Ville Millefiori, the house of Justice and Mrs. Morgan J. O’Brien",
+     "year": "1926"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Barnard Mortarboard yearbook (1913)",
+     "url": "https://archive.org/details/mortarboard2019barn"
+    },
+    {
+     "label": "Barnard Mortarboard 1916 (published March 1915)",
+     "url": "https://archive.org/details/mortarboard2219barn"
+    },
+    {
+     "label": "New York Times, 17 July 1926",
+     "url": "https://archive.org/details/sim_new-york-times_the-new-york-times_1926-07-17_75_25011"
+    }
+   ],
+   "tagline": "Barnard College · New York",
+   "photo": "photos/estelle.jpg",
+   "photoFull": "photos/estelle-full.jpg",
+   "photoCredit": "Press photograph outside the Beach Club, 1930s. Family collection."
+  },
+  {
+   "id": "wn-cogswell",
+   "name": "William Nathaniel Cogswell",
+   "sex": "m",
+   "years": "1857–1913",
+   "place": "Rochester, New York",
+   "link": "record",
+   "father": "wf-cogswell-1824",
+   "mother": "martha-breck",
+   "bio": "William Nathaniel Cogswell was born on 9 July 1857 (one source says 1858), the only son of the Rochester lawyer William F. Cogswell and Martha Breck. He became a lawyer and was in the Rochester firm of Cogswell, Bentley and Cogswell with his father and his brother-in-law Sardius D. Bentley.",
+   "journey": [
+    {
+     "place": "Rochester, New York",
+     "what": "Born 9 July; the sources say the family lived in Rochester but do not name his birthplace",
+     "year": "1857"
+    },
+    {
+     "place": "Rochester, New York",
+     "what": "Lawyer in Rochester, with an address in the Powers Building",
+     "year": "1889"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Jameson, The Cogswells in America (1884), pp. 337-338",
+     "url": "https://archive.org/details/cogswellsinameri00jame"
+    },
+    {
+     "label": "Genealogy of the Breck Family (1889)",
+     "url": "https://archive.org/details/genealogyofbreck00brec"
+    },
+    {
+     "label": "Rochester Public Library, Bentley Family Photographs finding aid",
+     "url": "https://archives.libraryweb.org/repositories/2/resources/302"
+    }
+   ],
+   "tagline": "Lawyer · Rochester, New York"
+  },
+  {
+   "id": "anna-gaffney",
+   "name": "Anna Gaffney",
+   "sex": "f",
+   "link": "record",
+   "years": "1867–1934",
+   "note": "Dates from an index entry, still to check.",
+   "bio": "Anna Gaffney married William Nathaniel Cogswell, and their son William Francis was born in Rochester in 1891. The Social Register issued in December 1917 lists her at 102 Waverly Place in New York City, the same address as her son.",
+   "journey": [
+    {
+     "place": "Rochester, New York",
+     "what": "Son William Francis born",
+     "year": "1891"
+    },
+    {
+     "place": "New York, New York",
+     "what": "Listed at 102 Waverly Place",
+     "year": "1917"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Harvard Class of 1913, Second Report (names her as his mother)",
+     "url": "https://archive.org/details/n02reportclass1913harvuoft"
+    },
+    {
+     "label": "New York Social Register 1918, 'Cogswell Mrs Wm N (Anna Gaffney)'",
+     "url": "https://archive.org/details/socialregistern00usgoog"
+    }
+   ],
+   "tagline": "Rochester, then New York"
+  },
+  {
+   "id": "morgan-obrien",
+   "name": "Morgan Joseph O’Brien",
+   "sex": "m",
+   "place": "New York City",
+   "link": "record",
+   "years": "1852–1937",
+   "father": "morgan-obrien-sr",
+   "mother": "mary-burke",
+   "bio": "Morgan Joseph O’Brien was born in New York City on April 28, 1852, studied at St. John’s College (Fordham), St. Francis Xavier College and Columbia Law School, and was admitted to the bar in 1875. He married Rose M. Crimmins on February 5, 1880. In 1887 he served briefly as New York City’s Corporation Counsel and was then elected a justice of the New York Supreme Court; he moved to the Appellate Division in the 1890s and became its Presiding Justice in 1905, resigning in 1906. He later returned to law practice, served as a trustee of the New York Public Library and the Equitable Life Assurance Society, chaired city planning (1926) and charter reform (1936) committees, and was knighted by the Pope. He died of pneumonia at his home in Manhattan on June 16, 1937.",
+   "journey": [
+    {
+     "place": "New York City, New York",
+     "what": "Born",
+     "year": "1852"
+    },
+    {
+     "place": "New York",
+     "what": "Graduated A.B. from St. John’s College (Fordham)",
+     "year": "1872"
+    },
+    {
+     "place": "New York City, New York",
+     "what": "LL.B. from Columbia Law School; admitted to the bar and opened a law firm",
+     "year": "1875"
+    },
+    {
+     "place": "New York",
+     "what": "Married Rose M. Crimmins, February 5",
+     "year": "1880"
+    },
+    {
+     "place": "New York City, New York",
+     "what": "Corporation Counsel, then elected Supreme Court justice",
+     "year": "1887"
+    },
+    {
+     "place": "New York City, New York",
+     "what": "Made Presiding Justice of the Appellate Division, First Department (resigned 1906)",
+     "year": "1905"
+    },
+    {
+     "place": "Havana, Cuba",
+     "what": "Represented the United States at the Pan-American Conference",
+     "year": "1928"
+    },
+    {
+     "place": "Manhattan, New York",
+     "what": "Died at home, June 16",
+     "year": "1937"
+    },
+    {
+     "place": "Bronx, New York",
+     "what": "Buried at Corpus Christi Monastery",
+     "year": "1937"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Morgan J. O'Brien, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Morgan_J._O%27Brien"
+    },
+    {
+     "label": "Historical Society of the New York Courts biography",
+     "url": "https://history.nycourts.gov/biography/morgan-j-obrien/"
+    },
+    {
+     "label": "Historical Society of the New York Courts, second biography",
+     "url": "https://history.nycourts.gov/biography/morgan-j-obrien-2/"
+    }
+   ],
+   "tagline": "Judge, New York Supreme Court",
+   "photo": "photos/morgan-obrien.jpg",
+   "photoCredit": "Portrait, 1900. Wikimedia Commons, public domain."
+  },
+  {
+   "id": "rose-obrien",
+   "name": "Rose Mary Crimmins",
+   "sex": "f",
+   "link": "record",
+   "years": "1856–1940",
+   "place": "New York",
+   "father": "thomas-crimmins",
+   "mother": "johanna-okeefe",
+   "bio": "Rose M. Crimmins married Morgan J. O’Brien, a young New York lawyer, on February 5, 1880; he became a justice of the New York Supreme Court in 1887. They were married for more than fifty years and had a large family (sources say nine or ten children), including Kenneth O’Brien, who also became a New York Supreme Court judge. Her brother John D. Crimmins was a prominent New York contractor.",
+   "journey": [
+    {
+     "place": "New York",
+     "what": "Married Morgan J. O’Brien, February 5",
+     "year": "1880"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Morgan J. O'Brien, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Morgan_J._O%27Brien"
+    },
+    {
+     "label": "Political Graveyard, John D. Crimmins entry (names Rose Mary as his sister)",
+     "url": "https://politicalgraveyard.com/bio/cremeans-crocheron.html"
+    },
+    {
+     "label": "Historical Society of the New York Courts",
+     "url": "https://history.nycourts.gov/biography/morgan-j-obrien-2/"
+    },
+    {
+     "label": "Leslie's History of the Greater New York, vol. 3 (John D. Crimmins as contractor)",
+     "url": "https://archive.org/details/leslieshistoryof32vanp"
+    }
+   ],
+   "tagline": "New York"
+  },
+  {
+   "id": "templeman-1926",
+   "name": "William Templeman",
+   "sex": "m",
+   "years": "born 1926",
+   "place": "Chicago and Medinah, Illinois",
+   "link": "record",
+   "father": "wj-templeman",
+   "mother": "elizabeth-skirpan",
+   "bio": "He graduated from Loyola Academy in Chicago in 1944, where he played saxophone in the band and swing band, chaired the senior war bond drive and worked on the yearbook. He gave up electrical engineering studies at Northwestern to take over his late father’s firm, Premier Electric Construction Co.; a 1953 wire story said its annual income had since risen from $220,000 to nearly $500,000. A suit against Chris Craft over the sinking of his boat was begun in 1974, with William and Alyce Templeman as plaintiffs, and a federal jury in Puerto Rico awarded $238,293 in 1984. The Templeman family owned the company until 1986.",
+   "journey": [
+    {
+     "place": "Chicago, Illinois",
+     "what": "Graduated from Loyola Academy",
+     "year": "1944"
+    },
+    {
+     "place": "Chicago, Illinois",
+     "what": "Left electrical engineering studies at Northwestern University and took over the family firm",
+     "year": "about 1947"
+    },
+    {
+     "place": "Medinah, Illinois",
+     "what": "Listed with a Medinah P.O. box as president of Premier Electrical Construction Co. (162 N. Clinton St., Chicago)",
+     "year": "1963"
+    }
+   ],
+   "sources": [
+    {
+     "label": "The Grad Prep, Loyola Academy yearbook, 1944",
+     "url": "https://archive.org/details/gradprep1944loyo"
+    },
+    {
+     "label": "Marion Star, 10 August 1953 (INS wire story)",
+     "url": "https://archive.org/details/marion-star-1953-08-10"
+    },
+    {
+     "label": "Templeman v. Chris Craft, petition to the U.S. Supreme Court, 1985",
+     "url": "https://archive.org/details/micro_IA40385018_0904"
+    },
+    {
+     "label": "Illinois certified list of corporations, 1963",
+     "url": "https://archive.org/details/certifiedlistofd1963unse"
+    },
+    {
+     "label": "Premier Electric company history",
+     "url": "https://www.premiercorp.net/history/"
+    },
+    {
+     "label": "Jack Templeman obituary, Patch",
+     "url": "https://patch.com/illinois/lakeforest/obituary-jack-templeman-86"
+    }
+   ],
+   "tagline": "Ran Premier Electric · Chicago"
+  },
+  {
+   "id": "alyce",
+   "name": "Alyce Templeman",
+   "sex": "f",
+   "years": "born 1926",
+   "place": "Illinois",
+   "note": "Bookkeeper. Married 21 July 1951, East Alton, Illinois. Maiden name not found yet.",
+   "link": "record",
+   "bio": "Alyce Templeman was a co-plaintiff with William Templeman in a suit against Chris Craft over the burning and sinking of their yacht. The suit was begun in 1974 and decided on appeal in 1985.",
+   "sources": [
+    {
+     "label": "Templeman v. Chris Craft, petition to the U.S. Supreme Court, 1985",
+     "url": "https://archive.org/details/micro_IA40385018_0904"
+    }
+   ],
+   "tagline": "Bookkeeper · Illinois"
+  },
+  {
+   "id": "wj-templeman",
+   "name": "William James Templeman",
+   "sex": "m",
+   "place": "Chicago, Illinois",
+   "link": "record",
+   "years": "died about 1946",
+   "bio": "William James Templeman ran Premier Electric in Chicago, a business the company dates to 1902, when it began as a vacuum cleaner and motor repair shop. In 1921 he was its supervising electrician and wrote a trade-journal article on estimating costs for electrical contracting. He was president of the Cook County (Chicago) Electrical Contractors Association in 1939 and 1940, then joined its executive committee. His children included William, Doris, John Raymond “Jack” (born 1931) and Elizabeth “Bettye”.",
+   "journey": [
+    {
+     "place": "Chicago, Illinois",
+     "what": "Opened a vacuum cleaner and motor repair shop (company history)",
+     "year": "1902"
+    },
+    {
+     "place": "Chicago, Illinois",
+     "what": "Supervising electrician, Premier Electric Co.",
+     "year": "1921"
+    },
+    {
+     "place": "Chicago, Illinois",
+     "what": "President of the Cook County Electrical Contractors Association",
+     "year": "1939"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Premier Electric company history",
+     "url": "https://www.premiercorp.net/history/"
+    },
+    {
+     "label": "Electrical Review, 29 January 1921",
+     "url": "https://archive.org/details/sim_factory_1921-01-29_78_5"
+    },
+    {
+     "label": "Electrical Contracting, February 1939",
+     "url": "https://archive.org/details/sim_ecm_1939-02_38_2"
+    },
+    {
+     "label": "Electrical Contracting, February 1940",
+     "url": "https://archive.org/details/sim_ecm_1940-02_39_2"
+    },
+    {
+     "label": "Electrical Contracting, April 1940",
+     "url": "https://archive.org/details/sim_ecm_1940-04_39_4"
+    },
+    {
+     "label": "Electrical Contracting, January 1941",
+     "url": "https://archive.org/details/sim_ecm_1941-01_40_1"
+    },
+    {
+     "label": "Jack Templeman obituary, Patch",
+     "url": "https://patch.com/illinois/lakeforest/obituary-jack-templeman-86"
+    },
+    {
+     "label": "Elizabeth \"Bettye\" Gray obituary",
+     "url": "https://www.dignitymemorial.com/obituaries/catonsville-md/elizabeth-gray-9974223"
+    }
+   ],
+   "tagline": "Electrical contractor · Chicago"
+  },
+  {
+   "id": "elizabeth-skirpan",
+   "name": "Elizabeth Skirpan",
+   "sex": "f",
+   "place": "Chicago, Illinois",
+   "link": "record",
+   "bio": "Elizabeth Skirpan married William James Templeman, and their children included William, Doris, Jack and Elizabeth “Bettye”. A Miss Elizabeth Skirpan whose mother lived in the Monessen, Pennsylvania area was home from Chicago in 1915 and left for Chicago again in 1918. She may be the same woman, but no record read ties the two together.",
+   "journey": [
+    {
+     "place": "Chicago, Illinois",
+     "what": "Son Jack born",
+     "year": "1931"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Valley Independent (Monessen), 15 July 1915",
+     "url": "https://archive.org/details/per_the-valley-independent-330_the-valley-independent_1915-07-15"
+    },
+    {
+     "label": "Valley Independent (Monessen), 27 July 1915",
+     "url": "https://archive.org/details/per_the-valley-independent-330_the-valley-independent_1915-07-27"
+    },
+    {
+     "label": "Valley Independent (Monessen), 25 February 1918",
+     "url": "https://archive.org/details/per_the-valley-independent-330_the-valley-independent_1918-02-25"
+    },
+    {
+     "label": "Elizabeth \"Bettye\" Gray obituary",
+     "url": "https://www.dignitymemorial.com/obituaries/catonsville-md/elizabeth-gray-9974223"
+    },
+    {
+     "label": "Jack Templeman obituary, Patch",
+     "url": "https://patch.com/illinois/lakeforest/obituary-jack-templeman-86"
+    }
+   ],
+   "tagline": "Chicago"
+  },
+  {
+   "id": "jack-eidell",
+   "name": "John Gerald “Jack” Eidell",
+   "sex": "m",
+   "link": "record",
+   "years": "1916–1993",
+   "place": "Nashville, Tennessee, then San Francisco and Menlo Park, California",
+   "father": "ga-eidell",
+   "mother": "mamie-wessel",
+   "bio": "John Gerald Eidell, who gave a Nashville home address in the 1947 Harvard Business School yearbook, was freshman class president at Georgetown in 1935 and took his A.B. there in 1938. A former statistician for Universal Pictures, he won a seat on its board in March 1950 with proxies, and was still a director in August 1951. He was manager of the analytical department of the San Francisco brokerage Shuman, Agnew & Co., which announced he would become a partner on 1 March 1951. He joined Hooker & Fay in 1955 and McDonnell & Co. as a limited partner in 1958. He was president of the San Francisco Security Analysts in 1953.",
+   "journey": [
+    {
+     "place": "Washington, District of Columbia",
+     "what": "Studied at Georgetown (freshman class president; A.B. 1938)",
+     "year": "1935"
+    },
+    {
+     "place": "Nashville, Tennessee",
+     "what": "Listed home address 105 19th Avenue South, in the Harvard Business School yearbook",
+     "year": "1947"
+    },
+    {
+     "place": "California",
+     "what": "Associated with a California stock brokerage; elected a Universal Pictures director at the stockholders meeting in Wilmington, Delaware",
+     "year": "1950"
+    },
+    {
+     "place": "San Francisco, California",
+     "what": "Admitted to partnership in Shuman, Agnew & Co. (announced for 1 March)",
+     "year": "1951"
+    },
+    {
+     "place": "San Francisco, California",
+     "what": "Joined Hooker & Fay",
+     "year": "1955"
+    },
+    {
+     "place": "San Francisco, California",
+     "what": "Joined McDonnell & Co. as a limited partner",
+     "year": "1958"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Harvard Business School yearbook, 1947",
+     "url": "https://archive.org/details/harvardbusiness1947harv"
+    },
+    {
+     "label": "Variety, 15 March 1950",
+     "url": "https://archive.org/details/sim_variety_1950-03-15_178_1"
+    },
+    {
+     "label": "Variety, 15 August 1951",
+     "url": "https://archive.org/details/sim_variety_1951-08-15_183_10"
+    },
+    {
+     "label": "Commercial and Financial Chronicle, 15 Feb 1951",
+     "url": "https://archive.org/details/sim_commercial-and-financial-chronicle_1951-02-15_173_4986"
+    },
+    {
+     "label": "Commercial and Financial Chronicle, 3 Feb 1955",
+     "url": "https://archive.org/details/sim_commercial-and-financial-chronicle_1955-02-03_181_5400"
+    },
+    {
+     "label": "Commercial and Financial Chronicle, 4 Sep 1958",
+     "url": "https://archive.org/details/sim_commercial-and-financial-chronicle_1958-09-04_188_5774"
+    },
+    {
+     "label": "Washington Post, 9 June 1935",
+     "url": "https://archive.org/details/per_washington-post_1935-06-09_21542"
+    },
+    {
+     "label": "Financial Analysts Journal, Jan-Feb 1960, list of past presidents",
+     "url": "https://archive.org/details/financial-analysts-journal_january-february-1960_16_1"
+    }
+   ],
+   "tagline": "Stockbroker · San Francisco"
+  },
+  {
+   "id": "barbara-eidell",
+   "name": "Barbara Eidell",
+   "sex": "f",
+   "years": "1920–2001",
+   "link": "record",
+   "place": "Born New Orleans. Died Menlo Park, California.",
+   "note": "Her maiden name has not been found.",
+   "bio": "Barbara Eidell was a native of New Orleans and graduated with honors from Southern Methodist University in Dallas. She served five years as a WAVES officer and was discharged from the Navy as a lieutenant (junior grade). In San Francisco she was a past president of the city chapter of Pro America, campaign chairman of the state chapter in 1954-55 and, by 1956, state president. She was also a member of the county Republican committee and chaired the Junior Committee of the de Young Museum Society. She was a chairman for Richard Nixon when he campaigned in San Francisco for the United States Senate.",
+   "journey": [
+    {
+     "place": "New Orleans, Louisiana",
+     "what": "Born (described as a native)"
+    },
+    {
+     "place": "Dallas, Texas",
+     "what": "Studied at Southern Methodist University; graduated with honors"
+    },
+    {
+     "place": "San Francisco, California",
+     "what": "Lived here; president of California Pro America",
+     "year": "1956"
+    }
+   ],
+   "sources": [
+    {
+     "label": "San Rafael Daily Independent Journal, 27 January 1956",
+     "url": "https://archive.org/details/san-rafael-daily-independent-journal-1956-01-27"
+    },
+    {
+     "label": "Emily Pike oral history, Bancroft Library, pp. 65-66",
+     "url": "https://archive.org/details/repubpartycamp00pikerich"
+    }
+   ],
+   "tagline": "Navy WAVES officer · San Francisco"
+  },
+  {
+   "id": "wf-cogswell-1824",
+   "name": "William Francis Cogswell",
+   "sex": "m",
+   "years": "1824–1905",
+   "place": "Born Perinton, New York. Lived in Rochester.",
+   "link": "record",
+   "father": "capt-william-cogswell",
+   "mother": "mary-dudley",
+   "bio": "William Francis Cogswell was born in Perinton, New York, on 26 September 1824, studied law in Brighton and Rochester, and was admitted to the bar in 1846. In 1850 he sought a nomination for district attorney, did not get it, and gave up political ambitions; as a civil lawyer in Rochester he was very successful and gained considerable wealth. He was in partnership with James Breck Perkins from 1871 to 1881, then with his son-in-law Sardius D. Bentley and later his son. He married Martha Breck in 1851, had a son and four daughters, was active in the Third Presbyterian Church, and died on 12 February 1905.",
+   "journey": [
+    {
+     "place": "Perinton, New York",
+     "what": "Born 26 September",
+     "year": "1824"
+    },
+    {
+     "place": "Brighton, New York",
+     "what": "Studied law there and in Rochester"
+    },
+    {
+     "place": "Rochester, New York",
+     "what": "Passed the bar; practised law in Rochester",
+     "year": "1846"
+    },
+    {
+     "place": "Rochester, New York",
+     "what": "Married Martha Breck of Rochester, 1 October (the sources do not name the place of the wedding)",
+     "year": "1851"
+    },
+    {
+     "place": "Rochester, New York",
+     "what": "Died 12 February; place of death not stated (the library’s cited memorial places his burial in Mount Hope Cemetery, Rochester)",
+     "year": "1905"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Rochester Public Library, Bentley Family Photographs, biographical note",
+     "url": "https://archives.libraryweb.org/repositories/2/resources/302"
+    },
+    {
+     "label": "Jameson, The Cogswells in America (1884), p. 338",
+     "url": "https://archive.org/details/cogswellsinameri00jame"
+    },
+    {
+     "label": "Genealogy of the Breck Family (1889)",
+     "url": "https://archive.org/details/genealogyofbreck00brec"
+    }
+   ],
+   "tagline": "Lawyer · Rochester, New York"
+  },
+  {
+   "id": "martha-breck",
+   "name": "Martha Breck",
+   "sex": "f",
+   "years": "1828–1881",
+   "place": "Born Newport, New Hampshire. Died Rochester, New York.",
+   "link": "record",
+   "father": "james-breck",
+   "mother": "martha-burr",
+   "bio": "Martha Breck was born in Newport, New Hampshire, on 21 April 1828, the daughter of James Breck and Martha Burr. Her father moved to Rochester in 1840. She married the lawyer William F. Cogswell on 1 October 1851, and they had a son and four daughters. She died in Rochester on 31 October 1881.",
+   "journey": [
+    {
+     "place": "Newport, New Hampshire",
+     "what": "Born 21 April",
+     "year": "1828"
+    },
+    {
+     "place": "Rochester, New York",
+     "what": "Her father moved to Rochester; she presumably came with the family",
+     "year": "1840"
+    },
+    {
+     "place": "Rochester, New York",
+     "what": "Married William F. Cogswell, 1 October (place of the wedding not stated)",
+     "year": "1851"
+    },
+    {
+     "place": "Rochester, New York",
+     "what": "Died 31 October",
+     "year": "1881"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Genealogy of the Breck Family (1889)",
+     "url": "https://archive.org/details/genealogyofbreck00brec"
+    },
+    {
+     "label": "Jameson, The Cogswells in America (1884)",
+     "url": "https://archive.org/details/cogswellsinameri00jame"
+    }
+   ],
+   "tagline": "Newport, N.H., then Rochester"
+  },
+  {
+   "id": "capt-william-cogswell",
+   "name": "Capt. William Cogswell",
+   "sex": "m",
+   "years": "1784–1853",
+   "place": "Born Gilmanton, New Hampshire. Died Rochester, New York.",
+   "link": "record",
+   "father": "thomas-cogswell",
+   "mother": "ruth-badger",
+   "bio": "Born 1 November 1784 in Gilmanton, New Hampshire, a son of Judge Thomas Cogswell and Ruth Badger. He was a farmer and held a captain’s commission in the War of 1812. He married Mary Dudley on 7 May 1815. The family lived in Pittsford, New York, and he died in Rochester on 1 January 1853.",
+   "journey": [
+    {
+     "place": "Gilmanton, New Hampshire",
+     "what": "Born",
+     "year": "1784"
+    },
+    {
+     "place": "Pittsford, New York",
+     "what": "Daughter Mary born here; the family’s home was Pittsford",
+     "year": "1819"
+    },
+    {
+     "place": "Perinton, New York",
+     "what": "Son William Francis born here",
+     "year": "1824"
+    },
+    {
+     "place": "Rochester, New York",
+     "what": "Died",
+     "year": "1853"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Jameson, The Cogswells in America (1884), entries 383, 757 and 758",
+     "url": "https://archive.org/details/cogswellsinameri00jame"
+    }
+   ],
+   "tagline": "Farmer, captain in 1812 · Pittsford, N.Y."
+  },
+  {
+   "id": "mary-dudley",
+   "name": "Mary Dudley",
+   "sex": "f",
+   "link": "record",
+   "bio": "Born 28 February 1798 in Guilford, Connecticut, a daughter of Darling Dudley and his wife. She married Capt. William Cogswell on 7 May 1815, and they lived in Pittsford, New York. They had five children, one of whom died in infancy. She died in Attica, New York, on 31 March 1876.",
+   "journey": [
+    {
+     "place": "Guilford, Connecticut",
+     "what": "Born",
+     "year": "1798"
+    },
+    {
+     "place": "Pittsford, New York",
+     "what": "Daughter Mary born here; the family’s home was Pittsford",
+     "year": "1819"
+    },
+    {
+     "place": "Perinton, New York",
+     "what": "Son William Francis born here",
+     "year": "1824"
+    },
+    {
+     "place": "Attica, New York",
+     "what": "Died",
+     "year": "1876"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Jameson (1884), entry 383",
+     "url": "https://archive.org/details/cogswellsinameri00jame"
+    }
+   ],
+   "years": "1798–1876",
+   "place": "Born Guilford, Connecticut. Died Attica, New York.",
+   "tagline": "Guilford, Conn., then Pittsford, N.Y."
+  },
+  {
+   "id": "thomas-cogswell",
+   "name": "Hon. Thomas Cogswell",
+   "sex": "m",
+   "years": "1746–1810",
+   "place": "Born Haverhill, Massachusetts.",
+   "link": "record",
+   "father": "nathaniel-cogswell",
+   "mother": "judith-badger",
+   "bio": "Born 4 August 1746 in Haverhill, Massachusetts, he married his cousin Ruth Badger in 1770. He served as an officer through the Revolutionary War, beginning as a captain in April 1775, fighting at Bunker Hill and rising to lieutenant colonel. After the war he settled on a farm in Gilmanton, New Hampshire, where he had a mill, served as town moderator and selectman, and was an original trustee of the Academy. From 1784 until his death he was a judge of the Court of Common Pleas (the 1845 Gilmanton history says chief justice). He died on 3 September 1810, and his church put up a stone at his grave.",
+   "journey": [
+    {
+     "place": "Haverhill, Massachusetts",
+     "what": "Born",
+     "year": "1746"
+    },
+    {
+     "place": "Haverhill, Massachusetts",
+     "what": "Married Ruth Badger and lived here",
+     "year": "1770"
+    },
+    {
+     "place": "Boston, Massachusetts",
+     "what": "Army service: Bunker Hill and the siege of Boston",
+     "year": "1775"
+    },
+    {
+     "place": "Gilmanton, New Hampshire",
+     "what": "Settled on a farm after the war",
+     "year": "about 1783"
+    },
+    {
+     "place": "Gilmanton, New Hampshire",
+     "what": "Appointed judge of the Court of Common Pleas",
+     "year": "1784"
+    },
+    {
+     "place": "Gilmanton, New Hampshire",
+     "what": "Died and buried",
+     "year": "1810"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Jameson (1884), pp. 91-93",
+     "url": "https://archive.org/details/cogswellsinameri00jame"
+    },
+    {
+     "label": "Lancaster, History of Gilmanton (1845), pp. 239 and 259",
+     "url": "https://archive.org/details/historyofgilmant00lanc"
+    },
+    {
+     "label": "SAR patriot record (confirms birth and death dates)",
+     "url": "https://sarpatriots.sar.org/patriot/display/135920"
+    }
+   ],
+   "tagline": "Revolutionary officer, judge · Gilmanton, N.H."
+  },
+  {
+   "id": "ruth-badger",
+   "name": "Ruth Badger",
+   "sex": "f",
+   "link": "record",
+   "bio": "Born 14 September 1751 in Haverhill, Massachusetts, a daughter of Gen. Joseph Badger of Gilmanton. She married her cousin Thomas Cogswell on 26 February 1770. While he was away in the Revolutionary War, she and the children lived at her father’s home in Gilmanton. They had eleven children, several of whom died young, and she died on 16 October 1839.",
+   "journey": [
+    {
+     "place": "Haverhill, Massachusetts",
+     "what": "Born",
+     "year": "1751"
+    },
+    {
+     "place": "Haverhill, Massachusetts",
+     "what": "Married Thomas Cogswell and lived here",
+     "year": "1770"
+    },
+    {
+     "place": "Gilmanton, New Hampshire",
+     "what": "Moved to her father’s home during the war; the family later settled nearby",
+     "year": "about 1775"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Jameson (1884), pp. 91-93",
+     "url": "https://archive.org/details/cogswellsinameri00jame"
+    },
+    {
+     "label": "History of Gilmanton (1845)",
+     "url": "https://archive.org/details/historyofgilmant00lanc"
+    }
+   ],
+   "years": "1751–1839",
+   "place": "Born Haverhill, Massachusetts.",
+   "tagline": "Haverhill, then Gilmanton, N.H."
+  },
+  {
+   "id": "nathaniel-cogswell",
+   "name": "Nathaniel Cogswell",
+   "sex": "m",
+   "years": "1707–1783",
+   "place": "Born Chebacco parish, Ipswich, Massachusetts.",
+   "link": "record",
+   "father": "lt-john-cogswell",
+   "mother": "hannah-goodhue",
+   "bio": "Born 19 January 1707 in Chebacco parish, Ipswich, he was about three when his father died. He went to work in a store in Haverhill as a boy and became a leading merchant there, joining the church in 1746. A 1742 bill of sale printed in the family history shows that he sold an enslaved boy named Cesar. In 1766 he retired to a farm in Atkinson, New Hampshire, where he gave land for the first meeting house. He lent large sums to supply soldiers in the Revolution, eight of his sons served in the army, and he died on 23 March 1783.",
+   "journey": [
+    {
+     "place": "Chebacco (now Essex), Massachusetts",
+     "what": "Born",
+     "year": "1707"
+    },
+    {
+     "place": "Haverhill, Massachusetts",
+     "what": "Went to work in a store as a boy, later a merchant"
+    },
+    {
+     "place": "Haverhill, Massachusetts",
+     "what": "Married Judith Badger (31 January)",
+     "year": "1740"
+    },
+    {
+     "place": "Atkinson, New Hampshire",
+     "what": "Retired to a farm",
+     "year": "1766"
+    },
+    {
+     "place": "Atkinson, New Hampshire",
+     "what": "Died",
+     "year": "1783"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Jameson (1884), pp. 45-47",
+     "url": "https://archive.org/details/cogswellsinameri00jame"
+    },
+    {
+     "label": "History of Gilmanton (1845), p. 259",
+     "url": "https://archive.org/details/historyofgilmant00lanc"
+    }
+   ],
+   "tagline": "Merchant · Haverhill, Mass."
+  },
+  {
+   "id": "judith-badger",
+   "name": "Judith Badger",
+   "sex": "f",
+   "link": "record",
+   "bio": "Born 3 February 1724 in Haverhill, Massachusetts, the only surviving daughter of the merchant Joseph Badger. She married Nathaniel Cogswell (the family history says she was sixteen) and joined the church in 1744. The history describes her as a woman of commanding figure and cultured manners, with a fair complexion, brown hair and blue eyes. She had many children, moved with her husband to Atkinson, New Hampshire, and died on 7 May 1810.",
+   "journey": [
+    {
+     "place": "Haverhill, Massachusetts",
+     "what": "Born",
+     "year": "1724"
+    },
+    {
+     "place": "Haverhill, Massachusetts",
+     "what": "Married Nathaniel Cogswell",
+     "year": "1740"
+    },
+    {
+     "place": "Atkinson, New Hampshire",
+     "what": "Moved here",
+     "year": "1766"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Jameson (1884), pp. 45-47",
+     "url": "https://archive.org/details/cogswellsinameri00jame"
+    }
+   ],
+   "years": "1724–1810",
+   "place": "Born Haverhill, Massachusetts.",
+   "tagline": "Haverhill, then Atkinson, N.H."
+  },
+  {
+   "id": "lt-john-cogswell",
+   "name": "Lt. John Cogswell",
+   "sex": "m",
+   "years": "1665–1710",
+   "place": "Chebacco parish, Ipswich, Massachusetts",
+   "link": "record",
+   "father": "william-cogswell-1619",
+   "mother": "susanna-hawkes",
+   "bio": "Born 12 May 1665 in Chebacco parish, Ipswich, a son of William Cogswell and Susanna Hawkes. He married Hannah Goodhue, held the rank of lieutenant, filled various town offices and was a church member. He died in 1710, aged forty-five, without a will, leaving property appraised at 889 pounds.",
+   "journey": [
+    {
+     "place": "Chebacco (now Essex), Massachusetts",
+     "what": "Born; later lived here with his wife",
+     "year": "1665"
+    },
+    {
+     "place": "Chebacco (now Essex), Massachusetts",
+     "what": "Died",
+     "year": "1710"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Jameson (1884), p. 27",
+     "url": "https://archive.org/details/cogswellsinameri00jame"
+    },
+    {
+     "label": "History and Genealogy of the Goodhue Family (gives death year 1701, which conflicts)",
+     "url": "https://archive.org/details/historygenealogy00good"
+    }
+   ],
+   "tagline": "Chebacco, Massachusetts"
+  },
+  {
+   "id": "hannah-goodhue",
+   "name": "Hannah Goodhue",
+   "sex": "f",
+   "link": "record",
+   "bio": "Born 4 July 1673 in Chebacco, a daughter of Deacon William Goodhue and Hannah Dane. She married Lt. John Cogswell and was left a widow with young children in 1710. In 1713 she married Lt. Thomas Perley of Boxford. She died on 25 December 1742.",
+   "journey": [
+    {
+     "place": "Chebacco (now Essex), Massachusetts",
+     "what": "Born",
+     "year": "1673"
+    },
+    {
+     "place": "Boxford, Massachusetts",
+     "what": "Married Lt. Thomas Perley and lived here",
+     "year": "1713"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Jameson (1884), p. 27",
+     "url": "https://archive.org/details/cogswellsinameri00jame"
+    },
+    {
+     "label": "History and Genealogy of the Goodhue Family",
+     "url": "https://archive.org/details/historygenealogy00good"
+    }
+   ],
+   "years": "1673–1742",
+   "place": "Born Chebacco, Massachusetts.",
+   "tagline": "Chebacco, Massachusetts"
+  },
+  {
+   "id": "william-cogswell-1619",
+   "name": "William Cogswell",
+   "sex": "m",
+   "years": "1619–1700",
+   "place": "Born Westbury Leigh, Wiltshire, England. Died Chebacco, Massachusetts.",
+   "link": "record",
+   "father": "john-cogswell-1592",
+   "mother": "elizabeth-thompson",
+   "bio": "Born in 1619 in Westbury Leigh, England, he came to New England with his parents at about sixteen and settled on the home farm at Chebacco. He led the effort to form Chebacco as its own parish with its own minister, and gave the land for its first meeting house. He was often chosen selectman and moderator of parish meetings. He married Susanna Hawkes in 1649 and died on 15 December 1700; a town meeting was adjourned so people could attend his funeral.",
+   "journey": [
+    {
+     "place": "Westbury Leigh, England",
+     "what": "Born; baptised March",
+     "year": "1619"
+    },
+    {
+     "place": "Pemaquid, Maine",
+     "what": "Shipwrecked on arrival",
+     "year": "1635"
+    },
+    {
+     "place": "Ipswich (Chebacco), Massachusetts",
+     "what": "Settled with his family",
+     "year": "1635"
+    },
+    {
+     "place": "Chebacco, Massachusetts",
+     "what": "Meeting house raised on land he gave",
+     "year": "1679"
+    },
+    {
+     "place": "Chebacco, Massachusetts",
+     "what": "Died",
+     "year": "1700"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Jameson (1884), pp. 9-10",
+     "url": "https://archive.org/details/cogswellsinameri00jame"
+    },
+    {
+     "label": "History and Genealogy of the Goodhue Family (Chebacco parish)",
+     "url": "https://archive.org/details/historygenealogy00good"
+    }
+   ],
+   "tagline": "Came from England at 16 · Chebacco, Mass."
+  },
+  {
+   "id": "susanna-hawkes",
+   "name": "Susanna Hawkes",
+   "sex": "f",
+   "link": "record",
+   "bio": "Born in 1633 in Charlestown, Massachusetts, a daughter of Adam Hawkes. She married William Cogswell in 1649 and they lived at Chebacco, where they raised a large family. She died before August 1696, when her husband’s will calls his wife deceased.",
+   "journey": [
+    {
+     "place": "Charlestown, Massachusetts",
+     "what": "Born",
+     "year": "1633"
+    },
+    {
+     "place": "Chebacco (now Essex), Massachusetts",
+     "what": "Married William Cogswell and lived here",
+     "year": "1649"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Jameson (1884), pp. 9-10",
+     "url": "https://archive.org/details/cogswellsinameri00jame"
+    },
+    {
+     "label": "Pane-Joyce Genealogy (lists Anne Browne with Adam Hawkes as her parents)",
+     "url": "https://mathcs.clarku.edu/~djoyce/gen/report/rr04/rr04_075.html"
+    }
+   ],
+   "years": "born 1633",
+   "place": "Born Charlestown, Massachusetts.",
+   "tagline": "Charlestown, then Chebacco, Mass."
+  },
+  {
+   "id": "john-cogswell-1592",
+   "name": "John Cogswell",
+   "sex": "m",
+   "years": "1592–1669",
+   "place": "Baptised Westbury Leigh, Wiltshire, England. Died Ipswich, Massachusetts.",
+   "link": "record",
+   "father": "edward-cogswell",
+   "mother": "alice-cogswell",
+   "bio": "Born about 1592 in Wiltshire, he was a clothier who made woollen cloth at Westbury Leigh, and in 1615 he married the vicar’s daughter, Elizabeth Thompson. In 1635 he sold his property and sailed from Bristol on the Angel Gabriel with his wife and eight children. The ship was wrecked at Pemaquid, Maine, on 15 August; the family survived, camped in a tent and lost many goods. He settled at Ipswich, became a freeman in 1636 and was granted 300 acres at Chebacco, now Essex. He died on 29 November 1669.",
+   "journey": [
+    {
+     "place": "Westbury Leigh, England",
+     "what": "Born",
+     "year": "about 1592"
+    },
+    {
+     "place": "Westbury, England",
+     "what": "Married Elizabeth Thompson; worked as a clothier",
+     "year": "1615"
+    },
+    {
+     "place": "Bristol, England",
+     "what": "Sailed on the Angel Gabriel",
+     "year": "1635"
+    },
+    {
+     "place": "Pemaquid, Maine",
+     "what": "Shipwrecked",
+     "year": "1635"
+    },
+    {
+     "place": "Ipswich, Massachusetts",
+     "what": "Settled; built a house in town",
+     "year": "1635"
+    },
+    {
+     "place": "Chebacco (now Essex), Massachusetts",
+     "what": "Granted 300 acres and moved there",
+     "year": "1636"
+    },
+    {
+     "place": "Ipswich, Massachusetts",
+     "what": "Died and buried",
+     "year": "1669"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Jameson (1884), introduction and pp. 1-8",
+     "url": "https://archive.org/details/cogswellsinameri00jame"
+    },
+    {
+     "label": "Wikipedia: John Cogswell",
+     "url": "https://en.wikipedia.org/wiki/John_Cogswell"
+    },
+    {
+     "label": "Wikipedia: Cogswell's Grant",
+     "url": "https://en.wikipedia.org/wiki/Cogswell%27s_Grant"
+    }
+   ],
+   "tagline": "Clothier, shipwrecked 1635 · Ipswich, Mass."
+  },
+  {
+   "id": "elizabeth-thompson",
+   "name": "Elizabeth Thompson",
+   "sex": "f",
+   "place": "Westbury, England. Died Ipswich, Massachusetts.",
+   "link": "record",
+   "bio": "A daughter of the Rev. William Thompson, vicar of Westbury from 1603 to 1623, and his wife Phillis, who died in 1608. She married John Cogswell on 10 September 1615. In 1635 she sailed to New England with her husband and eight children and survived the wreck of the Angel Gabriel. She lived in Ipswich and died on 2 June 1676.",
+   "journey": [
+    {
+     "place": "Westbury, England",
+     "what": "Married John Cogswell",
+     "year": "1615"
+    },
+    {
+     "place": "Pemaquid, Maine",
+     "what": "Shipwrecked on arrival",
+     "year": "1635"
+    },
+    {
+     "place": "Ipswich, Massachusetts",
+     "what": "Settled",
+     "year": "1635"
+    },
+    {
+     "place": "Ipswich, Massachusetts",
+     "what": "Died (the place is assumed from her residence)",
+     "year": "1676"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Jameson (1884)",
+     "url": "https://archive.org/details/cogswellsinameri00jame"
+    },
+    {
+     "label": "History of Gilmanton (1845), p. 259",
+     "url": "https://archive.org/details/historyofgilmant00lanc"
+    }
+   ],
+   "years": "died 1676",
+   "tagline": "Vicar’s daughter · Westbury, England"
+  },
+  {
+   "id": "edward-cogswell",
+   "name": "Edward Cogswell",
+   "sex": "m",
+   "place": "Westbury Leigh, Wiltshire, England",
+   "link": "record",
+   "bio": "A clothier of Westbury Leigh, Wiltshire, he was a son of Robert Cogswell and followed his father’s trade. He held property including Ludborne, land at Horningsham and Ripond Mills near Frome. He made his will in June 1615; it was proved in January 1616 and left money, goods and leases to his son John.",
+   "journey": [
+    {
+     "place": "Westbury Leigh, England",
+     "what": "Worked as a clothier; made his will",
+     "year": "1615"
+    },
+    {
+     "place": "Westbury, England",
+     "what": "Died and buried in the churchyard",
+     "year": "1616"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Jameson (1884), introduction pp. xiii-xv",
+     "url": "https://archive.org/details/cogswellsinameri00jame"
+    },
+    {
+     "label": "Index of Prerogative Court of Canterbury Wills 1605-1619 (British Record Society, Index Library vol. 43)",
+     "url": "https://archive.org/details/indexlibrary4316brit"
+    }
+   ],
+   "years": "died 1616",
+   "tagline": "Clothier · Westbury Leigh, England"
+  },
+  {
+   "id": "alice-cogswell",
+   "name": "Alice Cogswell",
+   "sex": "f",
+   "place": "Westbury Leigh, Wiltshire, England",
+   "link": "record",
+   "bio": "Wife of Edward Cogswell of Westbury Leigh. Her own will, as printed by Jameson, leaves money, linen and clothing to her children and grandchildren and names her son John as executor. It was proved on 11 May 1616, a few months after her husband’s.",
+   "journey": [
+    {
+     "place": "Westbury Leigh, England",
+     "what": "Died, a widow",
+     "year": "1616"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Jameson (1884), introduction pp. xiv-xv",
+     "url": "https://archive.org/details/cogswellsinameri00jame"
+    },
+    {
+     "label": "Index of PCC Wills 1605-1619",
+     "url": "https://archive.org/details/indexlibrary4316brit"
+    }
+   ],
+   "years": "died 1616",
+   "tagline": "Westbury Leigh, England"
+  },
+  {
+   "id": "james-breck",
+   "name": "James Breck",
+   "sex": "m",
+   "years": "1780–1871",
+   "place": "Born Boston. Moved to Rochester, New York, in 1840.",
+   "link": "record",
+   "father": "william-breck",
+   "mother": "margaret-thomas",
+   "bio": "James Breck was born in Boston on 8 May 1780 and grew up on his father’s farm at Claremont, New Hampshire, with only the common school’s winter schooling. He was a merchant at Croydon from 1804 and at Newport from 1816, served as selectman and state representative from both towns, and was a trustee of Newport Academy. In Newport he built a brick store, co-built the Eagle Hotel with Josiah Forsaith and served on the committee that built the South Church. He married Martha Burr in 1811, moved to Rochester, New York, in 1840, and died there on 15 October 1871.",
+   "journey": [
+    {
+     "place": "Boston, Massachusetts",
+     "what": "Born 8 May",
+     "year": "1780"
+    },
+    {
+     "place": "Claremont, New Hampshire",
+     "what": "Family moved to a small farm (his own letter and Waite’s town history give 1792; the genealogy entry says 1794)",
+     "year": "1792"
+    },
+    {
+     "place": "Croydon, New Hampshire",
+     "what": "Went into trade; later a selectman and representative",
+     "year": "1804"
+    },
+    {
+     "place": "Croydon, New Hampshire",
+     "what": "Married Martha Burr (7 November)",
+     "year": "1811"
+    },
+    {
+     "place": "Newport, New Hampshire",
+     "what": "Moved here; merchant, selectman, representative (1822, 1836)",
+     "year": "1816"
+    },
+    {
+     "place": "Rochester, New York",
+     "what": "Moved here; lived in comparative retirement for his last twenty years",
+     "year": "1840"
+    },
+    {
+     "place": "Rochester, New York",
+     "what": "Died 15 October, aged 91",
+     "year": "1871"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Genealogy of the Breck Family (1889), pp. 52, 204-205, 212-213",
+     "url": "https://archive.org/details/genealogyofbreck00brec"
+    },
+    {
+     "label": "Wheeler, History of Newport, N.H. (1879), pp. 307-308",
+     "url": "https://archive.org/details/historyofnewport1766whee"
+    },
+    {
+     "label": "Waite, History of Claremont (1895), the Breck farm",
+     "url": "https://archive.org/details/historyoftownofc00inwait"
+    }
+   ],
+   "tagline": "Merchant · Newport, N.H., then Rochester",
+   "photo": "photos/james-breck.jpg",
+   "photoCredit": "Engraving from the Genealogy of the Breck Family (1889)."
+  },
+  {
+   "id": "martha-burr",
+   "name": "Martha Burr",
+   "sex": "f",
+   "link": "record",
+   "bio": "Martha Burr was born in July 1794 at Croydon, New Hampshire, the daughter of Capt. Martin Burr of that town. She married James Breck on 7 November 1811, and they lived in Croydon, Newport and, from 1840, Rochester. The genealogy remembers her as a person of great force of character and grace of manners. The couple celebrated their golden wedding in 1861, and she died in Rochester on 2 April 1869.",
+   "journey": [
+    {
+     "place": "Croydon, New Hampshire",
+     "what": "Born in July",
+     "year": "1794"
+    },
+    {
+     "place": "Croydon, New Hampshire",
+     "what": "Married James Breck",
+     "year": "1811"
+    },
+    {
+     "place": "Newport, New Hampshire",
+     "what": "Moved here with James",
+     "year": "1816"
+    },
+    {
+     "place": "Rochester, New York",
+     "what": "Moved here",
+     "year": "1840"
+    },
+    {
+     "place": "Rochester, New York",
+     "what": "Died 2 April",
+     "year": "1869"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Genealogy of the Breck Family (1889), p. 52",
+     "url": "https://archive.org/details/genealogyofbreck00brec"
+    },
+    {
+     "label": "Wheeler, History of Newport, N.H. (1879), p. 308",
+     "url": "https://archive.org/details/historyofnewport1766whee"
+    }
+   ],
+   "years": "1794–1869",
+   "place": "Born Croydon, New Hampshire. Died Rochester, New York.",
+   "tagline": "Croydon, N.H., then Rochester"
+  },
+  {
+   "id": "william-breck",
+   "name": "William Breck",
+   "sex": "m",
+   "years": "1745–1819",
+   "place": "Born Boston. Died Claremont, New Hampshire.",
+   "link": "record",
+   "father": "john-breck-1705",
+   "bio": "William Breck was born in Boston on 11 May 1745 and married Margaret Thomas on 11 July 1771. He was in the hardware business but, like many others, was much reduced in means during the Revolutionary years. In 1792 he settled on a small farm at Claremont, New Hampshire, where he held a number of town offices. He died there on 22 November 1819.",
+   "journey": [
+    {
+     "place": "Boston, Massachusetts",
+     "what": "Born 11 May",
+     "year": "1745"
+    },
+    {
+     "place": "West Claremont, New Hampshire",
+     "what": "Bought and settled on a farm with Connecticut River meadow (the genealogy entry says 1794)",
+     "year": "1792"
+    },
+    {
+     "place": "Claremont, New Hampshire",
+     "what": "Died 22 November, aged 74",
+     "year": "1819"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Genealogy of the Breck Family (1889), pp. 39, 204-205",
+     "url": "https://archive.org/details/genealogyofbreck00brec"
+    },
+    {
+     "label": "Waite, History of Claremont (1895): the Breck farm; a literary society of the 1790s met at William Breck's house (p. 145; may mean father or son)",
+     "url": "https://archive.org/details/historyoftownofc00inwait"
+    }
+   ],
+   "mother": "margaret-thomas-1709",
+   "tagline": "Merchant, then farmer · Claremont, N.H."
+  },
+  {
+   "id": "margaret-thomas",
+   "name": "Margaret Thomas",
+   "sex": "f",
+   "link": "record",
+   "bio": "Margaret Thomas was the daughter of Dr. William Thomas of Plymouth, Massachusetts. She married William Breck in 1771 and the family moved from Boston to a farm at Claremont, New Hampshire. The genealogy lists thirteen children, several of whom died in infancy. She died on 4 February 1820, a few months after her husband.",
+   "journey": [
+    {
+     "place": "Claremont, New Hampshire",
+     "what": "Moved to the farm (the genealogy entry says 1794)",
+     "year": "1792"
+    },
+    {
+     "place": "Claremont, New Hampshire",
+     "what": "Died 4 February (place not stated; presumed at the farm)",
+     "year": "1820"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Genealogy of the Breck Family (1889), pp. 39-40",
+     "url": "https://archive.org/details/genealogyofbreck00brec"
+    }
+   ],
+   "years": "died 1820",
+   "place": "Plymouth and Boston, Massachusetts. Died Claremont, New Hampshire.",
+   "tagline": "Plymouth, Mass., then Claremont, N.H."
+  },
+  {
+   "id": "john-breck-1705",
+   "name": "John Breck",
+   "sex": "m",
+   "years": "1705–1761",
+   "place": "Boston, Massachusetts",
+   "link": "record",
+   "father": "john-breck-1680",
+   "mother": "ann-patteshall",
+   "bio": "John Breck was born on 31 August 1705 and married Margaret Thomas, his stepfather’s daughter, on 18 January 1727. He was a Boston merchant with extensive business, largely in the Newfoundland fishery, and had a warehouse at Clark’s wharf in the North End. In 1758 he was in partnership with his brother Robert, and his mansion house was in Ship Street. He died in 1761, leaving an estate of over 2,767 pounds.",
+   "journey": [
+    {
+     "place": "Boston, Massachusetts",
+     "what": "Born 31 August (the genealogy’s appendix says Boston was the birthplace of James Breck’s grandfather)",
+     "year": "1705"
+    },
+    {
+     "place": "Boston, Massachusetts",
+     "what": "Married Margaret Thomas (place of the marriage itself not stated)",
+     "year": "1727"
+    },
+    {
+     "place": "North End, Boston, Massachusetts",
+     "what": "Warehouse at Clark’s wharf (1734 to 1747)",
+     "year": "1734"
+    },
+    {
+     "place": "Boston, Massachusetts",
+     "what": "Died (place inferred from his residence)",
+     "year": "1761"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Genealogy of the Breck Family (1889), pp. 18, 212",
+     "url": "https://archive.org/details/genealogyofbreck00brec"
+    }
+   ],
+   "tagline": "Merchant · Boston"
+  },
+  {
+   "id": "john-breck-1680",
+   "name": "John Breck",
+   "sex": "m",
+   "years": "1680–1713",
+   "place": "Boston, Massachusetts",
+   "link": "record",
+   "father": "capt-john-breck",
+   "bio": "John Breck was born on 22 December 1680, the son of Capt. John and Susanna Breck of Dorchester. He lived in Boston near the old North Church and was a cooper and merchant. He married Ann Patteshall on 21 October 1703. He died on 16 February 1713.",
+   "journey": [
+    {
+     "place": "Boston, Massachusetts",
+     "what": "Married Ann Patteshall; lived near the old North Church; cooper and merchant",
+     "year": "1703"
+    },
+    {
+     "place": "Boston, Massachusetts",
+     "what": "Died 16 February (place inferred from his residence)",
+     "year": "1713"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Genealogy of the Breck Family (1889), pp. 14-16",
+     "url": "https://archive.org/details/genealogyofbreck00brec"
+    }
+   ],
+   "mother": "susanna-breck",
+   "tagline": "Cooper and merchant · Boston"
+  },
+  {
+   "id": "ann-patteshall",
+   "name": "Ann Patteshall",
+   "sex": "f",
+   "link": "record",
+   "bio": "Ann Patteshall was the daughter of Richard and Martha Patteshall. She married John Breck of Boston on 21 October 1703. After his death she married William Thomas on 21 October 1717, as his second wife, and had two more children, William and Ann.",
+   "journey": [
+    {
+     "place": "Boston, Massachusetts",
+     "what": "Married John Breck and lived near the old North Church",
+     "year": "1703"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Genealogy of the Breck Family (1889), p. 16",
+     "url": "https://archive.org/details/genealogyofbreck00brec"
+    }
+   ],
+   "place": "Boston, Massachusetts",
+   "tagline": "Boston"
+  },
+  {
+   "id": "capt-john-breck",
+   "name": "Capt. John Breck",
+   "sex": "m",
+   "years": "1651–1691",
+   "place": "Dorchester, Massachusetts",
+   "link": "record",
+   "father": "edward-breck",
+   "bio": "Capt. John Breck was born in 1651, the son of Edward Breck and his second wife Isabel. He was a tanner in the Squantum part of Dorchester, engaged in various kinds of business, and held the rank of captain. He was on a town committee to lay out school land in 1683 and was a Dorchester selectman in 1685, 1686 and 1688. He died on 17 February 1691 (his gravestone reads 1690, in the old-style calendar), and the stone stands in the North Burying Place at Upham’s Corner.",
+   "journey": [
+    {
+     "place": "Dorchester, Massachusetts",
+     "what": "Born",
+     "year": "1651"
+    },
+    {
+     "place": "Dorchester, Massachusetts",
+     "what": "Town committee for school land; selectman 1685, 1686, 1688",
+     "year": "1683"
+    },
+    {
+     "place": "Dorchester, Massachusetts",
+     "what": "Died 17 February",
+     "year": "1691"
+    },
+    {
+     "place": "North Burying Place, Upham’s Corner, Dorchester, Massachusetts",
+     "what": "Gravestone stands here beside that of his son, Ensign Edward",
+     "year": "1691"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Genealogy of the Breck Family (1889) and 1917 supplement",
+     "url": "https://archive.org/details/genealogyofbreck00brec"
+    },
+    {
+     "label": "Clapp, History of the Town of Dorchester",
+     "url": "https://archive.org/details/historyoftownofd00clap"
+    }
+   ],
+   "mother": "isabel-rigby",
+   "tagline": "Tanner and selectman · Dorchester, Mass."
+  },
+  {
+   "id": "edward-breck",
+   "name": "Edward Breck",
+   "sex": "m",
+   "years": "about 1595–1662",
+   "place": "Probably born in Lancashire, England. Settled in Dorchester, Massachusetts.",
+   "link": "record",
+   "bio": "Edward Breck was born in Lancashire, probably about 1595, and came to Dorchester, Massachusetts, in 1635, probably with the Rev. Richard Mather. A yeoman, he joined the church in 1636, was a selectman in several years from 1642 to 1656, and built one of the town’s early mills. In the 1650s he was one of the first managers of the new town of Lancaster, Massachusetts, but soon returned to Dorchester. His first wife died about 1645, he married Isabel Rigby in 1647, and he died on 2 November 1662.",
+   "journey": [
+    {
+     "place": "Lancashire, England",
+     "what": "Born (probably)",
+     "year": "about 1595"
+    },
+    {
+     "place": "Dorchester, Massachusetts",
+     "what": "Arrived from England, probably on the ship James; lived on what became Adams Street",
+     "year": "1635"
+    },
+    {
+     "place": "Dorchester, Massachusetts",
+     "what": "Selectman",
+     "year": "1642"
+    },
+    {
+     "place": "Dorchester, Massachusetts",
+     "what": "Given Smelt Brook Creek on condition he set up a mill there; built what became the tide mill",
+     "year": "1645"
+    },
+    {
+     "place": "Lancaster, Massachusetts",
+     "what": "Petitioner and prudential manager of the new town; stayed only a short time",
+     "year": "1653"
+    },
+    {
+     "place": "Dorchester, Massachusetts",
+     "what": "Died 2 November; no gravestone found",
+     "year": "1662"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Genealogy of the Breck Family (1889) and 1917 supplement",
+     "url": "https://archive.org/details/genealogyofbreck00brec"
+    },
+    {
+     "label": "Clapp, History of the Town of Dorchester",
+     "url": "https://archive.org/details/historyoftownofd00clap"
+    }
+   ],
+   "tagline": "From Lancashire, 1635 · Dorchester, Mass."
+  },
+  {
+   "id": "morgan-obrien-sr",
+   "name": "Morgan O’Brien",
+   "sex": "m",
+   "years": "1820–1871",
+   "place": "Born in Ireland. Merchant in New York.",
+   "link": "lead",
+   "bio": "Morgan J. O’Brien’s father was a merchant who had come from southern Ireland about 30 years before his son was born in New York in 1852.",
+   "journey": [
+    {
+     "place": "Southern Ireland",
+     "what": "Came from here"
+    },
+    {
+     "place": "New York City, New York",
+     "what": "Son Morgan born here; the father is described as a merchant",
+     "year": "1852"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Historical Society of the New York Courts biography",
+     "url": "https://history.nycourts.gov/biography/morgan-j-obrien/"
+    }
+   ],
+   "tagline": "Merchant from southern Ireland · New York"
+  },
+  {
+   "id": "mary-burke",
+   "name": "Mary Ann Burke",
+   "sex": "f",
+   "place": "Born in Ireland",
+   "link": "lead",
+   "tagline": "Born in Ireland"
+  },
+  {
+   "id": "thomas-crimmins",
+   "name": "Thomas Crimmins",
+   "sex": "m",
+   "years": "born 1812",
+   "place": "Born Limerick, Ireland. Contractor in New York.",
+   "link": "record",
+   "bio": "Thomas Crimmins was born in the city of Limerick in 1812 and was bred to the gardener’s trade. He came to New York in 1837 and became head gardener at Mount Vernon, the East River country estate of Thomas Addis Emmet Jr., where the flowers and produce he raised won prizes. In 1849 he became a contractor on public and private works, building streets and other projects in the growing city and investing in lots. His son John D. Crimmins became his partner in the firm, and Thomas retired about 1872, when another son, Thomas E. Crimmins, took his place.",
+   "journey": [
+    {
+     "place": "Limerick, Ireland",
+     "what": "Born",
+     "year": "1812"
+    },
+    {
+     "place": "New York City, New York",
+     "what": "Arrived; became gardener in charge of Thomas Addis Emmet Jr.’s estate, Mount Vernon, on the East River",
+     "year": "1837"
+    },
+    {
+     "place": "Near 59th Street and Second Avenue, Manhattan",
+     "what": "Lived in a house he built on the old Boston Post Road",
+     "year": "by 1844"
+    },
+    {
+     "place": "New York City, New York",
+     "what": "Became a contractor",
+     "year": "1849"
+    },
+    {
+     "place": "New York City, New York",
+     "what": "Retired from the firm",
+     "year": "about 1872"
+    }
+   ],
+   "sources": [
+    {
+     "label": "E. J. McGuire, A Memoir of John D. Crimmins, Journal of the American Irish Historical Society vol. 17 (1918)",
+     "url": "https://archive.org/details/journalofamerica17amer"
+    },
+    {
+     "label": "Leslie's History of the Greater New York, vol. 3, p. 375",
+     "url": "https://archive.org/details/leslieshistoryof32vanp"
+    }
+   ],
+   "tagline": "Gardener, then contractor · New York"
+  },
+  {
+   "id": "johanna-okeefe",
+   "name": "Johanna O’Keeffe",
+   "sex": "f",
+   "link": "record",
+   "bio": "Johanna O’Keeffe married Thomas Crimmins soon after he came to New York from Ireland in 1837. Their son John D. Crimmins was born in 1844 at the family’s house near what is now 59th Street and Second Avenue.",
+   "journey": [
+    {
+     "place": "New York",
+     "what": "Married Thomas Crimmins",
+     "year": "1837 or soon after"
+    },
+    {
+     "place": "Near 59th Street and Second Avenue, Manhattan",
+     "what": "Son John D. born at the family house here",
+     "year": "1844"
+    }
+   ],
+   "sources": [
+    {
+     "label": "McGuire, A Memoir of John D. Crimmins (1918)",
+     "url": "https://archive.org/details/journalofamerica17amer"
+    }
+   ],
+   "place": "New York",
+   "tagline": "New York"
+  },
+  {
+   "id": "percy-aden",
+   "name": "Percy A. Aden",
+   "sex": "m",
+   "years": "1872–1943",
+   "place": "Born Paris, Tennessee. Died Memphis.",
+   "note": "Railroad conductor. Matched through his death certificate, signed by “Mrs. George S. Johnston”.",
+   "father": "bennett-aden",
+   "mother": "mary-yowell",
+   "link": "lead",
+   "bio": "Percy A. Aden was a railroad conductor, born in Paris, Tennessee, in 1872; he died in Memphis in 1943. A P. A. Aden was president of the Linden Motor Company in Memphis in 1926, where George Sim Johnston Sr. was general manager; whether that was Percy is not confirmed.",
+   "journey": [
+    {
+     "place": "Paris, Tennessee",
+     "what": "Born",
+     "year": "1872"
+    },
+    {
+     "place": "Memphis, Tennessee",
+     "what": "Died",
+     "year": "1943"
+    }
+   ],
+   "tagline": "Railroad conductor · Memphis"
+  },
+  {
+   "id": "may-irion",
+   "name": "May Irion",
+   "sex": "f",
+   "years": "1874–1957",
+   "place": "Memphis, Tennessee",
+   "note": "Matched by address: she died at the Johnston home on Avalon Street.",
+   "father": "john-irion",
+   "mother": "elizabeth-walters",
+   "link": "lead",
+   "bio": "May Irion died in Memphis in 1957, at the Johnston home on Avalon Street.",
+   "journey": [
+    {
+     "place": "Memphis, Tennessee",
+     "what": "Died at the Johnston home on Avalon Street",
+     "year": "1957"
+    }
+   ],
+   "tagline": "Memphis, Tennessee"
+  },
+  {
+   "id": "bennett-aden",
+   "name": "Bennett S. Aden",
+   "sex": "m",
+   "link": "lead",
+   "bio": "The Henry County wills index lists a Bennett S. Aden under 1884. The will or estate file itself was not seen, so it is not confirmed that this is Percy’s father.",
+   "journey": [
+    {
+     "place": "Henry County, Tennessee",
+     "what": "Name appears in the county wills index (probably an estate or will filing)",
+     "year": "1884"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Henry County Wills Index 1822-1902 (lists 'Aden, Bennett S', 1884)",
+     "url": "https://www.henrycountyarchive.org/wp-content/uploads/2019/10/Wills_Index_A-J-1_1822-1902.pdf"
+    }
+   ],
+   "tagline": "Henry County, Tennessee"
+  },
+  {
+   "id": "mary-yowell",
+   "name": "Mary Yowell",
+   "sex": "f",
+   "link": "lead"
+  },
+  {
+   "id": "john-irion",
+   "name": "Dr. John Thomas Irion",
+   "sex": "m",
+   "link": "lead",
+   "bio": "Dr. John Thomas Irion (1837-1908) was a physician of Paris, Tennessee. In the Confederate army he served in the Fifth Tennessee Infantry: a lieutenant who was detailed to act as surgeon after Shiloh, then captain, wounded and captured at Perryville, resigning in 1863 and becoming inspector of Cheatham’s Division hospitals. His obituary in the Journal of the American Medical Association credits him with a University of Nashville medical degree in 1872, fifteen years as editor of the Paris Post-Intelligencer and four years as postmaster of Paris. He was Grand Master of Tennessee Freemasons in the early 1880s. He died at home in Paris on August 9, 1908, after several years of lung disease.",
+   "journey": [
+    {
+     "place": "Henry County, Tennessee",
+     "what": "Second lieutenant in Company G, Fifth Tennessee Infantry, C.S.A.; later its captain",
+     "year": "1861"
+    },
+    {
+     "place": "Perryville, Kentucky",
+     "what": "Wounded and captured while captain",
+     "year": "1862"
+    },
+    {
+     "place": "Nashville, Tennessee",
+     "what": "Medical degree, University of Nashville",
+     "year": "1872"
+    },
+    {
+     "place": "Paris, Tennessee",
+     "what": "Advertised as proprietor of the West Tennessee Nurseries",
+     "year": "1874"
+    },
+    {
+     "place": "Nashville, Tennessee",
+     "what": "Grand Master of Tennessee Masons at the annual Grand Lodge meeting",
+     "year": "1882"
+    },
+    {
+     "place": "Paris, Tennessee",
+     "what": "Signed a letter as editor of the Paris Post-Intelligencer",
+     "year": "1901"
+    },
+    {
+     "place": "Paris, Tennessee",
+     "what": "Died at home, August 9, aged 71",
+     "year": "1908"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Rennolds, History of the Henry County Commands (1904)",
+     "url": "https://archive.org/details/historyofhenryco00renn"
+    },
+    {
+     "label": "Obituary, Journal of the American Medical Association, Aug. 29, 1908",
+     "url": "https://archive.org/details/sim_jama_1908-08-29_51_9"
+    },
+    {
+     "label": "Masonic Grand Lodge abstracts of proceedings (1881-82)",
+     "url": "https://archive.org/details/1881abstractsofp00free"
+    },
+    {
+     "label": "Weekly Intelligencer abstracts, Paris, Tenn., 1874 (editor's note also cites a photo in W. P. Greene's 1900 book, p. 18)",
+     "url": "https://www.tngenweb.org/records/henry/misc/gswip/gswip-07.htm"
+    },
+    {
+     "label": "John Witt Irion biography, Who's Who in Tennessee (1911)",
+     "url": "http://genealogytrails.com/tenn/gibson/biographies_i.html"
+    },
+    {
+     "label": "Park's Floral Guide 1902, with Irion's letter dated 1901",
+     "url": "https://archive.org/details/CAT31285732"
+    },
+    {
+     "label": "Congressional Record vol. 40 (1906), relief of John T. Irion, late postmaster at Paris",
+     "url": "https://archive.org/details/sim_congressional-record-proceedings-and-debates_february-26-1906-march-20-1906_40"
+    }
+   ],
+   "years": "1837–1908",
+   "place": "Paris, Tennessee",
+   "tagline": "Physician and editor · Paris, Tenn.",
+   "photo": "photos/john-irion.jpg",
+   "photoCredit": "As a Confederate captain, 1860s. From E. H. Rennolds, A History of the Henry County Commands (1904)."
+  },
+  {
+   "id": "elizabeth-walters",
+   "name": "Mary E. Walters",
+   "sex": "f",
+   "link": "lead",
+   "bio": "Mary E. Walters was the daughter of the Rev. Spencer Walters and Mary (Randle) Walters. She married J. T. Irion, a physician, and their son John Witt Irion, later a minister of the Methodist Episcopal Church, South, was born in Paris, Tennessee, in 1870.",
+   "journey": [
+    {
+     "place": "Paris, Tennessee",
+     "what": "Son John Witt Irion born",
+     "year": "1870"
+    }
+   ],
+   "sources": [
+    {
+     "label": "John Witt Irion biography, Who's Who in Tennessee (1911)",
+     "url": "http://genealogytrails.com/tenn/gibson/biographies_i.html"
+    }
+   ],
+   "place": "Paris, Tennessee",
+   "tagline": "Paris, Tennessee"
+  },
+  {
+   "id": "arthur-lindsay",
+   "name": "Arthur Lindsay",
+   "sex": "m",
+   "note": "Also spelled Lindsley.",
+   "link": "record",
+   "bio": "Arthur Lindsley (also written Lindsay or Lindsey) was the father of Elizabeth, who married George Johnston in 1841.",
+   "sources": [
+    {
+     "label": "Goodspeed, Lauderdale County biographies (1886)",
+     "url": "https://tngenweb.org/lauderdale/2022/01/10/johnston-rev-george/"
+    }
+   ],
+   "tagline": "Orange County, North Carolina"
+  },
+  {
+   "id": "james-johnston",
+   "name": "James Johnston",
+   "sex": "m",
+   "years": "born 1765",
+   "place": "Orange County, North Carolina",
+   "father": "george-ii",
+   "mother": "catherine-mcneil",
+   "link": "lead",
+   "bio": "James Johnston married Margaret Craig in Orange County on 4 March 1788. A compiled family page calls him a son of George Johnston and Catherine McNeil and lists seven children born at New Hope: Elleanor, Mary, George, Catherine, Isabel, David and Margaret. A James Johnston, brother of Eleanor King and son of George Johnston Sr. of the Hawfields, swore he was present at her 1778 wedding; this is probably the same man, but no source seen says so.",
+   "journey": [
+    {
+     "place": "Orange County, North Carolina",
+     "what": "Married Margaret Craig on 4 March",
+     "year": "1788"
+    },
+    {
+     "place": "New Hope, North Carolina",
+     "what": "Children born here (compiled page)",
+     "year": "1789–1802"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Craig family compiled page",
+     "url": "https://www.oocities.org/heartland/meadows/9791/wmped.htm"
+    },
+    {
+     "label": "George Ely Russell collection",
+     "url": "https://archive.org/details/geoelyrussellcoll53"
+    },
+    {
+     "label": "DAR magazine, August 1946: pension papers of Baxter and Ellen King",
+     "url": "https://archive.org/details/sim_american-spirit_1946-08_80_8"
+    }
+   ],
+   "tagline": "New Hope, North Carolina"
+  },
+  {
+   "id": "margaret-craig",
+   "name": "Margaret Craig",
+   "sex": "f",
+   "years": "born 1769",
+   "father": "david-craig",
+   "mother": "eleanor-johnston",
+   "link": "lead",
+   "bio": "Margaret Elizabeth Craig was born in Orange County on 15 August 1769, according to a compiled family page. She married James Johnston in 1788, and the page lists seven children. It says she died in 1816 at New Hope.",
+   "journey": [
+    {
+     "place": "Orange County, North Carolina",
+     "what": "Born (compiled page)",
+     "year": "1769"
+    },
+    {
+     "place": "Orange County, North Carolina",
+     "what": "Married James Johnston",
+     "year": "1788"
+    },
+    {
+     "place": "New Hope, North Carolina",
+     "what": "Died (compiled page only)",
+     "year": "1816"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Craig family compiled page",
+     "url": "https://www.oocities.org/heartland/meadows/9791/wmped.htm"
+    },
+    {
+     "label": "George Ely Russell collection (1788 marriage)",
+     "url": "https://archive.org/details/geoelyrussellcoll53"
+    }
+   ],
+   "tagline": "New Hope, North Carolina"
+  },
+  {
+   "id": "david-craig",
+   "name": "David Craig",
+   "sex": "m",
+   "link": "lead",
+   "bio": "David Craig was a son of William Craige, a Scotch-Irish settler who came from Pennsylvania to the Hawfields and then, about 1750, to New Hope Creek. David settled his own place on the north bank of the creek. He died on 2 November 1785, and the church historian D. I. Craig read a stone marked “D. C - N. 2 - 1785” in the old New Hope graveyard as his.",
+   "journey": [
+    {
+     "place": "Scotland",
+     "what": "Born in November (compiled page only; the church history indicates the family came from Ireland)",
+     "year": "1731"
+    },
+    {
+     "place": "New Hope Creek, Orange County, North Carolina",
+     "what": "Settled what was later called the Currie place"
+    },
+    {
+     "place": "New Hope, North Carolina",
+     "what": "Died 2 November; probably buried in the old New Hope graveyard",
+     "year": "1785"
+    }
+   ],
+   "sources": [
+    {
+     "label": "D. I. Craig, A Historical Sketch of New Hope Church",
+     "url": "https://archive.org/details/historicalsketch00crai"
+    },
+    {
+     "label": "Craig family compiled page",
+     "url": "https://www.oocities.org/heartland/meadows/9791/wmped.htm"
+    }
+   ],
+   "years": "died 1785",
+   "place": "New Hope, Orange County, North Carolina",
+   "tagline": "Settler on New Hope Creek, N.C."
+  },
+  {
+   "id": "eleanor-johnston",
+   "name": "Eleanor Johnston",
+   "sex": "f",
+   "link": "lead",
+   "bio": "A compiled family page says Eleanor Johnston, daughter of John Johnston, married David Craig in 1768. A church history instead names David Craig’s wife as Nellie Turner of the Hawfields.",
+   "journey": [
+    {
+     "place": "Mecklenburg County, North Carolina",
+     "what": "Married David Craig (compiled page only; doubtful, since a daughter is listed as born in Orange County in 1769)",
+     "year": "1768"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Craig family compiled page",
+     "url": "https://www.oocities.org/heartland/meadows/9791/wmped.htm"
+    },
+    {
+     "label": "D. I. Craig, New Hope Church history",
+     "url": "https://archive.org/details/historicalsketch00crai"
+    }
+   ],
+   "note": "A church history names David Craig’s wife as Nellie Turner instead.",
+   "tagline": "Hawfields, North Carolina"
+  },
+  {
+   "id": "george-ii",
+   "name": "George Johnston",
+   "sex": "m",
+   "years": "born 1730s",
+   "place": "Orange County, North Carolina",
+   "note": "Still living in 1790.",
+   "father": "george-i",
+   "link": "lead",
+   "bio": "George Johnston Sr. of the Hawfields, probably this man, was a Revolutionary War soldier and pensioner. His daughter Eleanor, born there on 1 May 1759, married Baxter King, later a cavalry captain, at her father’s house in January 1778. A George Johnston also appears among people who obtained state title to Hawfields land, with 435 acres on Haw Creek in 1779.",
+   "journey": [
+    {
+     "place": "Hawfields, North Carolina",
+     "what": "Living here; daughter Eleanor married at his house",
+     "year": "1778"
+    },
+    {
+     "place": "Haw Creek, Orange County, North Carolina",
+     "what": "A George Johnston obtained title to 435 acres (listed under 3 September)",
+     "year": "1779"
+    }
+   ],
+   "sources": [
+    {
+     "label": "DAR magazine, August 1946: pension papers of Baxter and Ellen King",
+     "url": "https://archive.org/details/sim_american-spirit_1946-08_80_8"
+    },
+    {
+     "label": "H. S. Turner, Church in the Old Fields",
+     "url": "https://archive.org/details/churchintheoldfi00turn"
+    },
+    {
+     "label": "The Herndon Family of Virginia",
+     "url": "https://archive.org/details/herndonfamilyofv21hern"
+    }
+   ],
+   "tagline": "Hawfields, North Carolina"
+  },
+  {
+   "id": "catherine-mcneil",
+   "name": "Margaret Nealey",
+   "sex": "f",
+   "link": "lead",
+   "bio": "Two printed sources name the wife of George Johnston Sr. of the Hawfields as a Nealey, and one gives her as Margaret Nealey. A compiled family page calls her Catherine McNeil; a note in the DAR magazine says that name is a mistake.",
+   "sources": [
+    {
+     "label": "Craig family compiled page",
+     "url": "https://www.oocities.org/heartland/meadows/9791/wmped.htm"
+    },
+    {
+     "label": "DAR magazine, August 1946",
+     "url": "https://archive.org/details/sim_american-spirit_1946-08_80_8"
+    }
+   ],
+   "note": "One compiled page calls her Catherine McNeil.",
+   "tagline": "Hawfields, North Carolina"
+  },
+  {
+   "id": "george-i",
+   "name": "George Johnston",
+   "sex": "m",
+   "years": "died 1762",
+   "place": "Hawfields, Orange County, North Carolina",
+   "note": "Came from Ulster by way of Pennsylvania, about 1740. His wife’s name is not certain.",
+   "link": "lead",
+   "sources": [
+    {
+     "label": "Geni profile (search summary only, unsourced; page could not be read)",
+     "url": "https://www.geni.com/people/George-Johnston/6000000002830130710"
+    }
+   ],
+   "tagline": "Hawfields, North Carolina"
+  },
+  {
+   "id": "ga-eidell",
+   "name": "Gerald Anthony Eidell",
+   "sex": "m",
+   "years": "1881–1950",
+   "place": "Nashville, Tennessee",
+   "note": "Matched through a Nashville obituary that names a nephew Eidell in San Francisco.",
+   "father": "michael-eidell",
+   "mother": "anna-metz",
+   "link": "lead",
+   "bio": "Gerald Anthony “G. A.” Eidell married Margaret Mary “Mamie” Wessel in 1914. In 1915 the couple acquired part of the old Judge Edward East home in Donelson from her brother John F. Wessel, and the house became known as Wesdel, from Wessel and Eidell.",
+   "journey": [
+    {
+     "place": "Donelson, Tennessee",
+     "what": "Made their home at Wesdel, the former East home",
+     "year": "1915"
+    }
+   ],
+   "sources": [
+    {
+     "label": "History Through Homes: Wesdel",
+     "url": "https://www.historythroughhomes.com/post/judge-edward-east-home-wesdel"
+    },
+    {
+     "label": "Donelson, Tennessee: Its History and Landmarks (archive.org full-text search excerpt only)",
+     "url": "https://archive.org/details/donelsontennesse0000leon"
+    }
+   ],
+   "tagline": "Donelson, Tennessee"
+  },
+  {
+   "id": "mamie-wessel",
+   "name": "Margaret “Mamie” Wessel",
+   "sex": "f",
+   "years": "1873–1965",
+   "place": "Donelson, Tennessee",
+   "note": "Her dates need checking.",
+   "link": "lead",
+   "bio": "Margaret Mary “Mamie” Wessel was the sister of John Frederick Wessel. She married G. A. Eidell in 1914, and in 1915 they made their home at Wesdel in Donelson.",
+   "journey": [
+    {
+     "place": "Donelson, Tennessee",
+     "what": "Made her home at Wesdel",
+     "year": "1915"
+    }
+   ],
+   "sources": [
+    {
+     "label": "History Through Homes: Wesdel",
+     "url": "https://www.historythroughhomes.com/post/judge-edward-east-home-wesdel"
+    }
+   ],
+   "tagline": "Donelson, Tennessee"
+  },
+  {
+   "id": "michael-eidell",
+   "name": "Michael Eidell",
+   "sex": "m",
+   "years": "1847–1925",
+   "place": "Born Germany. Died the Bronx, New York.",
+   "link": "lead",
+   "tagline": "Born in Germany · the Bronx"
+  },
+  {
+   "id": "anna-metz",
+   "name": "Anna Metz",
+   "sex": "f",
+   "link": "lead"
+  },
+  {
+   "id": "margaret-thomas-1709",
+   "name": "Margaret Thomas",
+   "sex": "f",
+   "years": "about 1709–1765",
+   "place": "Boston, Massachusetts",
+   "link": "record",
+   "bio": "Margaret Thomas was the daughter of William Thomas. She married John Breck, a Boston merchant and her stepmother’s son, on 18 January 1727, and died in 1765, aged 56. Her son William later married another Margaret Thomas, the daughter of Dr. William Thomas of Plymouth.",
+   "sources": [
+    {
+     "label": "Genealogy of the Breck Family (1889)",
+     "url": "https://archive.org/details/genealogyofbreck00brec"
+    }
+   ],
+   "tagline": "Boston"
+  },
+  {
+   "id": "susanna-breck",
+   "name": "Susanna Breck",
+   "sex": "f",
+   "years": "1648–1711",
+   "place": "Dorchester, Massachusetts",
+   "link": "record",
+   "bio": "Susanna was the wife of Capt. John Breck of Dorchester and the mother of John Breck, born in 1680. She died on 8 February 1711. The Breck genealogy does not give her maiden name.",
+   "sources": [
+    {
+     "label": "Genealogy of the Breck Family (1889)",
+     "url": "https://archive.org/details/genealogyofbreck00brec"
+    }
+   ],
+   "tagline": "Dorchester, Massachusetts"
+  },
+  {
+   "id": "isabel-rigby",
+   "name": "Isabel Rigby",
+   "sex": "f",
+   "years": "about 1610–1673",
+   "place": "Dorchester, Massachusetts",
+   "link": "record",
+   "bio": "Isabel was the widow of John Rigby when she married Edward Breck in 1647, as his second wife. Their son John was born in 1651. She died on 21 June 1673.",
+   "sources": [
+    {
+     "label": "Genealogy of the Breck Family (1889)",
+     "url": "https://archive.org/details/genealogyofbreck00brec"
+    }
+   ],
+   "tagline": "Dorchester, Massachusetts"
   }
+ ],
+ "about": {
+  "howToRead": "Wells is at the centre of the fan, and each ring out is one generation older. Colour shows the branch of the family, and it pales with each generation back. A plain card or wedge means the link comes from family emails, an obituary, a record or a published genealogy. A dashed or hatched one comes from a volunteer-compiled tree or an indirect match and still needs checking. Squares are men and circles are women, and in the tree the heavier line follows the Johnston name. Living people are shown by name only. On the timeline, people with no known birth year are placed by generation and drawn faintly.",
+  "gentleJohnstons": "Three books share this title. Yours is Henry Poellnitz Johnston’s “The Gentle Johnstons and Their Kin” (1966): its index lists George Sim Johnston and Marguerite Aden on page 337, and it carries the line back to George Johnston, who died at Hawfields, North Carolina, in 1762. This was checked from the index and short excerpts only, so page 337 itself is still worth reading.",
+  "stillToFind": [
+   "Alyce Templeman’s maiden name and parents. Her children would know.",
+   "The parents of William James Templeman, and whether Elizabeth Skirpan came from Monessen, Pennsylvania.",
+   "Barbara Eidell’s maiden name, and a record tying Jack Eidell to Gerald and Mamie Eidell of Nashville.",
+   "Anna Gaffney’s parents in Rochester.",
+   "Which county in Ireland the O’Briens came from. The Crimminses came from Limerick.",
+   "A record naming Marguerite Aden’s parents. Percy Aden and May Irion are matched only by an address and a signature.",
+   "A record naming the parents of George Johnston (1792–1827). Everything before him rests on one compiled family page.",
+   "The parents of Alexander Samuel Erwin (1775–1843). Nathaniel Erwin and Leah Julian were taken off the chart: their son Alexander was a different man.",
+   "Page 337 of The Gentle Johnstons and Their Kin, which has not been read."
+  ],
+  "sources": [
+   {
+    "label": "Family emails, October 2018"
+   },
+   {
+    "label": "Cynthia Cogswell Johnston Eaton, Find a Grave",
+    "url": "https://www.findagrave.com/memorial/222563575/cynthia-johnston_eaton"
+   },
+   {
+    "label": "Cynthia Johnston Eaton obituary, Southampton Press",
+    "url": "https://www.27east.com/southampton-press/obituaries/article_5f72b5db-09d8-553d-b744-0647a2514ae8.html"
+   },
+   {
+    "label": "George Sim Johnston Jr., Find a Grave",
+    "url": "https://www.findagrave.com/memorial/286673336/george_sim-johnston"
+   },
+   {
+    "label": "George Sim Johnston obituary, New York Times, 1991",
+    "url": "https://www.nytimes.com/1991/02/14/obituaries/george-sim-johnston-dies-at-66-president-of-investment-concern.html"
+   },
+   {
+    "label": "William Francis Cogswell, Find a Grave",
+    "url": "https://www.findagrave.com/memorial/190133154/william-francis-cogswell"
+   },
+   {
+    "label": "Elizabeth “Bettye” Gray (née Templeman) obituary",
+    "url": "https://www.dignitymemorial.com/obituaries/catonsville-md/elizabeth-gray-9974223"
+   },
+   {
+    "label": "Premier Electric company history",
+    "url": "https://www.premiercorp.net/history/"
+   },
+   {
+    "label": "The Gentle Johnstons and Their Kin, Google Books",
+    "url": "https://books.google.com/books/about/The_gentle_Johnstons_and_their_kin_Bond.html?id=YxYZAQAAMAAJ"
+   },
+   {
+    "label": "E. O. Jameson, The Cogswells in America (1884)",
+    "url": "https://archive.org/details/cogswellsinameri00jame"
+   },
+   {
+    "label": "Harvard College Class of 1913, class report",
+    "url": "https://archive.org/details/n02reportclass1913harvuoft"
+   },
+   {
+    "label": "Genealogy of the Breck Family (1889)",
+    "url": "https://archive.org/details/genealogyofbreck00brec"
+   },
+   {
+    "label": "Morgan J. O’Brien, Historical Society of the New York Courts",
+    "url": "https://history.nycourts.gov/biography/morgan-j-obrien/"
+   },
+   {
+    "label": "Morgan J. O’Brien, Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Morgan_J._O%27Brien"
+   },
+   {
+    "label": "Shelby County, Tennessee, Register of Deeds: marriage and death records",
+    "url": "https://search.register.shelby.tn.us/"
+   },
+   {
+    "label": "Goodspeed’s Lauderdale County biographies (1886)",
+    "url": "http://genealogytrails.com/tenn/lauderdale/bios2.html"
+   },
+   {
+    "label": "Jack Templeman obituary, Patch (2018)",
+    "url": "https://patch.com/illinois/lakeforest/obituary-jack-templeman-86"
+   },
+   {
+    "label": "San Rafael Daily Independent Journal, 27 January 1956",
+    "url": "https://archive.org/details/san-rafael-daily-independent-journal-1956-01-27"
+   },
+   {
+    "label": "Harvard Business School yearbook, 1947",
+    "url": "https://archive.org/details/harvardbusiness1947harv"
+   },
+   {
+    "label": "History Through Homes: Wesdel, Donelson",
+    "url": "https://www.historythroughhomes.com/post/judge-edward-east-home-wesdel"
+   }
+  ],
+  "openQuestions": {
+   "label": "Johnston family tree: open questions",
+   "url": "https://claude.ai/artifact/D8v2DtKfi83UrAnf7T4d4p"
+  }
+ }
 }
