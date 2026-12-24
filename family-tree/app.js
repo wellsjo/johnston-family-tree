@@ -1,0 +1,504 @@
+// Renderer for family.json: a pannable, zoomable ancestor chart drawn three ways (fan, tree, timeline).
+// Nothing about the family lives in this file.
+
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const S = (tag, attrs, cls, text) => { const e = document.createElementNS(NS, tag); if (attrs) for (const k in attrs) e.setAttribute(k, attrs[k]); if (cls) e.setAttribute('class', cls); if (text != null) e.textContent = text; return e; };
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const f1 = v => +v.toFixed(1);
+const ord = n => n + (n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th');
+const GEN = ['Start', 'Parents', 'Grandparents', 'Great-grandparents'];
+const genName = d => GEN[d] || ord(d - 2) + ' great-grandparents';
+const surname = name => { const t = name.replace(/[,.]/g, '').split(/\s+/).filter(w => !/^(jr|sr|ii|iii|iv)$/i.test(w)); return t[t.length - 1] || name; };
+const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* fine without it */ } } };
+const ICONS = { minus: 'M3 8H13', plus: 'M3 8H13M8 3V13', close: 'M4 4L12 12M12 4L4 12' };
+const icon = name => { const v = S('svg', { viewBox: '0 0 16 16', 'aria-hidden': 'true' }, 'ico'); v.append(S('path', { d: ICONS[name] })); return v; };
+
+// Branch colours on the paper surface: three validated categorical slots (all pairs), then a neutral. Colour follows the branch, never its position.
+const PAPER = '#f3eee1', HUES = ['#2a78d6', '#d9591b', '#00896f'], NEUTRAL = '#7d8475', ROOT_INK = '#1c2018';
+const mix = (hex, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(PAPER.substr(i, 2), 16) * (1 - t) + parseInt(hex.substr(i, 2), 16) * t).toString(16).padStart(2, '0')).join('');
+const SERIF = '"Newsreader","Iowan Old Style","Palatino Linotype",Georgia,serif', SANS = '"Public Sans","Segoe UI",system-ui,-apple-system,sans-serif';
+const FONT = { name: '600 15.5px ' + SERIF, sub: '400 11.5px ' + SANS, pill: '600 14px ' + SERIF, wl: '600 13px ' + SERIF, ws: '400 10.5px ' + SANS, g: '500 11.5px ' + SANS };
+const ruler = document.createElement('canvas').getContext('2d');
+const width = (text, font) => { ruler.font = font; return ruler.measureText(text).width; };
+
+main().catch(err => { console.error(err); document.body.append(el('p', 'fatal', 'The chart could not load. ' + (err && err.message ? err.message : ''))); });
+
+/* ------------------------------------------------------------------ config -> model */
+function parseYears(y) {
+  if (!y) return {};
+  const nums = (y.match(/\d{4}/g) || []).map(Number);
+  if (/^died/i.test(y)) return { death: nums[0] };
+  return nums.length >= 2 ? { year: nums[0], death: nums[1] } : { year: nums[0] };
+}
+function buildModel(cfg, mode, maxDepth) {
+  const byId = new Map(cfg.people.map(p => [p.id, p])), nodes = [];
+  const famLabel = f => (((cfg.families && cfg.families.options) || []).find(o => o.id === f) || {}).label || f;
+  function visit(id, depth, child, role, family, setLabel, trunk, branch, branchLabel) {
+    const p = byId.get(id);
+    if (!p || depth > 60) return null;
+    if (depth === 2) { branch = family ? 'fam:' + family : 'line:' + id; branchLabel = family ? famLabel(family) : surname(p.name) + ' line'; }
+    const n = Object.assign({ id, p, depth, child, role, family, setLabel, trunk, branch, branchLabel, parents: [], hidden: 0 }, parseYears(p.years));
+    nodes.push(n);
+    const sets = p.parentSets || (p.father || p.mother ? [{ father: p.father, mother: p.mother }] : []);
+    sets.forEach((s, si) => {
+      if (s.family && mode !== 'both' && s.family !== mode) return;
+      for (const [r, pid] of [['father', s.father], ['mother', s.mother]]) {
+        if (!pid || !byId.has(pid)) continue;
+        if (depth + 1 > maxDepth) { n.hidden++; continue; }
+        const m = visit(pid, depth + 1, n, r, s.family || family, s.label || null, r === 'father' && trunk && !s.family, branch, branchLabel);
+        if (m) { m.set = si; n.parents.push(m); }
+      }
+    });
+    return n;
+  }
+  const root = visit(cfg.root, 0, null, null, null, null, true, null, null);
+  if (!root) throw new Error('family.json has no person with the id in "root".');
+  (function count(n) { n.leaves = n.parents.length ? n.parents.reduce((s, q) => s + count(q), 0) : 1; return n.leaves; })(root);
+  // timeline positions: people with no birth year are placed by generation and flagged
+  (function post(n) { n.parents.forEach(post); if (n.year == null) { const ys = n.parents.map(q => q.year).filter(v => v != null); if (ys.length) { n.year = Math.max(...ys) + 28; n.est = true; } } })(root);
+  if (root.year == null) { root.year = new Date().getFullYear() - 40; root.est = true; }
+  (function pre(n) { n.parents.forEach(q => { if (q.year == null) { q.year = n.year - 30; q.est = true; } pre(q); }); })(root);
+  const known = nodes.filter(n => !n.est);
+  nodes.forEach(n => { n.sub = [n.p.years, n.setLabel ? n.setLabel.toLowerCase() + ' ' + n.role : null, n.hidden ? '+' + n.hidden + ' more' : null].filter(Boolean).join(' \u00b7 '); });
+  return { root, nodes, depth: Math.max(...nodes.map(n => n.depth)), minYear: Math.min(...nodes.map(n => n.year)), earliest: known.length ? Math.min(...known.map(n => n.year)) : null };
+}
+// Where someone lived, in order. Uses the config's "journey" steps; without them, reads "Born X. Died Y." out of the place line.
+function journeyOf(n) {
+  const p = n.p; let steps = (p.journey || []).filter(s => s && s.place);
+  if (!steps.length && p.place) steps = p.place.split(/\.\s+|\.$/).filter(Boolean).map(t => {
+    const m = t.match(/^(Born|Died|Buried)\s+(?:in\s+|near\s+)?(.+)$/i);
+    return m ? { year: /born/i.test(m[1]) ? (n.est ? null : n.year) : /died/i.test(m[1]) ? n.death : null, place: m[2].replace(/^the\s/, 'The '), what: m[1][0].toUpperCase() + m[1].slice(1).toLowerCase() + (/near/i.test(t) ? ' nearby' : '') } : { place: t, what: 'Lived here' };
+  });
+  const stops = [];
+  steps.forEach(s => { const last = stops[stops.length - 1], line = [s.year, s.what].filter(v => v != null && v !== '').join(' \u00b7 '); if (last && last.place === s.place) last.lines.push(line); else stops.push({ place: s.place, lines: [line] }); });
+  return stops;
+}
+function relation(n, rootFirst) {
+  if (n.depth === 0) return 'Start of the chart';
+  const base = n.role === 'father' ? 'father' : 'mother';
+  let r = n.depth === 1 ? base : n.depth === 2 ? 'grand' + base : n.depth === 3 ? 'great-grand' + base : ord(n.depth - 2) + ' great-grand' + base;
+  if (n.setLabel) r = n.setLabel.toLowerCase() + ' ' + r;
+  return rootFirst + '\u2019s ' + r;
+}
+
+/* ------------------------------------------------------------------ layouts (world coordinates) */
+const CARD_H = 50, PILL_H = 26, ROW = 36, PXY = 5, R0 = 76, RING = 54, FAN_START = Math.PI / 2;
+function elbow(x0, y0, bx, x1, y1) {
+  const dy = y1 - y0; if (Math.abs(dy) < 1) return `M${f1(x0)} ${f1(y0)}H${f1(x1)}`;
+  const s = Math.sign(dy), a = Math.sign(bx - x0) || 1, b = Math.sign(x1 - bx) || 1, r = Math.min(12, Math.abs(dy) / 2, Math.abs(bx - x0), Math.abs(x1 - bx));
+  return `M${f1(x0)} ${f1(y0)}H${f1(bx - a * r)}Q${f1(bx)} ${f1(y0)} ${f1(bx)} ${f1(y0 + s * r)}V${f1(y1 - s * r)}Q${f1(bx)} ${f1(y1)} ${f1(bx + b * r)} ${f1(y1)}H${f1(x1)}`;
+}
+// Left-to-right tree of cards. Subtrees are packed against each other's outline, so a deep line never pushes a short one away.
+function layoutTree(model) {
+  const W = clamp(Math.max(...model.nodes.map(n => Math.max(width(n.p.name, FONT.name), width(n.sub, FONT.sub)) + (n.p.photo ? 20 : 0))) + 48, 170, 290), PITCH = W + 72;
+  (function tidy(n) {
+    if (!n.parents.length) return n.con = { top: [-CARD_H / 2], bot: [CARD_H / 2] };
+    const top = [], bot = [], offs = [];
+    n.parents.forEach((q, i) => {
+      const c = tidy(q); let off = 0;
+      if (i) { off = -Infinity; const gap = q.set !== n.parents[i - 1].set ? 34 : 12; for (let d = 0; d < c.top.length && d < bot.length; d++) off = Math.max(off, bot[d] - c.top[d] + gap); }
+      offs.push(off);
+      c.top.forEach((v, d) => { top[d] = top[d] == null ? v + off : Math.min(top[d], v + off); bot[d] = bot[d] == null ? c.bot[d] + off : Math.max(bot[d], c.bot[d] + off); });
+    });
+    const mid = (offs[0] + offs[offs.length - 1]) / 2;
+    n.parents.forEach((q, i) => { q.rel = offs[i] - mid; });
+    return n.con = { top: [-CARD_H / 2, ...top.map(v => v - mid)], bot: [CARD_H / 2, ...bot.map(v => v - mid)] };
+  })(model.root);
+  model.root.y = 0;
+  (function place(n) { n.x = n.depth * PITCH; n.w = W; n.h = CARD_H; n.cx = n.x + W / 2; n.cy = n.y; n.parents.forEach(q => { q.y = n.y + q.rel; place(q); }); })(model.root);
+  const links = model.nodes.filter(n => n.child).map(n => ({ n, d: elbow(n.child.x + W, n.child.y, n.child.x + W + 36, n.x, n.y) }));
+  const ys = model.nodes.map(n => n.y), y0 = Math.min(...ys) - CARD_H / 2, y1 = Math.max(...ys) + CARD_H / 2;
+  return { links, spans: [], W, PITCH, bounds: { x0: 0, y0: y0 - 44, x1: model.depth * PITCH + W, y1 } };
+}
+// One row per person, placed by birth year, with a line for the lifespan. Each person sits between their father's and mother's rows.
+function layoutTimeline(model) {
+  let row = 0;
+  (function inorder(n) { const h = Math.ceil(n.parents.length / 2); n.parents.slice(0, h).forEach(inorder); n.row = row++; n.parents.slice(h).forEach(inorder); })(model.root);
+  const spans = [];
+  model.nodes.forEach(n => {
+    n.nameW = width(n.p.name, FONT.pill); n.yrs = n.est ? '' : (n.p.years || '');
+    n.x = (n.year - model.minYear) * PXY; n.y = n.row * ROW; n.h = PILL_H; n.w = 30 + n.nameW + (n.yrs ? 9 + width(n.yrs, FONT.sub) : 0) + 13; n.cx = n.x + n.w / 2; n.cy = n.y;
+    if (!n.est && n.death) spans.push({ n, d: `M${f1(n.x)} ${f1(n.y)}H${f1((n.death - model.minYear) * PXY)}` });
+  });
+  const links = model.nodes.filter(n => n.child).map(n => { const c = n.child, vx = c.x + 14, from = n.x + n.w - 4; return { n, d: from < vx - 14 ? elbow(from, n.y, vx, vx, c.y).replace(/H[\d.-]+$/, '') : `M${f1(vx)} ${f1(n.y)}V${f1(c.y)}` }; });
+  return { links, spans, bounds: { x0: 0, y0: -PILL_H, x1: Math.max(...model.nodes.map(n => n.x + n.w)), y1: (row - 1) * ROW + PILL_H } };
+}
+// Fan: the starting person in the middle, one ring per generation. A wedge's share of the circle follows how many ancestors sit behind it.
+function layoutFan(model) {
+  const share = n => Math.pow(n.leaves, 0.7), byDepth = [];
+  model.root.a0 = FAN_START; model.root.a1 = FAN_START + Math.PI * 2;
+  (function split(n) {
+    (byDepth[n.depth] = byDepth[n.depth] || []).push(n);
+    const total = n.parents.reduce((s, q) => s + share(q), 0); let a = n.a0;
+    n.parents.forEach(q => { q.a0 = a; a += (n.a1 - n.a0) * share(q) / total; q.a1 = a; split(q); });
+  })(model.root);
+  let r = R0; model.root.ri = 0; model.root.ro = R0; model.root.cx = 0; model.root.cy = 0; model.root.mode = 'centre';
+  for (let d = 1; d < byDepth.length; d++) {
+    const ring = byDepth[d];
+    ring.forEach(n => {
+      n.nameW = width(n.p.name, FONT.wl); n.yrs = n.p.years || ''; n.need = Math.max(n.nameW, width(n.yrs, FONT.ws)) + 20;
+      const arc = (n.a1 - n.a0) * (r + RING / 2), words = n.p.name.split(' ');
+      n.lines = [n.p.name];
+      if (arc >= 32 && words.length > 1) { let best = 1; for (let i = 1; i < words.length; i++) if (Math.abs(width(words.slice(0, i).join(' '), FONT.wl) - n.nameW / 2) < Math.abs(width(words.slice(0, best).join(' '), FONT.wl) - n.nameW / 2)) best = i; n.lines = [words.slice(0, best).join(' '), words.slice(best).join(' ')]; }
+      n.mode = arc >= n.need ? 'arc' : arc >= 15 ? 'spoke' : 'none';
+      if (n.mode === 'spoke' && n.yrs && arc >= n.lines.length * 15 + 16) n.lines.push(n.yrs); else if (n.mode === 'spoke') n.yrs = '';
+      n.len = Math.max(...n.lines.map((t, i) => width(t, n.yrs && i === n.lines.length - 1 ? FONT.ws : FONT.wl)));
+    });
+    const tight = ring.filter(n => n.mode !== 'arc');
+    const w = tight.length ? Math.max(RING, Math.max(...tight.map(n => n.len)) + 22) : RING;
+    ring.forEach(n => { n.ri = r; n.ro = r + w; n.rm = r + w / 2; n.am = (n.a0 + n.a1) / 2; n.cx = Math.cos(n.am) * n.rm; n.cy = Math.sin(n.am) * n.rm; });
+    r += w;
+  }
+  const b = { x0: -R0, y0: -R0, x1: R0, y1: R0 };
+  model.nodes.forEach(n => { if (!n.depth) return; for (let i = 0; i <= 8; i++) { const a = n.a0 + (n.a1 - n.a0) * i / 8, x = Math.cos(a) * n.ro, y = Math.sin(a) * n.ro; b.x0 = Math.min(b.x0, x); b.x1 = Math.max(b.x1, x); b.y0 = Math.min(b.y0, y); b.y1 = Math.max(b.y1, y); } });
+  return { links: [], spans: [], bounds: b };
+}
+const polar = (r, a) => `${f1(Math.cos(a) * r)} ${f1(Math.sin(a) * r)}`;
+function wedgePath(n) {
+  const g = 1.3, ri = n.ri + g, ro = n.ro - g, span = Math.min(n.a1 - n.a0, Math.PI * 2 - 0.002), a0 = n.a0, a1 = n.a0 + span, pi = Math.min(g / ri, span / 3), po = Math.min(g / ro, span / 3), big = span > Math.PI ? 1 : 0;
+  return `M${polar(ri, a0 + pi)}L${polar(ro, a0 + po)}A${f1(ro)} ${f1(ro)} 0 ${big} 1 ${polar(ro, a1 - po)}L${polar(ri, a1 - pi)}A${f1(ri)} ${f1(ri)} 0 ${big} 0 ${polar(ri, a0 + pi)}Z`;
+}
+
+/* ------------------------------------------------------------------ main */
+async function main() {
+  const res = await fetch('family.json', { cache: 'no-cache' });
+  if (!res.ok) throw new Error('family.json did not load (' + res.status + ').');
+  const cfg = await res.json();
+  const LAYOUTS = { fan: layoutFan, tree: layoutTree, timeline: layoutTimeline };
+  const chartCfg = Object.assign({ layout: 'fan', layouts: [{ id: 'fan', label: 'Fan' }, { id: 'tree', label: 'Tree' }, { id: 'timeline', label: 'Timeline' }] }, cfg.chart || {});
+  chartCfg.layouts = chartCfg.layouts.filter(o => LAYOUTS[o.id]);
+  const rootPerson = cfg.people.find(p => p.id === cfg.root), rootFirst = rootPerson ? rootPerson.name.split(' ')[0] : 'Root', rootLast = rootPerson ? surname(rootPerson.name) : '';
+  document.title = cfg.title || document.title;
+  $('title').textContent = cfg.title || 'Family tree';
+  $('dedication').textContent = cfg.dedication || '';
+  $('gen-less').append(icon('minus')); $('gen-more').append(icon('plus')); $('z-out').append(icon('minus')); $('z-in').append(icon('plus'));
+
+  const famOpts = cfg.families && cfg.families.options ? cfg.families.options : null;
+  const full = buildModel(cfg, 'both', 99);
+  const branches = []; full.nodes.forEach(n => { if (n.branch && !branches.some(b => b.key === n.branch)) branches.push({ key: n.branch, label: n.branchLabel }); });
+  branches.forEach((b, i) => { b.color = HUES[i] || NEUTRAL; b.tint = mix(b.color, HUES[i] ? 0.4 : 0.3); });
+  const branchOf = n => branches.find(b => b.key === n.branch);
+  const colorOf = n => (branchOf(n) || {}).color || ROOT_INK, tintOf = n => (branchOf(n) || {}).tint || PAPER;
+
+  const state = { mode: 'both', layout: LAYOUTS[chartCfg.layout] ? chartCfg.layout : chartCfg.layouts[0].id, gens: full.depth, maxGens: full.depth, model: null, geo: null, sel: null };
+  if (famOpts) { state.mode = cfg.families.default || famOpts[0].id; const s = store.get('tree-family'); if (s && famOpts.some(o => o.id === s)) state.mode = s; }
+  { const s = store.get('tree-view'); if (s && chartCfg.layouts.some(o => o.id === s)) state.layout = s; }
+
+  const chart = $('chart'), world = $('world'), linksG = $('links'), nodesG = $('nodes'), guidesG = $('guides'), tip = $('tip');
+  const view = { k: 1, tx: 0, ty: 0 };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let pending = false, animToken = 0;
+  const invalidate = () => { if (!pending) { pending = true; requestAnimationFrame(draw); } };
+
+  /* ---- model, then marks ---- */
+  function rebuild(home) {
+    const keep = state.sel && state.sel.id;
+    const model = state.model = buildModel(cfg, state.mode, state.gens);
+    $('stats').textContent = (model.nodes.length - 1) + ' ancestors \u00b7 ' + (model.depth + 1) + ' generations' + (model.earliest ? ' \u00b7 earliest ' + model.earliest : '');
+    $('gen-val').textContent = state.gens; $('gen-less').disabled = state.gens <= 1; $('gen-more').disabled = state.gens >= state.maxGens;
+    state.sel = keep ? model.nodes.find(n => n.id === keep) || null : null;
+    render(home); buildPeople(); renderPerson();
+  }
+  function marker(n, cx, cy, size) {
+    const c = colorOf(n), h = size / 2;
+    return n.p.sex === 'm' ? S('rect', { x: cx - h, y: cy - h, width: size, height: size, rx: 2, fill: c }) : S('circle', { cx, cy, r: h + 0.5, fill: c });
+  }
+  // a person's photo, clipped to a rounded square, or their marker when there is none
+  function face(n, defs, key, x, y, size, markerSize) {
+    if (!n.p.photo) return marker(n, x + size / 2, y + size / 2, markerSize);
+    const id = 'ph' + key, clip = S('clipPath', { id }); clip.append(S('rect', { x, y, width: size, height: size, rx: Math.min(8, size / 2) })); defs.append(clip);
+    return S('image', { href: n.p.photo, x, y, width: size, height: size, preserveAspectRatio: 'xMidYMid slice', 'clip-path': `url(#${id})` });
+  }
+  function render(home) {
+    const m = state.model, kind = state.layout, geo = state.geo = LAYOUTS[kind](m);
+    linksG.textContent = ''; nodesG.textContent = '';
+    geo.spans.forEach(s => { const p = S('path', { d: s.d }, 'span'); p.setAttribute('stroke', colorOf(s.n)); linksG.append(p); });
+    geo.links.forEach(l => linksG.append(S('path', { d: l.d }, 'case')));
+    geo.links.forEach(l => { l.el = S('path', { d: l.d }, 'link' + (l.n.trunk && kind === 'tree' ? ' trunk' : '') + (l.n.p.link === 'lead' ? ' lead' : '')); linksG.append(l.el); });
+    if (kind === 'tree') for (let d = 0; d <= m.depth; d++) {
+      const label = genName(d), w = width(label, FONT.g) + 20, g = S('g', { transform: `translate(${f1(d * geo.PITCH)} ${f1(geo.bounds.y0)})` }, 'colhead');
+      g.append(S('rect', { width: f1(w), height: 24, rx: 12 }, 'band'), S('text', { x: 10, y: 16 }, 'gtext', label)); nodesG.append(g);
+    }
+    const defs = S('defs'); nodesG.append(defs);
+    m.nodes.forEach((n, i) => {
+      const lead = n.p.link === 'lead'; let g;
+      if (kind === 'fan') {
+        g = S('g');
+        if (n.mode === 'centre') { n.shape = S('circle', { r: R0 - 1.3, fill: PAPER }, 'wedge'); g.append(n.shape, S('text', { 'text-anchor': 'middle', y: 5 }, 'wl', n.p.name)); }
+        else {
+          n.shape = S('path', { d: wedgePath(n), fill: tintOf(n) }, 'wedge' + (lead ? ' lead' : '')); g.append(n.shape);
+          if (n.mode === 'arc') {
+            const cw = Math.sin(n.am) <= 0.02, h = Math.min((n.a1 - n.a0) / 2 - 0.01, 1.25), two = !!n.yrs;
+            const line = (r, text, cls, key) => {
+              const id = 'a' + i + key, from = cw ? n.am - h : n.am + h, to = cw ? n.am + h : n.am - h;
+              defs.append(S('path', { id, d: `M${polar(r, from)}A${f1(r)} ${f1(r)} 0 0 ${cw ? 1 : 0} ${polar(r, to)}` }));
+              const t = S('text', { 'text-anchor': 'middle' }, cls), tp = S('textPath', { href: '#' + id, startOffset: '50%' }, null, text); t.append(tp); g.append(t);
+            };
+            line(n.rm + (two ? (cw ? 2 : -2) : (cw ? -4.5 : 4.5)), n.p.name, 'wl', 'n');
+            if (two) line(n.rm + (cw ? -13 : 13), n.yrs, 'wl sm', 'y');
+          } else if (n.mode !== 'none') {
+            const flip = Math.cos(n.am) < 0, deg = n.am * 180 / Math.PI + (flip ? 180 : 0), tr = `rotate(${f1(deg)}) translate(${f1(flip ? -n.rm : n.rm)} 0)`, L = n.lines.length;
+            n.lines.forEach((t, j) => g.append(S('text', { transform: tr, 'text-anchor': 'middle', y: f1(4.5 + (j - (L - 1) / 2) * 15) }, n.yrs && j === L - 1 ? 'wl sm' : 'wl', t)));
+          }
+        }
+      } else if (kind === 'tree') {
+        g = S('g', { transform: `translate(${f1(n.x)} ${f1(n.y - n.h / 2)})` }, 'card' + (lead ? ' lead' : ''));
+        n.shape = S('rect', { width: f1(n.w), height: n.h, rx: 12 }, 'bg');
+        const tx0 = n.p.photo ? 54 : 34;
+        g.append(n.shape, n.p.photo ? face(n, defs, i, 6, 6, 38) : marker(n, 18, n.h / 2, 12), S('text', { x: tx0, y: n.sub ? 22 : 30 }, 'nm', n.p.name));
+        if (n.sub) g.append(S('text', { x: tx0, y: 38 }, 'sb', n.sub));
+      } else {
+        g = S('g', { transform: `translate(${f1(n.x)} ${f1(n.y - n.h / 2)})` }, 'card' + (lead ? ' lead' : '') + (n.est ? ' est' : ''));
+        n.shape = S('rect', { width: f1(n.w), height: n.h, rx: n.h / 2 }, 'bg');
+        const name = S('text', { x: 30, y: 17.5 }, 'nm', n.p.name); name.style.fontSize = '14px';
+        g.append(n.shape, n.p.photo ? face(n, defs, i, 4, 3, 20) : marker(n, 16, n.h / 2, 10), name);
+        if (n.yrs) g.append(S('text', { x: f1(39 + n.nameW), y: 17.5 }, 'sb', n.yrs));
+      }
+      n.g = g; nodesG.append(g);
+    });
+    paintSelection(); buildKey();
+    if (home) glide(homeView(), 0); else invalidate();
+  }
+
+  /* ---- view: fit, zoom, glide ---- */
+  function insets() {
+    const b = q => document.querySelector(q).getBoundingClientRect(), small = innerWidth <= 820;
+    return { top: Math.max(b('header').bottom, b('.bar.top').bottom) + (state.layout === 'timeline' ? 40 : 14), bottom: innerHeight - Math.min(b('.bar.bl').top, b('.bar.br').top) + 14, side: small ? 12 : 28 };
+  }
+  function fitView() {
+    const { x0, y0, x1, y1 } = state.geo.bounds, W = innerWidth, H = innerHeight, p = insets();
+    const k = clamp(Math.min((W - 2 * p.side) / (x1 - x0), (H - p.top - p.bottom) / (y1 - y0)), 0.04, 1.2);
+    return { k, tx: p.side + (W - 2 * p.side - (x1 - x0) * k) / 2 - x0 * k, ty: p.top + (H - p.top - p.bottom - (y1 - y0) * k) / 2 - y0 * k };
+  }
+  // The opening view: the whole fan, or the start of the tree and timeline at a size you can read.
+  function homeView() {
+    const fit = fitView(), root = state.model.root, W = innerWidth, H = innerHeight, p = insets();
+    if (fit.k >= 0.7) return fit;
+    const k = W <= 820 ? 0.7 : 0.9, cy = p.top + (H - p.top - p.bottom) / 2;
+    if (state.layout === 'fan') return { k: W <= 820 ? 0.62 : 0.8, tx: W / 2, ty: cy };
+    return state.layout === 'tree' ? { k, tx: p.side + 8 - root.x * k, ty: cy - root.y * k } : { k, tx: W - p.side - 20 - (root.x + root.w) * k, ty: cy - root.y * k };
+  }
+  function glide(to, ms) {
+    const token = ++animToken;
+    if (reduce || !ms) { Object.assign(view, to); invalidate(); return; }
+    const from = Object.assign({}, view), t0 = performance.now();
+    (function step(t) {
+      if (token !== animToken) return;
+      const u = clamp((t - t0) / ms, 0, 1), e = 1 - Math.pow(1 - u, 4);
+      view.k = from.k * Math.pow(to.k / from.k, e); view.tx = from.tx + (to.tx - from.tx) * e; view.ty = from.ty + (to.ty - from.ty) * e;
+      draw(); if (u < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+  function zoomAt(px, py, factor, ms) {
+    const k = clamp(view.k * factor, 0.04, 6), r = k / view.k, to = { k, tx: px - (px - view.tx) * r, ty: py - (py - view.ty) * r };
+    if (ms) glide(to, ms); else { animToken++; Object.assign(view, to); invalidate(); }
+  }
+  function reveal(n, force) {
+    const W = innerWidth, H = innerHeight, p = insets(), panel = W > 820 ? 380 : 0, sx = n.cx * view.k + view.tx, sy = n.cy * view.k + view.ty;
+    const lowest = W > 820 ? H - p.bottom : H * 0.5, readable = view.k >= 0.6;
+    if (!force && readable && sx > 90 && sx < W - panel - 90 && sy > p.top + 20 && sy < lowest - 20) return;
+    const k = readable ? view.k : 0.95;
+    glide({ k, tx: (W - panel) / 2 - n.cx * k, ty: (p.top + lowest) / 2 - n.cy * k }, 420);
+  }
+
+  /* ---- draw: one transform for the whole chart; text drops out when it would be too small to read ---- */
+  function draw() {
+    pending = false;
+    const { k, tx, ty } = view;
+    world.setAttribute('transform', `translate(${tx.toFixed(2)} ${ty.toFixed(2)}) scale(${k.toFixed(5)})`);
+    chart.classList.toggle('mid', k < 0.62 && k >= 0.44); chart.classList.toggle('far', k < 0.44);
+    guidesG.textContent = '';
+    const W = innerWidth, H = innerHeight, m = state.model;
+    if (state.layout === 'timeline') {
+      const top = insets().top - 34, px = PXY * k, step = [1, 2, 5, 10, 25, 50, 100, 200, 500].find(s => s * px >= 84) || 500;
+      const yr0 = Math.ceil((m.minYear - tx / px) / step) * step, yr1 = m.minYear + (W - tx) / px;
+      for (let y = yr0; y <= yr1; y += step) guidesG.append(S('line', { x1: f1((y - m.minYear) * px + tx), y1: top + 24, x2: f1((y - m.minYear) * px + tx), y2: H }, 'guide'));
+      guidesG.append(S('rect', { x: 0, y: 0, width: W, height: top + 24 }, 'band solid'));
+      for (let y = yr0; y <= yr1; y += step) guidesG.append(S('text', { x: f1((y - m.minYear) * px + tx), y: top + 16, 'text-anchor': 'middle' }, 'gtext', String(y)));
+    } else if (state.layout === 'fan' && k < 0.62) {
+      // from far away the names are gone, so each branch is named where it ends
+      branches.forEach(b => {
+        const ns = m.nodes.filter(n => n.branch === b.key); if (!ns.length) return;
+        const head = ns.find(n => n.depth === 2), ro = Math.max(...ns.filter(n => Math.abs(n.am - head.am) < 0.5 || n === head).map(n => n.ro)), years = ns.filter(n => !n.est && n.year).map(n => n.year);
+        const label = b.label + (years.length ? ' \u00b7 back to ' + Math.min(...years) : ''), w = width(label, FONT.g) + 34, c = Math.cos(head.am), s = Math.sin(head.am);
+        const x = clamp(tx + c * (ro * k + 12) + (c < -0.3 ? -w : c > 0.3 ? 0 : -w / 2), 6, W - w - 6), y = ty + s * (ro * k + 12) + (s < -0.3 ? -24 : s > 0.3 ? 0 : -12);
+        const g = S('g', { transform: `translate(${f1(x)} ${f1(y)})` });
+        g.append(S('rect', { width: f1(w), height: 24, rx: 12 }, 'band'), S('rect', { x: 9, y: 8, width: 8, height: 8, rx: 2, fill: b.color }), S('text', { x: 22, y: 16 }, 'gtext', label)); guidesG.append(g);
+      });
+    }
+  }
+
+  /* ---- selection ---- */
+  function paintSelection() {
+    const m = state.model, path = new Set(); for (let n = state.sel; n; n = n.child) path.add(n);
+    m.nodes.forEach(n => { n.g.classList.toggle('sel', n === state.sel); if (state.layout === 'fan') { n.shape.classList.toggle('sel', n === state.sel); n.shape.classList.toggle('on', path.has(n) && n !== state.sel); } });
+    state.geo.links.forEach(l => { l.el.classList.toggle('on', path.has(l.n)); if (path.has(l.n)) linksG.append(l.el); });
+    if (state.layout === 'fan') { path.forEach(n => nodesG.append(n.g)); if (state.sel) nodesG.append(state.sel.g); }
+    invalidate();
+  }
+  function select(n, quiet) { state.sel = n; paintSelection(); renderPerson(); if (n && !quiet) reveal(n, false); }
+  function chip(text, cls, color) { const c = el('span', 'chip' + (cls ? ' ' + cls : '')); if (color) { const i = el('i'); i.style.background = color; c.append(i); } c.append(text); return c; }
+  function closer(label, fn) { const x = el('button', 'x'); x.type = 'button'; x.setAttribute('aria-label', label); x.append(icon('close')); x.onclick = fn; return x; }
+  function renderPerson() {
+    const box = $('person'), n = state.sel; box.classList.toggle('open', !!n); if (!n) return;
+    box.textContent = ''; const p = n.p;
+    const who = el('div', 'who'), head = el('div'), stops = journeyOf(n);
+    if (p.photo) { const im = el('img'); im.src = p.photo; im.alt = 'Photo of ' + p.name; who.append(im); }
+    head.append(el('p', 'rel', relation(n, rootFirst)), el('h2', '', p.name)); if (p.years) head.append(el('p', 'yrs', p.years));
+    who.append(head); box.append(closer('Close', () => select(null)), who);
+    if (p.photo && p.photoCredit) box.append(el('p', 'credit', 'Photo: ' + p.photoCredit));
+    (p.bio || '').split(/\n\s*\n/).filter(Boolean).forEach(t => box.append(el('p', 'body', t)));
+    if (p.note) box.append(el('p', '', p.note));
+    if (stops.length > 1 || (stops.length && p.journey)) {
+      box.append(el('h3', '', 'Where ' + (p.living ? (p.sex === 'm' ? 'he has' : 'she has') : p.sex === 'm' ? 'he' : 'she') + ' lived'));
+      const ol = el('ol', 'life'); stops.forEach((s, i) => { const li = el('li', i === stops.length - 1 && /died|buried/i.test(s.lines.join(' ')) ? 'end' : ''); li.append(el('b', '', s.place)); s.lines.filter(Boolean).forEach(t => li.append(el('span', '', t))); ol.append(li); }); box.append(ol);
+    } else if (p.place) box.append(el('p', 'body', p.place));
+    if (p.sources && p.sources.length) { const s = el('p', 'srcs', 'Sources: '); p.sources.forEach((x, i) => { if (i) s.append(', '); if (x.url) { const a = el('a', '', x.label); a.href = x.url; a.target = '_blank'; a.rel = 'noopener'; s.append(a); } else s.append(x.label); }); box.append(s); }
+    const chips = el('div', 'chips');
+    if (p.living) chips.append(chip('Living'));
+    if (p.link) chips.append(chip(p.link === 'lead' ? 'Lead still to check' : 'From a record, book or family account', p.link === 'lead' ? 'lead' : ''));
+    if (n.branch) chips.append(chip(n.branchLabel, '', colorOf(n)));
+    if (n.trunk) chips.append(chip(rootLast + ' name line'));
+    if (chips.children.length) box.append(chips);
+    const nav = el('div', 'nav'), go = (m, role) => { const b = el('button'); b.type = 'button'; b.append(el('span', '', m.p.name), el('small', '', role)); b.onclick = () => select(m); nav.append(b); };
+    n.parents.forEach(m => go(m, (m.setLabel ? m.setLabel + ' ' : '') + m.role));
+    if (n.child) go(n.child, n.child.depth === 0 ? 'child' : 'child, toward ' + rootFirst);
+    if (nav.children.length) box.append(nav);
+    box.scrollTop = 0;
+  }
+  function nodeAt(sx, sy) {
+    const x = (sx - view.tx) / view.k, y = (sy - view.ty) / view.k, pad = 5 / view.k, ns = state.model.nodes;
+    if (state.layout === 'fan') {
+      const r = Math.hypot(x, y); let a = Math.atan2(y, x); while (a < FAN_START) a += Math.PI * 2;
+      return ns.find(n => r >= n.ri && r < n.ro && (n.depth === 0 || (a >= n.a0 && a < n.a1))) || null;
+    }
+    return ns.find(n => x >= n.x - pad && x <= n.x + n.w + pad && y >= n.y - n.h / 2 - pad && y <= n.y + n.h / 2 + pad) || null;
+  }
+
+  /* ---- pointer, wheel and keyboard ---- */
+  const ptrs = new Map(); let tap = null, pinch = null, lastTap = null;
+  function hover(x, y) {
+    const n = nodeAt(x, y);
+    if (!n) { tip.hidden = true; return; }
+    tip.textContent = ''; tip.append(el('b', '', n.p.name), el('span', '', relation(n, rootFirst)));
+    if (n.p.years) tip.append(el('span', '', n.p.years));
+    if (n.p.place) tip.append(el('span', '', n.p.place));
+    if (state.layout === 'timeline' && n.est) tip.append(el('span', '', 'Birth year not known. Placed by generation.'));
+    tip.hidden = false;
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.transform = `translate(${clamp(x + 16, 8, innerWidth - w - 8)}px,${clamp(y + 18, 8, innerHeight - h - 8)}px)`;
+  }
+  chart.addEventListener('pointerdown', e => {
+    chart.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); animToken++; tip.hidden = true;
+    tap = ptrs.size === 1 ? { x: e.clientX, y: e.clientY, t: e.timeStamp } : null; pinch = null;
+  });
+  chart.addEventListener('pointermove', e => {
+    const p = ptrs.get(e.pointerId);
+    if (!p) { if (e.pointerType === 'mouse') hover(e.clientX, e.clientY); return; }
+    const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
+    if (tap && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 8) tap = null;
+    if (tap) return;
+    if (ptrs.size === 1) { view.tx += dx; view.ty += dy; }
+    else if (ptrs.size === 2) {
+      const [a, b] = [...ptrs.values()], dist = Math.hypot(a.x - b.x, a.y - b.y), mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+      if (pinch) { zoomAt(mx, my, dist / Math.max(1, pinch.dist)); view.tx += mx - pinch.mx; view.ty += my - pinch.my; }
+      pinch = { dist, mx, my };
+    }
+    invalidate();
+  });
+  const up = e => {
+    if (!ptrs.has(e.pointerId)) return; ptrs.delete(e.pointerId); pinch = null;
+    if (tap && e.type === 'pointerup' && e.timeStamp - tap.t < 500) {
+      const n = nodeAt(e.clientX, e.clientY);
+      if (n) { select(n); lastTap = null; }
+      else if (lastTap && e.timeStamp - lastTap.t < 320 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 30) { zoomAt(e.clientX, e.clientY, 1.8, 260); lastTap = null; }
+      else { lastTap = { x: e.clientX, y: e.clientY, t: e.timeStamp }; if (state.sel) select(null); }
+    }
+    tap = null;
+  };
+  chart.addEventListener('pointerup', up); chart.addEventListener('pointercancel', up);
+  chart.addEventListener('pointerleave', () => { tip.hidden = true; });
+  chart.addEventListener('wheel', e => { e.preventDefault(); tip.hidden = true; zoomAt(e.clientX, e.clientY, Math.exp(-e.deltaY * (e.ctrlKey ? 0.012 : 0.0016))); }, { passive: false });
+  chart.addEventListener('contextmenu', e => e.preventDefault());
+  chart.addEventListener('keydown', e => {
+    const pan = { ArrowLeft: [80, 0], ArrowRight: [-80, 0], ArrowUp: [0, 80], ArrowDown: [0, -80] }[e.key];
+    if (pan) { e.preventDefault(); animToken++; view.tx += pan[0]; view.ty += pan[1]; invalidate(); }
+    else if (e.key === '+' || e.key === '=') zoomAt(innerWidth / 2, innerHeight / 2, 1.3, 180);
+    else if (e.key === '-') zoomAt(innerWidth / 2, innerHeight / 2, 1 / 1.3, 180);
+    else if (e.key === '0') glide(fitView(), 420);
+    else if (e.key === 'Escape') select(null);
+  });
+  $('z-in').onclick = () => zoomAt(innerWidth / 2, innerHeight / 2, 1.5, 240);
+  $('z-out').onclick = () => zoomAt(innerWidth / 2, innerHeight / 2, 1 / 1.5, 240);
+  $('z-fit').onclick = () => glide(fitView(), 420);
+
+  /* ---- controls ---- */
+  function segment(host, options, current, onPick) {
+    options.forEach(o => { const b = el('button', '', o.label); b.type = 'button'; b.setAttribute('aria-pressed', String(o.id === current)); b.onclick = () => {
+      if (b.getAttribute('aria-pressed') === 'true') return;
+      host.querySelectorAll('button').forEach(k => k.setAttribute('aria-pressed', String(k === b))); onPick(o.id);
+    }; host.append(b); });
+  }
+  segment($('layouts'), chartCfg.layouts, state.layout, id => { state.layout = id; store.set('tree-view', id); render(true); });
+  if (famOpts) {
+    $('families').hidden = false; $('families').setAttribute('aria-label', cfg.families.label || 'Family'); $('families-label').textContent = cfg.families.label || 'Family';
+    segment($('families'), famOpts, state.mode, id => { state.mode = id; store.set('tree-family', id); rebuild(true); });
+  }
+  $('gen-less').onclick = () => { if (state.gens > 1) { state.gens--; rebuild(true); } };
+  $('gen-more').onclick = () => { if (state.gens < state.maxGens) { state.gens++; rebuild(true); } };
+  const PANELS = ['people', 'about', 'key'];
+  function toggle(id, open) {
+    const box = $(id), on = open == null ? !box.classList.contains('open') : open; box.classList.toggle('open', on);
+    $('btn-' + id).setAttribute('aria-expanded', String(on));
+    if (on) PANELS.filter(p => p !== id && !(id === 'key' && p === 'people') && !(id === 'people' && p === 'key')).forEach(p => toggle(p, false));
+  }
+  PANELS.forEach(id => { $('btn-' + id).onclick = () => toggle(id); });
+
+  function buildPeople() {
+    const list = $('people'), m = state.model; list.textContent = '';
+    const q = el('input'); q.type = 'search'; q.placeholder = 'Find a person'; q.setAttribute('aria-label', 'Find a person');
+    const body = el('div'); list.append(closer('Close people list', () => toggle('people', false)), q, body);
+    const fill = () => {
+      body.textContent = ''; const term = q.value.trim().toLowerCase();
+      for (let d = 0; d <= m.depth; d++) {
+        const row = m.nodes.filter(n => n.depth === d && (!term || n.p.name.toLowerCase().includes(term))); if (!row.length) continue;
+        body.append(el('h3', '', genName(d))); const ul = el('ul');
+        row.forEach(n => { const li = el('li'), b = el('button'); b.type = 'button'; b.append(el('b', '', n.p.name)); b.firstChild.style.fontWeight = n.trunk ? 600 : 400; b.append(el('span', '', n.p.years || '')); b.onclick = () => { select(n, true); reveal(n, true); if (innerWidth <= 820) toggle('people', false); }; li.append(b); ul.append(li); });
+        body.append(ul);
+      }
+      if (!body.children.length) body.append(el('p', '', 'No one by that name on the chart.'));
+    };
+    q.oninput = fill; fill();
+  }
+  function buildKey() {
+    const box = $('key'), kind = state.layout; box.textContent = '';
+    const item = (inner, text) => { const s = el('div'); const v = S('svg', { width: 26, height: 16, viewBox: '0 0 26 16' }); v.innerHTML = inner; s.append(v, text); box.append(s); };
+    box.append(closer('Close key', () => toggle('key', false)));
+    const seen = new Set(state.model.nodes.map(n => n.branch));
+    branches.filter(b => seen.has(b.key)).forEach(b => item(kind === 'fan' ? `<rect x="2" y="1" width="22" height="14" rx="3" fill="${b.tint}" stroke="#6f7465" stroke-width=".8"/>` : `<rect x="7" y="2" width="12" height="12" rx="2" fill="${b.color}"/>`, b.label));
+    if (kind !== 'fan') { item('<rect x="7" y="2" width="12" height="12" rx="2" fill="#1c2018"/>', 'Square: man'); item('<circle cx="13" cy="8" r="6.5" fill="#1c2018"/>', 'Circle: woman'); }
+    item(kind === 'fan' ? '<rect x="2" y="1.5" width="22" height="13" rx="3" fill="#e7e0cf" stroke="#4a4f42" stroke-dasharray="4 3"/>' : '<path d="M1 8H25" stroke="#1c2018" stroke-width="1.8" stroke-dasharray="5 4"/>', 'Dashed: a lead still to check');
+    if (kind === 'tree') item('<path d="M1 8H25" stroke="#1c2018" stroke-width="3.4"/>', 'Thick line: the ' + rootLast + ' name');
+    if (kind === 'timeline') { item('<path d="M2 8H24" stroke="#2a78d6" stroke-width="4" stroke-linecap="round"/>', 'Line: lifespan'); item('<rect x="2" y="2" width="22" height="12" rx="6" fill="#cdc7b6"/>', 'Grey: birth year unknown, placed by generation'); }
+  }
+  { // about
+    const a = cfg.about || {}, box = $('about');
+    box.append(closer('Close', () => toggle('about', false)), el('h2', '', 'About this chart'));
+    if (a.howToRead) box.append(el('p', 'body', a.howToRead));
+    if (a.gentleJohnstons) box.append(el('h3', '', 'The Gentle Johnstons'), el('p', '', a.gentleJohnstons));
+    if (a.stillToFind) { box.append(el('h3', '', 'Still to find')); const ul = el('ul'); a.stillToFind.forEach(t => ul.append(el('li', '', t))); box.append(ul); }
+    if (a.sources) { box.append(el('h3', '', 'Where this comes from')); const ul = el('ul'); a.sources.forEach(s => { const li = el('li'); if (s.url) { const k = el('a', '', s.label); k.href = s.url; k.target = '_blank'; k.rel = 'noopener'; li.append(k); } else li.textContent = s.label; ul.append(li); }); box.append(ul); }
+  }
+
+  rebuild(true);
+  addEventListener('resize', () => glide(homeView(), 0));
+  // text is measured to size the cards, so measure again once the real fonts are in
+  if (document.fonts && document.fonts.load) Promise.all(Object.values(FONT).map(f => document.fonts.load(f))).then(() => render(true), () => {});
+  window.familyChart = { state, view, select, fit: () => glide(fitView(), 0) };
+
+  /* ---- backdrop: a still image named in the config ---- */
+  const bd = cfg.backdrop || {};
+  if (bd.image && bd.show !== false) { const im = new Image(); im.onload = () => { $('backdrop').firstElementChild.style.backgroundImage = `url(${bd.image})`; $('backdrop').classList.add('on'); }; im.onerror = () => console.warn('Backdrop skipped: ' + bd.image + ' did not load'); im.src = bd.image; }
+}
