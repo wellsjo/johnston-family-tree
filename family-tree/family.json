@@ -51,7 +51,7 @@
    "mother": "vickie",
    "years": "born 1990",
    "tagline": "Delray Beach, Florida",
-   "bio": "Wells Johnston was born on 18 March 1990. He went to the Cathedral School for Boys in San Francisco, and from 2008 to 2012 to Vanderbilt University’s School of Engineering in Nashville, where he took a Bachelor of Science with a double major in mathematics and computer science and made the Dean’s List. He worked as a self-employed software consultant from 2011, while still a student, until 2013.\n\nIn November 2013 he joined Spotify in New York as a software engineer, working on payments, authentication and web security. In May 2015 he became the first employee of Littlstar, a platform for 360-degree video and virtual reality, where he built the data team as Head of Data and Analytics and, from June 2016, Chief Data Officer; his heatmaps of where viewers look in virtual reality were written up in the trade press. He joined the engineering team at Kraken, the cryptocurrency exchange, in November 2017, and later co-founded B25 Capital.\n\nHe married Mariia Sliusarenko in South Florida on 18 May 2025. They live in Delray Beach, Florida, with their dog, Mello.",
+   "bio": "Wells Johnston was born on 18 March 1990. He went to the Cathedral School for Boys in San Francisco, and from 2008 to 2012 to Vanderbilt University’s School of Engineering in Nashville, where he took a Bachelor of Science with a double major in mathematics and computer science and made the Dean’s List. He worked as a self-employed software consultant from 2011, while still a student, until 2013.\n\nIn November 2013 he joined Spotify in New York as a software engineer, working on payments, authentication and web security. In May 2015 he became the first employee of Littlstar, a platform for 360-degree video and virtual reality, where he built the data team as Head of Data and Analytics and, from June 2016, Chief Data Officer; his heatmaps of where viewers look in virtual reality were written up in the trade press. He joined the engineering team at Kraken, the cryptocurrency exchange, in November 2017, and later co-founded B25 Capital.\n\nHe married Mariia Sliusarenko at the Living Sculpture Sanctuary in Davie, Florida, on 18 May 2025. They live in Delray Beach, Florida, with their dog, Mello.",
    "journey": [
     {
      "year": "about 2001",
@@ -80,8 +80,8 @@
     },
     {
      "year": "2025",
-     "place": "South Florida",
-     "what": "Married Mariia Sliusarenko, 18 May"
+     "place": "Davie, Florida",
+     "what": "Married Mariia Sliusarenko at the Living Sculpture Sanctuary, 18 May"
     },
     {
      "year": "2026",
@@ -124,6 +124,12 @@
      "date": "3 July 2025",
      "credit": "Greg D’Elia Photos, The Southampton Press",
      "caption": "In the Southampton Press with Mariia and his parents"
+    },
+    {
+     "src": "photos/wells-mariia-wedding-2025.jpg",
+     "date": "18 May 2025",
+     "credit": "Taken by a family friend at the wedding",
+     "caption": "With Mariia on their wedding day"
     }
    ],
    "relatives": [
@@ -146,7 +152,7 @@
    "years": "born 1953",
    "place": "Palm Beach, Florida",
    "tagline": "Palm Beach, Florida",
-   "bio": "William C. Johnston, known as Bill, was born on 3 May 1953. He is the second of the four sons of George Sim Johnston Jr. and Cynthia Cogswell; his grandmother Marguerite called him Billy. He graduated from Choate, the boarding school in Wallingford, Connecticut, in 1971. By the early 1980s, his grandmother wrote, he was a vice president of his company. He and Vickie live in Palm Beach, Florida, and have spent summers in Southampton, New York, where his mother’s family had summered since the 1920s. He plays golf. He passed on to Wells his grandmother Marguerite Aden Johnston’s written recollections and the 1930s photograph of his other grandmother, Estelle, outside the Beach Club.",
+   "bio": "William C. Johnston, known as Bill, was born on 3 May 1953. He is the second of the four sons of George Sim Johnston Jr. and Cynthia Cogswell; his grandmother Marguerite called him Billy. He graduated from Choate, the boarding school in Wallingford, Connecticut, in 1971, went to Harvard, and then to business school at Stanford. By the early 1980s, his grandmother wrote, he was a vice president of his company; he later ran his own investment firm, Bayon Capital Management, as managing partner.\n\nHe and Vickie spent seven years in Hong Kong and fourteen in San Francisco, where Wells grew up, before moving to Palm Beach, Florida, in 2011. They spend summers in Southampton, New York, where his mother’s family had summered since the 1920s. He plays golf. He passed on to Wells his grandmother Marguerite Aden Johnston’s written recollections and the 1930s photograph of his other grandmother, Estelle, outside the Beach Club.",
    "journey": [
     {
      "year": "1971",
@@ -154,8 +160,27 @@
      "what": "Graduated from Choate"
     },
     {
+     "place": "Cambridge, Massachusetts",
+     "what": "Harvard"
+    },
+    {
+     "place": "Stanford, California",
+     "what": "Stanford Graduate School of Business"
+    },
+    {
+     "year": "about 1990",
+     "place": "Hong Kong",
+     "what": "Seven years"
+    },
+    {
+     "year": "about 1997",
+     "place": "San Francisco, California",
+     "what": "Fourteen years"
+    },
+    {
+     "year": "2011",
      "place": "Palm Beach, Florida",
-     "what": "Home, by 2013"
+     "what": "Home"
     },
     {
      "place": "Southampton, New York",
@@ -163,6 +188,9 @@
     }
    ],
    "sources": [
+    {
+     "label": "Told by Wells, December 2026"
+    },
     {
      "label": "Recollections of Marguerite Aden Johnston",
      "doc": "marguerite-memoir"
@@ -266,7 +294,7 @@
    "years": "born 1952",
    "place": "Palm Beach, Florida",
    "tagline": "Palm Beach, Florida",
-   "bio": "Victoria E. Johnston, known as Vickie, was born in Illinois in January 1952. At six weeks old she was adopted by Jack and Barbara Eidell through The Cradle, an adoption agency in Evanston; her brother was adopted from The Cradle too. She grew up in San Francisco, where her father was a stockbroker.\n\nIn October 2018 a DNA test led her to her birth family, the Templemans of Chicago. Her birth parents, William and Alyce, married in July 1951 and went on to have five more children: Bill, Mary, James, Andrew and Robert. She lives in Palm Beach, Florida, with her husband, Bill.",
+   "bio": "Victoria E. Johnston, known as Vickie, was born in Illinois in January 1952. At six weeks old she was adopted by Jack and Barbara Eidell through The Cradle, an adoption agency in Evanston; her brother, Gary, was adopted from The Cradle too. She grew up in San Francisco, where her father was a stockbroker, and went to Santa Catalina, the girls’ school in Monterey.\n\nFrom there she went to Stanford and on to Harvard Business School, then spent ten years on Wall Street. She and Bill married along the way and had one son, Wells. The family moved to Hong Kong for seven years, from where, in her words, she “explored every crevice of Asia”, and then came back to San Francisco for fourteen. There she sat on “many, many boards for arts and science, somehow always the finance guru”. In 2011 they moved to Palm Beach, Florida; summers are spent in Southampton, New York.\n\nIn 2014 she “fell head over heels in love with croquet”. She spent five years selling croquet equipment and clothing, ran the pro shop of the Croquet Foundation of America at the National Croquet Center in West Palm Beach, and by her own count has helped well over a thousand players find the right mallet. In August 2021 the United States Croquet Association sent her essay “Musings of a Mallet Maven” to 3,000 readers.\n\nIn October 2018 a DNA test led her to her birth family, the Templemans of Chicago. Her birth parents, William and Alyce, married in July 1951 and went on to have five more children: Bill, Mary, James, Andrew and Robert.",
    "journey": [
     {
      "year": "1952",
@@ -279,11 +307,48 @@
      "what": "Growing up here; she remembers the Sutro Baths burning"
     },
     {
+     "place": "Monterey, California",
+     "what": "Santa Catalina School"
+    },
+    {
+     "place": "Stanford, California",
+     "what": "Stanford University"
+    },
+    {
+     "place": "Boston, Massachusetts",
+     "what": "Harvard Business School"
+    },
+    {
+     "place": "New York, New York",
+     "what": "Ten years on Wall Street"
+    },
+    {
+     "year": "about 1990",
+     "place": "Hong Kong",
+     "what": "Seven years, exploring Asia"
+    },
+    {
+     "year": "about 1997",
+     "place": "San Francisco, California",
+     "what": "Fourteen years; boards for the arts and sciences"
+    },
+    {
+     "year": "2011",
      "place": "Palm Beach, Florida",
-     "what": "Home, by 2013"
+     "what": "Home; took up croquet in 2014"
+    },
+    {
+     "place": "Southampton, New York",
+     "what": "Summers"
     }
    ],
    "sources": [
+    {
+     "label": "Told by Wells, December 2026"
+    },
+    {
+     "label": "“Musings of a Mallet Maven”, her essay for the US Croquet Association (4 August 2021)"
+    },
     {
      "label": "Family emails"
     },
@@ -2137,6 +2202,14 @@
    "tagline": "Stockbroker · San Francisco",
    "photos": [
     {
+     "src": "photos/jack-eidell-young.jpg",
+     "face": "photos/jack-eidell-young-face.jpg",
+     "cover": true,
+     "date": "1940s",
+     "caption": "In uniform as a young man",
+     "credit": "Family collection"
+    },
+    {
      "src": "photos/jack-eidell.jpg",
      "face": "photos/jack-eidell-face.jpg",
      "caption": "In later life",
@@ -2191,6 +2264,16 @@
      "label": "Children",
      "name": "Vickie and Gary",
      "note": "Both adopted through The Cradle"
+    }
+   ],
+   "photos": [
+    {
+     "src": "photos/barbara-eidell-waves.jpg",
+     "face": "photos/barbara-eidell-waves-face.jpg",
+     "cover": true,
+     "date": "1940s",
+     "caption": "In her Navy uniform, as a WAVES officer",
+     "credit": "Family collection"
     }
    ]
   },
@@ -3904,13 +3987,88 @@
    "name": "Mariia Johnston",
    "sex": "f",
    "living": true,
-   "bio": "Mariia and Wells were married on 18 May 2025.",
+   "bio": "Mariia Johnston, born Mariia Sliusarenko, comes from Kaniv, a town on the Dnipro river in central Ukraine. Her birthday is 2 October. She went to college in Bulgaria and moved to Florida in the 2010s.\n\nShe and Wells had their wedding at the Living Sculpture Sanctuary in Davie, Florida, on 18 May 2025, with a welcome party in Fort Lauderdale the evening before; her parents and her brother were there, and so was the dog, Mello, who was in the photographs. Mariia and Wells live in Delray Beach.",
    "relatives": [
     {
      "label": "Husband",
      "name": "Wells Johnston",
      "id": "wells",
-     "note": "Married 18 May 2025"
+     "note": "Wedding 18 May 2025"
+    },
+    {
+     "label": "Parents",
+     "name": "Oleh and Svitlana Sliusarenko"
+    },
+    {
+     "label": "Brother",
+     "name": "Yevhenii Sliusarenko",
+     "note": "Known as Zhenia"
+    }
+   ],
+   "tagline": "Delray Beach, Florida",
+   "unconfirmed": "Her profile lists Cardiff Metropolitan University; whether that was her college in Bulgaria, what she studied and the year she moved to Florida are still to be asked.",
+   "journey": [
+    {
+     "place": "Kaniv, Ukraine",
+     "what": "Born here"
+    },
+    {
+     "place": "Bulgaria",
+     "what": "College"
+    },
+    {
+     "year": "2010s",
+     "place": "Florida",
+     "what": "Moved to the United States"
+    },
+    {
+     "year": "2025",
+     "place": "Davie, Florida",
+     "what": "Wedding at the Living Sculpture Sanctuary, 18 May"
+    },
+    {
+     "year": "2026",
+     "place": "Delray Beach, Florida",
+     "what": "Home"
+    }
+   ],
+   "photos": [
+    {
+     "src": "photos/mariia.jpg",
+     "face": "photos/mariia-face.jpg",
+     "cover": true,
+     "caption": "A portrait from her Facebook profile",
+     "credit": "Mariia’s Facebook profile"
+    },
+    {
+     "src": "photos/family-christmas-2024.jpg",
+     "date": "Christmas 2024",
+     "credit": "Family collection",
+     "caption": "With Wells and his parents"
+    },
+    {
+     "src": "photos/wells-mariia-wedding-2025.jpg",
+     "date": "18 May 2025",
+     "credit": "Taken by a family friend at the wedding",
+     "caption": "With Wells on their wedding day"
+    },
+    {
+     "src": "photos/family-southampton-press-2025.jpg",
+     "date": "3 July 2025",
+     "credit": "Greg D’Elia Photos, The Southampton Press",
+     "caption": "In the Southampton Press with Wells and his parents"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Told by Wells, December 2026"
+    },
+    {
+     "label": "Family emails"
+    },
+    {
+     "label": "Mariia’s Facebook profile",
+     "url": "https://www.facebook.com/mariia.johnston"
     }
    ]
   }

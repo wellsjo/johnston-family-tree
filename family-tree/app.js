@@ -74,12 +74,12 @@ function buildModel(cfg, mode, maxDepth) {
   (function pre(n) { n.parents.forEach(q => { if (q.year == null) { q.year = n.year - 30; q.est = true; } pre(q); }); })(root);
   // The starting person's own household: a partner beside them, and their children. They are not ancestors, so each layout places them by hand.
   const first = t => t.split(' ')[0], rp = root.p, pp = byId.get(rp.partner), kin = [];
-  const addKin = (id, kind, rel) => { const n = Object.assign({ id, p: byId.get(id), depth: 0, kin: kind, rel, child: null, parents: [], hidden: 0 }, parseYears(byId.get(id).years)); nodes.push(n); kin.push(n); return n; };
-  const partner = pp ? addKin(rp.partner, 'partner', first(rp.name) + '\u2019s ' + (pp.sex === 'f' ? 'wife' : pp.sex === 'm' ? 'husband' : 'partner')) : null;
-  const kids = (rp.children || []).filter(id => byId.has(id)).map(id => { const c = byId.get(id); return addKin(id, 'child', first(rp.name) + (pp ? ' and ' + first(pp.name) : '') + '\u2019s ' + (c.sex === 'f' ? 'daughter' : c.sex === 'm' ? 'son' : 'child')); });
+  const addKin = (id, kind, rel) => { const n = Object.assign({ id, p: byId.get(id), depth: 0, kin: kind, kinRel: rel, child: null, parents: [], hidden: 0 }, parseYears(byId.get(id).years)); nodes.push(n); kin.push(n); return n; };
+  const partner = pp ? addKin(rp.partner, 'partner', poss(first(rp.name)) + ' ' + (pp.sex === 'f' ? 'wife' : pp.sex === 'm' ? 'husband' : 'partner')) : null;
+  const kids = (rp.children || []).filter(id => byId.has(id)).map(id => { const c = byId.get(id); return addKin(id, 'child', poss(first(rp.name) + (pp ? ' and ' + first(pp.name) : '')) + ' ' + (c.sex === 'f' ? 'daughter' : c.sex === 'm' ? 'son' : 'child')); });
   kin.forEach(n => { if (n.year == null) { n.year = n.kin === 'partner' ? root.year : new Date().getFullYear(); n.est = true; } });
   const known = nodes.filter(n => !n.est);
-  nodes.forEach(n => { n.sub = [n.p.years, n.setLabel ? n.setLabel.toLowerCase() + ' ' + n.role : null, n.hidden ? '+' + n.hidden + ' more' : null, n.rel || null].filter(Boolean).join(' \u00b7 '); });
+  nodes.forEach(n => { n.sub = [n.p.years, n.setLabel ? n.setLabel.toLowerCase() + ' ' + n.role : null, n.hidden ? '+' + n.hidden + ' more' : null, n.kinRel || null].filter(Boolean).join(' \u00b7 '); });
   return { root, nodes, partner, kids, kin, depth: Math.max(...nodes.map(n => n.depth)), minYear: Math.min(...nodes.map(n => n.year)), earliest: known.length ? Math.min(...known.map(n => n.year)) : null };
 }
 // Where someone lived, in order. Uses the config's "journey" steps; without them, reads "Born X. Died Y." out of the place line.
@@ -93,13 +93,14 @@ function journeyOf(n) {
   steps.forEach(s => { const last = stops[stops.length - 1], line = [s.year, s.what].filter(v => v != null && v !== '').join(' \u00b7 '); if (last && last.place === s.place) last.lines.push(line); else stops.push({ place: s.place, lines: [line] }); });
   return stops;
 }
+const poss = s => s + (/s$/i.test(s) ? '\u2019' : '\u2019s');
 function relation(n, rootFirst) {
-  if (n.rel) return n.rel;
+  if (n.kinRel) return n.kinRel;
   if (n.depth === 0) return 'Start of the chart';
   const base = n.role === 'father' ? 'father' : 'mother';
   let r = n.depth === 1 ? base : n.depth === 2 ? 'grand' + base : n.depth === 3 ? 'great-grand' + base : ord(n.depth - 2) + ' great-grand' + base;
   if (n.setLabel) r = n.setLabel.toLowerCase() + ' ' + r;
-  return rootFirst + '\u2019s ' + r;
+  return poss(rootFirst) + ' ' + r;
 }
 
 /* ------------------------------------------------------------------ layouts (world coordinates) */
@@ -615,7 +616,7 @@ async function main() {
     const body = el('div'); list.append(closer('Close people list', () => toggle('people', false)), q, body);
     const fill = () => {
       body.textContent = ''; const term = q.value.trim().toLowerCase();
-      const groups = []; for (let d = 0; d <= m.depth; d++) { groups.push([genName(d), n => n.depth === d && !n.kin]); if (!d) groups.push([rootFirst + '\u2019s family', n => n.kin]); }
+      const groups = []; for (let d = 0; d <= m.depth; d++) { groups.push([genName(d), n => n.depth === d && !n.kin]); if (!d) groups.push([poss(rootFirst) + ' family', n => n.kin]); }
       for (const [title, pick] of groups) {
         const row = m.nodes.filter(n => pick(n) && (!term || n.p.name.toLowerCase().includes(term))); if (!row.length) continue;
         body.append(el('h3', '', title)); const ul = el('ul');
