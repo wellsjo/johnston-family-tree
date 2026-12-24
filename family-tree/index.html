@@ -130,7 +130,25 @@ button:disabled{opacity:.35;cursor:default}
 .who img{flex:none;width:92px;height:112px;object-fit:cover;border-radius:10px;background:var(--paper-2)}
 .who h2{margin-right:0}
 .credit{font-size:11.5px;margin:-2px 0 10px}
-.sheet img.full{display:block;width:100%;height:auto;border-radius:10px;margin:2px 0 14px;background:var(--paper-2)}
+.gallery{display:flex;gap:10px;margin:2px -20px 14px;padding:0 20px 6px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin}
+.gallery figure{flex:none;width:min-content;margin:0;scroll-snap-align:center}
+.gallery button{display:block;padding:0;border:0;background:none;border-radius:10px;cursor:zoom-in}
+.gallery button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.gallery img{display:block;height:210px;width:auto;max-width:none;border-radius:10px;background:var(--paper-2)}
+.gallery figcaption{margin-top:6px;font-size:12px;line-height:1.35;color:var(--ink-2)}
+.gallery figcaption b{display:block;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.lightbox{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:28px 64px;background:rgba(8,11,9,.94);color:var(--chrome-ink);outline:0}
+.lightbox[hidden]{display:none}
+.lightbox figure{margin:0;display:grid;justify-items:center;gap:12px;max-width:100%}
+.lightbox img{max-width:100%;max-height:calc(100vh - 150px);border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.lightbox figcaption{display:grid;gap:2px;justify-items:center;text-align:center;font-size:14px;line-height:1.4;max-width:60ch}
+.lightbox figcaption b{font:600 17px var(--serif)}
+.lightbox figcaption small{font-size:12px;color:var(--chrome-ink-2)}
+.lightbox .x{position:absolute;right:18px;top:18px;color:var(--chrome-ink)}
+.lightbox .nav{position:absolute;top:50%;translate:0 -50%;width:44px;height:64px;border:0;border-radius:12px;background:rgba(255,255,255,.08);color:var(--chrome-ink);font-size:30px;line-height:1;cursor:pointer}
+.lightbox .nav:hover{background:rgba(255,255,255,.16)}
+.lightbox .prev{left:12px}.lightbox .next{right:12px}
+@media (max-width:700px){.lightbox{padding:20px 12px 28px}.lightbox .nav{top:auto;bottom:14px;translate:none;height:44px}}
 .life{list-style:none;margin:8px 0 16px;padding:0}
 .life li{position:relative;padding:0 0 13px 24px}
 .life li::before{content:"";position:absolute;left:5.25px;top:9px;bottom:-7px;width:1.5px;background:var(--ink);opacity:.45}
@@ -156,8 +174,8 @@ button:disabled{opacity:.35;cursor:default}
 .nav button small{color:var(--ink-2);font:400 12px var(--sans);flex:none}
 .x{position:absolute;right:8px;top:8px;width:36px;min-height:36px;padding:0;color:var(--ink-2)}
 .drawer{left:var(--l);right:auto;top:calc(var(--t) + 100px);transform:translateX(calc(-100% - 40px));max-height:calc(100% - var(--t) - var(--b) - 174px)}
-.drawer input{width:calc(100% - 38px);font:15px var(--sans);color:var(--ink);background:#fffdf6;border:1px solid var(--rule);border-radius:10px;padding:9px 12px;margin-bottom:6px;caret-color:var(--ink)}
-.drawer input::placeholder{color:var(--ink-2)}
+.drawer input,.sources input{width:calc(100% - 38px);font:15px var(--sans);color:var(--ink);background:#fffdf6;border:1px solid var(--rule);border-radius:10px;padding:9px 12px;margin-bottom:6px;caret-color:var(--ink)}
+.drawer input::placeholder,.sources input::placeholder{color:var(--ink-2)}
 .sheet h3{margin:18px 0 6px;font:600 10px var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2)}
 .drawer ul{list-style:none;margin:0;padding:0}
 .drawer li button{justify-content:space-between;gap:10px;width:100%;min-height:40px;padding:4px 8px;text-align:left;font:400 15.5px var(--serif)}
@@ -166,6 +184,42 @@ button:disabled{opacity:.35;cursor:default}
 .about.open{transform:translate(-50%,-50%);opacity:1;transition:transform .3s var(--out),opacity .2s}
 .about ul{margin:0 0 6px;padding-left:18px;color:var(--ink-2)}
 .about li{margin-bottom:4px}
+.about.sources{width:min(700px,calc(100vw - 2*var(--l)))}
+.sources input{width:100%;margin:4px 0 0}
+.about .more{background:var(--paper-2);min-height:44px;padding:0 16px}
+.srclist{list-style:none;margin:0;padding:0}
+.srclist li{padding:10px 0;border-top:1px solid var(--rule);font-size:15px;line-height:1.4}
+.srclist li.doc{display:grid;gap:3px;justify-items:start;padding:16px 18px;margin:0 0 4px;border:1px solid var(--rule);border-radius:12px;background:#fbf8ef}
+.srclist li.doc b{font:600 21px/1.2 var(--serif);letter-spacing:-.01em}
+.srclist li.doc span{font-size:13.5px;color:var(--ink-2)}
+.srclist .read{margin-top:10px;min-height:44px;padding:0 18px;background:var(--ink);color:var(--paper)}
+.srclist .read:hover{background:#2c3226}
+.cited{margin-top:3px;font-size:12.5px;line-height:1.5;color:var(--ink-2)}
+.cited button,.doclink{display:inline;min-height:0;padding:0;border-radius:3px;font:inherit;color:var(--ink);text-align:left;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.cited button{color:var(--ink-2)}
+.cited button:hover,.doclink:hover{color:var(--ink);background:var(--paper-2)}
+.reader{position:fixed;inset:0;z-index:28;overflow:auto;background:var(--paper);color:var(--ink);outline:0}
+.reader[hidden]{display:none}
+.reader button{color:var(--ink)}
+.rbar{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 60px 8px 20px;background:rgba(243,238,225,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.rbar>b{flex:1;min-width:0;font:600 16px var(--serif);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reader .seg{display:flex;flex:none;gap:2px;padding:3px;background:var(--paper-2);border-radius:12px}
+.reader .seg button[aria-pressed="true"]{background:#fffdf6;box-shadow:0 1px 2px rgba(0,0,0,.14)}
+.reader .x{top:12px;right:12px}
+.reader article{max-width:66ch;margin:0 auto;padding:44px 24px 110px;font-size:19px}
+.reader article.scan{max-width:880px}
+.rhead{margin-bottom:30px;padding-bottom:20px;border-bottom:1px solid var(--rule)}
+.rhead h2{margin:0 0 8px;font:600 36px/1.08 var(--serif);letter-spacing:-.02em;text-wrap:balance}
+.rhead p{margin:0 0 4px;font-size:14.5px;line-height:1.45;color:var(--ink-2)}
+.rhead .by{color:var(--ink);font-weight:500}
+.prose{font:400 19px/1.62 var(--serif)}
+.prose p{margin:0 0 1.05em}
+.prose .wait{font:15px var(--sans);color:var(--ink-2)}
+.prose h3{margin:2em 0 .8em;font:600 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.prose h3:first-child{margin-top:0}
+.pg{margin:0 5px;padding:1px 7px;border:1px solid var(--rule);border-radius:999px;font:600 9.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap;vertical-align:3px}
+.reader article.scan img{display:block;width:100%;height:auto;aspect-ratio:2641/3294;margin:0 0 16px;border:1px solid var(--rule);border-radius:4px;background:#fff}
+@media (max-width:700px){.rbar{flex-wrap:wrap;padding-left:14px}.rbar>b{flex-basis:100%;order:-1}.reader article{padding:28px 18px 90px}.rhead h2{font-size:28px}.prose{font-size:18px}}
 .sheet a{color:var(--ink);text-underline-offset:3px;text-decoration-thickness:1px}
 .key{right:var(--r);top:auto;bottom:calc(var(--b) + 60px);width:min(300px,calc(100vw - 2*var(--l)));padding:14px 16px;transform:translateY(20px);opacity:0;transition:transform .24s var(--out),opacity .18s,visibility 0s .24s}
 .key.open{transform:none;opacity:1;transition:transform .24s var(--out),opacity .18s}
@@ -199,7 +253,7 @@ button:disabled{opacity:.35;cursor:default}
 
 <div class="bar top">
   <div class="group" role="group" aria-label="View" id="layouts"></div>
-  <div class="group solo"><button type="button" id="btn-people" aria-expanded="false" aria-controls="people">People</button><button type="button" id="btn-about" aria-expanded="false" aria-controls="about">About</button></div>
+  <div class="group solo"><button type="button" id="btn-people" aria-expanded="false" aria-controls="people">People</button><button type="button" id="btn-sources" aria-expanded="false" aria-controls="sources">Sources</button><button type="button" id="btn-about" aria-expanded="false" aria-controls="about">About</button></div>
 </div>
 <div class="bar bl">
   <div class="group" role="group" id="families" hidden><span class="cap" id="families-label"></span></div>
@@ -213,6 +267,7 @@ button:disabled{opacity:.35;cursor:default}
 <aside class="sheet drawer" id="people" aria-label="Everyone on the chart"></aside>
 <aside class="sheet" id="person" aria-live="polite"></aside>
 <aside class="sheet about" id="about" role="dialog" aria-label="About this chart"></aside>
+<aside class="sheet about sources" id="sources" role="dialog" aria-label="Sources"></aside>
 <aside class="sheet key" id="key" aria-label="Key"></aside>
 <div class="tip" id="tip" hidden></div>
 

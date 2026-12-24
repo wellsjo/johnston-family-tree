@@ -11,6 +11,16 @@ const ord = n => n + (n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12
 const GEN = ['Start', 'Parents', 'Grandparents', 'Great-grandparents'];
 const genName = d => GEN[d] || ord(d - 2) + ' great-grandparents';
 const genShort = d => (d < 4 ? GEN[d] : ord(d - 2) + ' great').toUpperCase();
+// Photos: up to ten a person, oldest first, undated ones last. Each is { src, face?, date?, caption?, credit?, cover? }.
+const MAX_PHOTOS = 10;
+const photoYear = ph => { const m = /\d{4}/.exec(ph.date || ''); return m ? +m[0] : Infinity; };
+function photosOf(p) {
+  if (p._photos) return p._photos;
+  const list = (p.photos || []).filter(ph => ph && ph.src).map((ph, i) => ({ ph, i }));
+  list.sort((a, b) => (photoYear(a.ph) - photoYear(b.ph)) || (a.i - b.i));
+  return p._photos = list.slice(0, MAX_PHOTOS).map(x => x.ph);
+}
+const coverOf = p => { const l = photosOf(p), c = l.find(ph => ph.cover) || l[0]; return c ? (c.face || c.src) : null; };
 const initials = name => { const w = name.replace(/[^\p{L}\s.-]/gu, ' ').split(/\s+/).filter(t => t && !/^(rev|dr|capt|lt|hon|col|maj|gen|mr|mrs|miss|sir|jr|sr|ii|iii|iv|the)\.?$/i.test(t)); return ((w[0] || '')[0] || '').toUpperCase() + (w.length > 1 ? w[w.length - 1][0].toUpperCase() : ''); };
 const surname = name => { const t = name.replace(/[,.]/g, '').split(/\s+/).filter(w => !/^(jr|sr|ii|iii|iv)$/i.test(w)); return t[t.length - 1] || name; };
 const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* fine without it */ } } };
@@ -233,9 +243,10 @@ async function main() {
   function face(n, defs, key, x, y, size) {
     const shape = extra => n.p.sex === 'm' ? S('rect', Object.assign({ x, y, width: size, height: size, rx: size * 0.26 }, extra)) : S('circle', Object.assign({ cx: x + size / 2, cy: y + size / 2, r: size / 2 }, extra));
     const g = S('g');
-    if (n.p.photo) {
+    const cover = coverOf(n.p);
+    if (cover) {
       const id = 'ph' + key, clip = S('clipPath', { id }); clip.append(shape()); defs.append(clip);
-      g.append(S('image', { href: n.p.photo, x, y, width: size, height: size, preserveAspectRatio: 'xMidYMid slice', 'clip-path': `url(#${id})` }));
+      g.append(S('image', { href: cover, x, y, width: size, height: size, preserveAspectRatio: 'xMidYMid slice', 'clip-path': `url(#${id})` }));
     } else {
       const b = branchOf(n);
       g.append(shape({ fill: b ? mix(b.color, b.strength * 0.9) : '#ddd6c3' }), S('text', { x: x + size / 2, y: y + size / 2 + 4, 'text-anchor': 'middle' }, 'mono', initials(n.p.name)));
@@ -299,7 +310,7 @@ async function main() {
         n.shape = S('rect', { width: f1(n.w), height: n.h, rx: n.h / 2 }, 'bg'); g.append(n.shape);
         if (lead) g.append(S('rect', { x: 2.5, y: 2.5, width: f1(n.w - 5), height: n.h - 5, rx: (n.h - 5) / 2 }, 'dash'));
         const name = S('text', { x: 30, y: 17.5 }, 'nm', n.p.name); name.style.fontSize = '14px';
-        g.append(n.p.photo ? face(n, defs, i, 4, 3, 20) : marker(n, 16, n.h / 2, 10, n.est ? softOf(n) : null), name);
+        g.append(coverOf(n.p) ? face(n, defs, i, 4, 3, 20) : marker(n, 16, n.h / 2, 10, n.est ? softOf(n) : null), name);
         if (n.yrs) g.append(S('text', { x: f1(39 + n.nameW), y: 17.5 }, 'sb', n.yrs));
       }
       g.style.setProperty('--d', n.depth); n.g = g; nodesG.append(g);
@@ -402,22 +413,54 @@ async function main() {
   function select(n, quiet) { state.sel = n; paintSelection(); renderPerson(); if (n && !quiet) reveal(n, false); }
   function chip(text, cls, color) { const c = el('span', 'chip' + (cls ? ' ' + cls : '')); if (color) { const i = el('i'); i.style.background = color; c.append(i); } c.append(text); return c; }
   function closer(label, fn) { const x = el('button', 'x'); x.type = 'button'; x.setAttribute('aria-label', label); x.append(icon('close')); x.onclick = fn; return x; }
+  // One photo enlarged over everything, with its date, caption and credit; arrows step through the person's photos.
+  let lb = null;
+  function lightbox(p, shots, i) {
+    if (!lb) {
+      lb = el('div', 'lightbox'); lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.tabIndex = -1;
+      lb.addEventListener('click', e => { if (!e.target.closest('button, figcaption')) lb.close(); });
+      lb.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') lb.close(); else if (e.key === 'ArrowLeft') lb.step(-1); else if (e.key === 'ArrowRight') lb.step(1); });
+      document.body.append(lb);
+    }
+    const back = document.activeElement;
+    lb.close = () => { lb.hidden = true; if (back && back.focus) back.focus(); };
+    lb.step = d => { if (shots.length > 1) show((i + d + shots.length) % shots.length); };
+    function show(k) {
+      i = k; const ph = shots[i]; lb.textContent = '';
+      const fig = el('figure'), im = el('img'), cap = el('figcaption'); im.src = ph.src; im.alt = ph.caption || 'Photo of ' + p.name;
+      cap.append(el('b', '', [p.name, ph.date].filter(Boolean).join(' \u00b7 '))); if (ph.caption) cap.append(el('span', '', ph.caption)); if (ph.credit) cap.append(el('small', '', ph.credit));
+      fig.append(im, cap); lb.append(closer('Close photo', () => lb.close()));
+      if (shots.length > 1) { const pv = el('button', 'nav prev', '\u2039'), nx = el('button', 'nav next', '\u203a'); pv.type = nx.type = 'button'; pv.setAttribute('aria-label', 'Previous photo'); nx.setAttribute('aria-label', 'Next photo'); pv.onclick = () => lb.step(-1); nx.onclick = () => lb.step(1); lb.append(pv, nx); cap.append(el('small', 'count', (i + 1) + ' of ' + shots.length)); }
+      lb.append(fig);
+    }
+    show(i); lb.hidden = false; lb.focus();
+  }
   function renderPerson() {
     const box = $('person'), n = state.sel; box.classList.toggle('open', !!n); if (!n) return;
     box.textContent = ''; const p = n.p;
     const who = el('div', 'who'), head = el('div'), stops = journeyOf(n);
-    if (p.photo) { const im = el('img'); im.src = p.photo; im.alt = 'Photo of ' + p.name; who.append(im); }
+    const shots = photosOf(p), cover = coverOf(p);
+    if (cover) { const im = el('img'); im.src = cover; im.alt = 'Photo of ' + p.name; who.append(im); }
     head.append(el('p', 'rel', relation(n, rootFirst)), el('h2', '', p.name)); if (p.years || p.tagline) { const y = el('p', 'yrs', p.years || ''); if (p.tagline) y.append(el('span', '', (p.years ? ' \u00b7 ' : '') + p.tagline)); head.append(y); }
     who.append(head); box.append(closer('Close', () => select(null)), who);
-    if (p.photo && p.photoCredit) box.append(el('p', 'credit', 'Photo: ' + p.photoCredit));
-    if (p.photoFull) { const im = el('img', 'full'); im.src = p.photoFull; im.alt = 'Photo of ' + p.name; im.loading = 'lazy'; box.append(im); }
+    if (shots.length > 1 || (shots[0] && shots[0].face)) {
+      const strip = el('div', 'gallery'); strip.setAttribute('role', 'list'); strip.setAttribute('aria-label', 'Photos of ' + p.name);
+      shots.forEach((ph, i) => {
+        const fig = el('figure'), b = el('button'), im = el('img'), cap = el('figcaption'); fig.setAttribute('role', 'listitem');
+        b.type = 'button'; b.setAttribute('aria-label', 'Enlarge photo' + (ph.caption ? ': ' + ph.caption : '')); b.onclick = () => lightbox(p, shots, i);
+        im.src = ph.src; im.alt = ph.caption || 'Photo of ' + p.name; im.loading = 'lazy'; b.append(im);
+        if (ph.date) cap.append(el('b', '', ph.date)); if (ph.caption) cap.append(el('span', '', ph.caption));
+        fig.append(b); if (cap.childNodes.length) fig.append(cap); strip.append(fig);
+      });
+      box.append(strip);
+    } else if (shots[0]) { const t = [[shots[0].caption, shots[0].date].filter(Boolean).join(', '), shots[0].credit].filter(Boolean).join(' \u00b7 '); if (t) box.append(el('p', 'credit', 'Photo: ' + t)); }
     (p.bio || '').split(/\n\s*\n/).filter(Boolean).forEach(t => box.append(el('p', 'body', t)));
     if (p.note) box.append(el('p', '', p.note));
     if (stops.length > 1 || (stops.length && p.journey)) {
       box.append(el('h3', '', 'Where ' + (p.living ? (p.sex === 'm' ? 'he has' : 'she has') : p.sex === 'm' ? 'he' : 'she') + ' lived'));
       const ol = el('ol', 'life'); stops.forEach((s, i) => { const li = el('li', i === stops.length - 1 && /died|buried/i.test(s.lines.join(' ')) ? 'end' : ''); li.append(el('b', '', s.place)); s.lines.filter(Boolean).forEach(t => li.append(el('span', '', t))); ol.append(li); }); box.append(ol);
     } else if (p.place) box.append(el('p', 'body', p.place));
-    if (p.sources && p.sources.length) { const s = el('p', 'srcs', 'Sources: '); p.sources.forEach((x, i) => { if (i) s.append(', '); if (x.url) { const a = el('a', '', x.label); a.href = x.url; a.target = '_blank'; a.rel = 'noopener'; s.append(a); } else s.append(x.label); }); box.append(s); }
+    if (p.sources && p.sources.length) { const s = el('p', 'srcs', 'Sources: '); p.sources.forEach((x, i) => { if (i) s.append(', '); s.append(srcLink(x)); }); box.append(s); }
     const chips = el('div', 'chips');
     if (p.living) chips.append(chip('Living'));
     if (p.link) chips.append(chip(p.link === 'lead' ? 'Lead still to check' : 'From a record, book or family account', p.link === 'lead' ? 'lead' : ''));
@@ -512,7 +555,7 @@ async function main() {
   }
   $('gen-less').onclick = () => { if (state.gens > 1) { state.gens--; rebuild(true); } };
   $('gen-more').onclick = () => { if (state.gens < state.maxGens) { state.gens++; rebuild(true); } };
-  const PANELS = ['people', 'about', 'key'];
+  const PANELS = ['people', 'sources', 'about', 'key'];
   function toggle(id, open) {
     const box = $(id), on = open == null ? !box.classList.contains('open') : open; box.classList.toggle('open', on);
     $('btn-' + id).setAttribute('aria-expanded', String(on));
@@ -555,7 +598,80 @@ async function main() {
     if (a.gentleJohnstons) box.append(el('h3', '', 'The Gentle Johnstons'), el('p', '', a.gentleJohnstons));
     if (a.stillToFind) { box.append(el('h3', '', 'Still to find')); const ul = el('ul'); a.stillToFind.forEach(t => ul.append(el('li', '', t))); box.append(ul); }
     if (a.openQuestions && a.openQuestions.url) { const q = el('p', 'body'), k = el('a', '', a.openQuestions.label || 'Open questions'); k.href = a.openQuestions.url; k.target = '_blank'; k.rel = 'noopener'; q.append('Know an answer? Add it here: ', k, '.'); box.append(q); }
-    if (a.sources) { box.append(el('h3', '', 'Where this comes from')); const ul = el('ul'); a.sources.forEach(s => { const li = el('li'); if (s.url) { const k = el('a', '', s.label); k.href = s.url; k.target = '_blank'; k.rel = 'noopener'; li.append(k); } else li.textContent = s.label; ul.append(li); }); box.append(ul); }
+    { const b = el('button', 'more', 'See every source'); b.type = 'button'; b.onclick = () => toggle('sources', true); box.append(el('h3', '', 'Where this comes from'), b); }
+  }
+
+  /* ---- sources: every record behind the chart, and the family papers that can be read here ---- */
+  // A document is { id, title, by?, date?, about?, text?: file, pages?: [image files] }; a person's source points at one with { label, doc: id }.
+  const docs = new Map((cfg.documents || []).map(d => [d.id, d])), texts = new Map();
+  function srcLink(x) {
+    const d = x.doc && docs.get(x.doc);
+    if (d) { const b = el('button', 'doclink', x.label || d.title); b.type = 'button'; b.onclick = () => reader(d); return b; }
+    if (x.url) { const k = el('a', '', x.label); k.href = x.url; k.target = '_blank'; k.rel = 'noopener'; return k; }
+    return el('span', '', x.label);
+  }
+  const loadText = d => { if (!texts.has(d.id)) texts.set(d.id, fetch(d.text).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).catch(e => { texts.delete(d.id); throw e; })); return texts.get(d.id); };
+  // Transcripts are plain text: a blank line between paragraphs, "# " for a heading, [[n]] where page n of the original begins.
+  function fillProse(body, text) {
+    body.textContent = '';
+    text.trim().split(/\n\s*\n/).forEach(block => {
+      if (block.startsWith('# ')) { body.append(el('h3', '', block.slice(2))); return; }
+      const p = el('p');
+      block.split(/\[\[(\d+)\]\]/).forEach((part, i) => { if (i % 2) p.append(el('span', 'pg', 'page ' + part)); else part.split('\n').forEach((line, k) => { if (k) p.append(el('br')); if (line) p.append(line); }); });
+      body.append(p);
+    });
+  }
+  let rd = null;
+  function reader(d) {
+    if (!rd) {
+      rd = el('div', 'reader'); rd.setAttribute('role', 'dialog'); rd.setAttribute('aria-modal', 'true'); rd.tabIndex = -1; rd.hidden = true;
+      rd.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') rd.close(); }); document.body.append(rd);
+    }
+    const back = document.activeElement; rd.close = () => { rd.hidden = true; if (back && back.focus) back.focus(); };
+    rd.textContent = ''; rd.setAttribute('aria-label', d.title);
+    const bar = el('div', 'rbar'), seg = el('div', 'seg'), page = el('article'), modes = [];
+    if (d.text) modes.push({ id: 'text', label: 'Transcript' }); if (d.pages && d.pages.length) modes.push({ id: 'scan', label: 'Scanned pages' });
+    const show = mode => {
+      page.textContent = ''; page.className = mode;
+      const head = el('div', 'rhead'); head.append(el('h2', '', d.title)); const by = [d.by, d.date].filter(Boolean).join(' \u00b7 '); if (by) head.append(el('p', 'by', by)); if (d.about) head.append(el('p', '', d.about)); page.append(head);
+      if (mode === 'scan') d.pages.forEach((src, i) => { const im = el('img'); im.src = src; im.alt = d.title + ', page ' + (i + 1); im.loading = 'lazy'; page.append(im); });
+      else { const body = el('div', 'prose'); body.append(el('p', 'wait', 'Loading\u2026')); page.append(body); loadText(d).then(t => fillProse(body, t), () => { body.textContent = ''; body.append(el('p', 'wait', 'The transcript did not load. The scanned pages are still here.')); }); }
+      rd.scrollTop = 0;
+    };
+    bar.append(el('b', '', d.title)); if (modes.length > 1) { seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Show'); segment(seg, modes, modes[0].id, show); bar.append(seg); }
+    bar.append(closer('Close', () => rd.close())); rd.append(bar, page);
+    if (modes.length) show(modes[0].id); rd.hidden = false; rd.focus();
+  }
+  {
+    const box = $('sources'), groups = new Map(), PAPERS = 'Family papers', GENERAL = 'General';
+    const near = full.nodes.filter(n => n.depth < 2).map(n => n.p.name.split(' ')[0]), nearLabel = near.length > 1 ? near.slice(0, -1).join(', ') + ' and ' + near[near.length - 1] : near[0] || 'Start of the chart';
+    const put = (g, x, n) => { const m = groups.get(g) || groups.set(g, new Map()).get(g), key = (x.doc || '') + '|' + (x.url || '') + '|' + x.label; if (!m.has(key)) m.set(key, { key, x, who: [] }); if (n && !m.get(key).who.some(k => k.id === n.id)) m.get(key).who.push(n); };
+    [PAPERS, nearLabel, ...branches.map(b => b.label)].forEach(g => groups.set(g, new Map()));
+    full.nodes.forEach(n => (n.p.sources || []).forEach(x => put(x.url ? (n.branchLabel || nearLabel) : PAPERS, x, n)));
+    const cited = new Set(); groups.forEach(m => m.forEach(e => { if (e.x.url) cited.add(e.x.url); }));
+    ((cfg.about || {}).sources || []).forEach(x => { if (!x.url) put(PAPERS, x, null); else if (!cited.has(x.url)) put(GENERAL, x, null); });
+    const all = new Set(); groups.forEach(m => m.forEach(e => all.add(e.key)));
+    const q = el('input'), body = el('div'); q.type = 'search'; q.placeholder = 'Find a source or a person'; q.setAttribute('aria-label', 'Find a source or a person');
+    box.append(closer('Close sources', () => toggle('sources', false)), el('h2', '', 'Sources'), el('p', 'body', all.size + ' records, books and family papers stand behind this chart, listed by family line. Linked ones open where they are kept. Family papers can be read here.'), q, body);
+    const go = n => { const k = state.model.nodes.find(m => m.id === n.id); if (!k) return; toggle('sources', false); select(k, true); reveal(k, true); };
+    const fill = () => {
+      body.textContent = ''; const term = q.value.trim().toLowerCase();
+      groups.forEach((m, g) => {
+        const rows = [...m.values()].filter(e => !term || e.x.label.toLowerCase().includes(term) || e.who.some(n => n.p.name.toLowerCase().includes(term))).sort((a, b) => (b.x.doc ? 1 : 0) - (a.x.doc ? 1 : 0) || a.x.label.localeCompare(b.x.label));
+        if (!rows.length) return;
+        body.append(el('h3', '', g)); const ul = el('ul', 'srclist');
+        rows.forEach(e => {
+          const li = el('li'), d = e.x.doc && docs.get(e.x.doc);
+          if (d) { li.className = 'doc'; li.append(el('b', '', d.title)); const by = [d.by, d.date].filter(Boolean).join(' \u00b7 '); if (by) li.append(el('span', '', by)); if (d.about) li.append(el('span', '', d.about)); const b = el('button', 'read', 'Read it'); b.type = 'button'; b.onclick = () => reader(d); li.append(b); }
+          else li.append(srcLink(e.x));
+          if (e.who.length) { const w = el('div', 'cited', 'For '); e.who.slice().sort((a, b) => a.depth - b.depth).forEach((n, i) => { if (i) w.append(', '); const b = el('button', '', n.p.name); b.type = 'button'; b.onclick = () => go(n); w.append(b); }); li.append(w); }
+          ul.append(li);
+        });
+        body.append(ul);
+      });
+      if (!body.children.length) body.append(el('p', '', 'Nothing matches that.'));
+    };
+    q.oninput = fill; fill();
   }
 
   rebuild(true);

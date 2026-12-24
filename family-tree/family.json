@@ -48,7 +48,55 @@
    "sex": "m",
    "living": true,
    "father": "bill",
-   "mother": "vickie"
+   "mother": "vickie",
+   "years": "born 1990",
+   "tagline": "Delray Beach, Florida",
+   "bio": "Wells Johnston was born on 18 March 1990. He went to the Cathedral School for Boys in San Francisco, and from 2008 to 2012 to Vanderbilt University’s School of Engineering in Nashville, where he took a Bachelor of Science with a double major in mathematics and computer science and made the Dean’s List. He worked as a self-employed software consultant from 2011, while still a student, until 2013.\n\nIn November 2013 he joined Spotify in New York as a software engineer, working on payments, authentication and web security. In May 2015 he became the first employee of Littlstar, a platform for 360-degree video and virtual reality, where he built the data team as Head of Data and Analytics and, from June 2016, Chief Data Officer; his heatmaps of where viewers look in virtual reality were written up in the trade press. He joined the engineering team at Kraken, the cryptocurrency exchange, in November 2017, and later co-founded B25 Capital.\n\nHe married Mariia Sliusarenko in South Florida on 18 May 2025. They live in Delray Beach, Florida, with their dog, Mello.",
+   "journey": [
+    {
+     "year": "about 2001",
+     "place": "San Francisco, California",
+     "what": "Pupil at the Cathedral School for Boys"
+    },
+    {
+     "year": "2008",
+     "place": "Nashville, Tennessee",
+     "what": "Vanderbilt University, School of Engineering, 2008 to 2012"
+    },
+    {
+     "year": "2013",
+     "place": "New York, New York",
+     "what": "Software engineer at Spotify, November 2013 to May 2015"
+    },
+    {
+     "year": "2015",
+     "place": "New York, New York",
+     "what": "First employee at Littlstar; Chief Data Officer from June 2016"
+    },
+    {
+     "year": "2017",
+     "place": "New York, New York",
+     "what": "Living in the West Village; joined Kraken in November"
+    },
+    {
+     "year": "2025",
+     "place": "South Florida",
+     "what": "Married Mariia Sliusarenko, 18 May"
+    },
+    {
+     "year": "2026",
+     "place": "Delray Beach, Florida",
+     "what": "Home"
+    }
+   ],
+   "sources": [
+    {
+     "label": "His 2017 résumé"
+    },
+    {
+     "label": "Family emails"
+    }
+   ]
   },
   {
    "id": "bill",
@@ -56,7 +104,35 @@
    "sex": "m",
    "living": true,
    "father": "george-jr",
-   "mother": "cynthia"
+   "mother": "cynthia",
+   "years": "born 1953",
+   "place": "Palm Beach, Florida",
+   "tagline": "Palm Beach, Florida",
+   "bio": "William C. Johnston, known as Bill, was born on 3 May 1953. He is the second of the four sons of George Sim Johnston Jr. and Cynthia Cogswell; his grandmother Marguerite called him Billy. He graduated from Choate, the boarding school in Wallingford, Connecticut, in 1971. By the early 1980s, his grandmother wrote, he was a vice president of his company. He and Vickie live in Palm Beach, Florida, and have spent summers in Southampton, New York, where his mother’s family had summered since the 1920s. He plays golf. He passed on to Wells his grandmother Marguerite Aden Johnston’s written recollections and the 1930s photograph of his other grandmother, Estelle, outside the Beach Club.",
+   "journey": [
+    {
+     "year": "1971",
+     "place": "Wallingford, Connecticut",
+     "what": "Graduated from Choate"
+    },
+    {
+     "place": "Palm Beach, Florida",
+     "what": "Home, by 2013"
+    },
+    {
+     "place": "Southampton, New York",
+     "what": "Summers"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Recollections of Marguerite Aden Johnston",
+     "doc": "marguerite-memoir"
+    },
+    {
+     "label": "Family emails"
+    }
+   ]
   },
   {
    "id": "vickie",
@@ -76,6 +152,31 @@
      "father": "jack-eidell",
      "mother": "barbara-eidell"
     }
+   ],
+   "years": "born 1952",
+   "place": "Palm Beach, Florida",
+   "tagline": "Palm Beach, Florida",
+   "bio": "Victoria E. Johnston, known as Vickie, was born in Illinois in January 1952. At six weeks old she was adopted by Jack and Barbara Eidell through The Cradle, an adoption agency in Evanston; her brother was adopted from The Cradle too. She grew up in San Francisco, where her father was a stockbroker.\n\nIn October 2018 a DNA test led her to her birth family, the Templemans of Chicago. Her birth parents, William and Alyce, had gone on to marry and have five more children, a daughter and four sons. She lives in Palm Beach, Florida, with her husband, Bill.",
+   "journey": [
+    {
+     "year": "1952",
+     "place": "Evanston, Illinois",
+     "what": "Adopted at six weeks through The Cradle"
+    },
+    {
+     "year": "1966",
+     "place": "San Francisco, California",
+     "what": "Growing up here; she remembers the Sutro Baths burning"
+    },
+    {
+     "place": "Palm Beach, Florida",
+     "what": "Home, by 2013"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Family emails"
+    }
    ]
   },
   {
@@ -87,40 +188,64 @@
    "link": "record",
    "father": "george-sr",
    "mother": "marguerite",
-   "bio": "George Sim Johnston Jr. married Cynthia Cogswell in the early 1950s, as he was being called to serve in the Korean War, and they were married for about 40 years. He had a career in investment management at Scudder, Stevens & Clark in New York. He was president and a director of Scudder Special Fund in 1979, and by 1989, aged 64, he was chairman, president and managing director of Scudder, Stevens & Clark, Inc. and chairman of several of its funds. A Yale class book and Who’s Who are reported to say he was born in Memphis on 30 November 1924, attended Central High School there, graduated from Yale in 1948 (B.S., economics), studied at New York University from 1949 to 1951 and married on 23 February 1951; those pages are still to be checked.",
+   "bio": "George Sim Johnston Jr. was born in Memphis in November 1924. He went to Snowden School, where he was valedictorian of his ninth-grade class, and to Central High. At 17 he won a scholarship to Yale and left Memphis in June 1942; his mother wrote that he never came back to live. After two years at Yale he joined the Army and was stationed at Staten Island, at Abilene, Texas, and in New England. After the war he went back to Yale and graduated in the class of 1948.\n\nHe joined the investment firm Scudder, Stevens & Clark in New York. He married Cynthia Cogswell in New York in 1951, and the Army called him back for the Korean War: the couple were stationed in Colorado, and he was then sent to Japan and Okinawa. Their first son was nine months old before his father saw him. They had four sons and were married for about forty years.\n\nA Yale class book and Who’s Who are reported to add that he was born on 30 November, took a B.S. in economics, studied at New York University from 1949 to 1951 and married on 23 February 1951; those pages are still to be checked.\n\nHe was president and a director of Scudder Special Fund in 1979, and by 1989, aged 64, he was chairman, president and managing director of Scudder, Stevens & Clark, Inc. and chairman of several of its funds.",
    "journey": [
     {
+     "year": "1924",
      "place": "Memphis, Tennessee",
-     "what": "Born 30 November (reported, still to check)",
-     "year": "1924"
+     "what": "Born at Methodist Hospital; grew up at 458 Avalon Street"
     },
     {
+     "year": "1942",
      "place": "New Haven, Connecticut",
-     "what": "Graduated from Yale (reported, still to check)",
-     "year": "1948"
+     "what": "Entered Yale on a scholarship at 17"
     },
     {
+     "year": "about 1944",
+     "place": "Staten Island, New York",
+     "what": "Army service, also at Abilene, Texas, and in New England"
+    },
+    {
+     "year": "1948",
+     "place": "New Haven, Connecticut",
+     "what": "Graduated from Yale"
+    },
+    {
+     "year": "1949",
      "place": "New York, New York",
-     "what": "Postgraduate study at New York University, 1949 to 1951 (reported, still to check)",
-     "year": "1949"
+     "what": "Postgraduate study at New York University, 1949 to 1951 (reported, still to check)"
     },
     {
+     "year": "1951",
+     "place": "New York, New York",
+     "what": "Married Cynthia Cogswell"
+    },
+    {
+     "year": "about 1951",
+     "place": "Colorado",
+     "what": "Stationed here with Cynthia, then sent to Japan and Okinawa"
+    },
+    {
+     "year": "1955",
      "place": "Southampton, New York",
-     "what": "Listed with his wife in the Summer Social Register at Southampton",
-     "year": "1955"
+     "what": "Listed with his wife in the Summer Social Register"
     },
     {
+     "year": "1979",
      "place": "New York, New York",
-     "what": "President and director of Scudder Special Fund; Scudder offices at 345 Park Avenue",
-     "year": "1979"
+     "what": "President and director of Scudder Special Fund; Scudder offices at 345 Park Avenue"
     },
     {
+     "year": "1989",
      "place": "New York, New York",
-     "what": "Chairman, president and managing director of Scudder, Stevens & Clark, Inc.; chairman of the Korea Fund",
-     "year": "1989"
+     "what": "Chairman, president and managing director of Scudder, Stevens & Clark, Inc.; chairman of the Korea Fund"
     }
    ],
    "sources": [
+    {
+     "label": "Recollections of Marguerite Aden Johnston",
+     "doc": "marguerite-memoir"
+    },
     {
      "label": "Southampton Press obituary of Cynthia Johnston Eaton",
      "url": "https://www.27east.com/southampton-press/obituaries/article_5f72b5db-09d8-553d-b744-0647a2514ae8.html"
@@ -162,7 +287,7 @@
    "link": "record",
    "father": "wf-cogswell",
    "mother": "estelle",
-   "bio": "Cynthia Cogswell was born in New York City on 30 April 1930, to William and Estelle Cogswell, and graduated from the Chapin School. She married George Sim Johnston Jr. at 20 and early in the marriage was a successful fashion model. In her forties she earned a master’s degree in psychology and social work from Fordham and counseled underprivileged and incarcerated women with Wildcat. She served on the boards of the Society for the Prevention of Cruelty to Children, the New York Orthopaedic Hospital and Southampton Hospital, and was president of the Orthopaedic Hospital’s Women’s Auxiliary in 1971-72. She married Frederick Eaton in 2005 (he died in 2019), and she died in West Palm Beach, Florida, on 7 February 2021.",
+   "bio": "Cynthia Cogswell was born in New York City on 30 April 1930, to William and Estelle Cogswell, and graduated from the Chapin School. She married George Sim Johnston Jr. at 20 and early in the marriage was a successful fashion model. The Army took the couple to Colorado, and their first son was born while George was serving in Japan and Okinawa; she took the baby to Memphis to meet his grandparents. In her forties she earned a master’s degree in psychology and social work from Fordham and counseled underprivileged and incarcerated women with Wildcat. She served on the boards of the Society for the Prevention of Cruelty to Children, the New York Orthopaedic Hospital and Southampton Hospital, and was president of the Orthopaedic Hospital’s Women’s Auxiliary in 1971-72. She married Frederick Eaton in 2005 (he died in 2019), and she died in West Palm Beach, Florida, on 7 February 2021.",
    "journey": [
     {
      "place": "New York, New York",
@@ -180,6 +305,11 @@
      "year": "1935"
     },
     {
+     "year": "about 1951",
+     "place": "Colorado",
+     "what": "Stationed here with George during the Korean War"
+    },
+    {
      "place": "Southampton, New York",
      "what": "Summer house ’Sandpiper’, Gin Lane",
      "year": "1958"
@@ -191,6 +321,10 @@
     }
    ],
    "sources": [
+    {
+     "label": "Recollections of Marguerite Aden Johnston",
+     "doc": "marguerite-memoir"
+    },
     {
      "label": "Southampton Press obituary",
      "url": "https://www.27east.com/southampton-press/obituaries/article_5f72b5db-09d8-553d-b744-0647a2514ae8.html"
@@ -208,7 +342,13 @@
      "url": "https://archive.org/details/combinedannualre00colu_3"
     }
    ],
-   "tagline": "Model, later a counselor · New York"
+   "tagline": "Model, later a counselor · New York",
+   "photos": [
+    {
+     "src": "photos/cynthia.jpg",
+     "credit": "Family collection"
+    }
+   ]
   },
   {
    "id": "george-sr",
@@ -220,25 +360,42 @@
    "father": "henry-bascom",
    "mother": "mattie",
    "note": "Listed with Marguerite Aden in the index of The Gentle Johnstons and Their Kin (1966), page 337.",
-   "bio": "George Sim Johnston Sr. was in business in Memphis. In April 1926 he was named general manager of the Linden Motor Company, a Hudson-Essex car dealership at 982 Linden Avenue, of which P. A. Aden was president. He married Marguerite Aden in Shelby County, Tennessee, in 1915.",
+   "bio": "George Sim Johnston Sr. was born in 1893 in the minister’s home at Hernando Street and Linden Avenue in Memphis; his father was a Methodist minister. His middle name, Sim, was for the doctor. He had two sisters, Mary and Martha, and a brother, Erwin.\n\nMechanically minded and fond of cars, he met Marguerite Aden about 1912, kept her family’s car running and taught her to drive. When his parents moved to Brownsville he stayed on with the Adens on Peabody Avenue and went to work for the Ford Motor Company. He and Marguerite married at her parents’ house in 1915.\n\nHe held the Memphis agency for Dorris cars, and with his father-in-law, Percy Aden, built the Linden Motor Company at Linden and Pauline; in April 1926 he was named general manager of what was by then a Hudson-Essex dealership at 982 Linden Avenue, with P. A. Aden as president. The family later lived at 458 Avalon Street.",
    "journey": [
     {
-     "place": "Shelby County, Tennessee",
-     "what": "Married Marguerite Aden",
-     "year": "1915"
+     "year": "1893",
+     "place": "Memphis, Tennessee",
+     "what": "Born in the minister’s home, Hernando Street and Linden Avenue"
+    },
+    {
+     "year": "about 1912",
+     "place": "Memphis, Tennessee",
+     "what": "Living on Vinton Avenue; met Marguerite Aden"
     },
     {
      "place": "Memphis, Tennessee",
-     "what": "Son George born here (reported, still to check)",
-     "year": "1924"
+     "what": "Boarded with the Adens on Peabody Avenue; worked for the Ford Motor Company"
+    },
+    {
+     "year": "1915",
+     "place": "Memphis, Tennessee",
+     "what": "Married Marguerite Aden at 1930 Peabody Avenue"
+    },
+    {
+     "year": "1926",
+     "place": "Memphis, Tennessee",
+     "what": "General manager of the Linden Motor Company, 982 Linden Avenue"
     },
     {
      "place": "Memphis, Tennessee",
-     "what": "General manager of the Linden Motor Company, 982 Linden Avenue",
-     "year": "1926"
+     "what": "Home at 458 Avalon Street"
     }
    ],
    "sources": [
+    {
+     "label": "Recollections of Marguerite Aden Johnston",
+     "doc": "marguerite-memoir"
+    },
     {
      "label": "Automotive Daily News, 23 April 1926, 'Fourth Hudson-Essex dealer for Memphis'",
      "url": "https://archive.org/details/sim_automotive-news_1926-04-23_2_167"
@@ -255,30 +412,47 @@
    "name": "Marguerite Aden",
    "sex": "f",
    "years": "1897–1988",
-   "place": "Memphis, Tennessee",
+   "place": "Born Paris, Tennessee. Lived in Memphis.",
    "link": "record",
    "father": "percy-aden",
    "mother": "may-irion",
-   "bio": "Marguerite Aden married George Sim Johnston in Shelby County, Tennessee, in 1915. Their son George is reported to have been born in Memphis in 1924.",
+   "bio": "Marguerite Aden was born on 10 September 1897 in Paris, Tennessee, at the house of her grandfather, Dr. John T. Irion, at Dunlap and Thompson streets. Her father, Percy, was a conductor on the L&N train between Paris and Memphis, and her parents built a house next door. She remembered a happy childhood there: a backyard like a grape vineyard, two horses named Virginia and Dan, wading in the creek in hot summers and hunting chestnuts in the fall.\n\nAbout 1912 the family moved to 1930 Peabody Avenue in Memphis, where she went to two private schools, Miss Graham’s and Miss Thompson’s. She cried at leaving Paris, and wrote seventy years later: “But when I met George everything was fine again.” George Johnston, a Methodist minister’s son who loved cars, taught her to drive. They married at the Peabody Avenue house in 1915, took the train to St. Louis for their honeymoon and lived with her parents for more than thirteen years; they later bought their own home at 458 Avalon Street.\n\nThey had three children, Ruth, Marguerite and George, and nine grandchildren. She belonged to St. John’s Methodist Church for most of her life, and in the early 1980s she wrote down the recollections that most of this card comes from.",
    "journey": [
     {
-     "place": "Shelby County, Tennessee",
-     "what": "Married George Sim Johnston",
-     "year": "1915"
+     "year": "1897",
+     "place": "Paris, Tennessee",
+     "what": "Born 10 September at her grandfather Dr. Irion’s house"
+    },
+    {
+     "place": "Bowling Green, Kentucky",
+     "what": "Lived here a while as a child, and in Erwin, Tennessee"
+    },
+    {
+     "year": "about 1912",
+     "place": "Memphis, Tennessee",
+     "what": "Moved to 1930 Peabody Avenue"
+    },
+    {
+     "year": "1915",
+     "place": "Memphis, Tennessee",
+     "what": "Married George Sim Johnston at home; lived with her parents for thirteen years"
     },
     {
      "place": "Memphis, Tennessee",
-     "what": "Son George born (reported, still to check)",
-     "year": "1924"
+     "what": "Later homes at Linden and Pauline, Barksdale Street and 458 Avalon Street"
     }
    ],
    "sources": [
+    {
+     "label": "Recollections of Marguerite Aden Johnston",
+     "doc": "marguerite-memoir"
+    },
     {
      "label": "1948 Class Book, Yale (lending-restricted; search excerpt only, not re-verified)",
      "url": "https://archive.org/details/1948classbookyal0000unse"
     }
    ],
-   "tagline": "Memphis, Tennessee"
+   "tagline": "Paris, Tennessee, then Memphis"
   },
   {
    "id": "henry-bascom",
@@ -1060,9 +1234,15 @@
     }
    ],
    "tagline": "Barnard College · New York",
-   "photo": "photos/estelle.jpg",
-   "photoFull": "photos/estelle-full.jpg",
-   "photoCredit": "Press photograph outside the Beach Club, 1930s. Family collection."
+   "photos": [
+    {
+     "src": "photos/estelle-full.jpg",
+     "face": "photos/estelle.jpg",
+     "date": "late 1930s",
+     "caption": "Outside the Beach Club; a press photograph",
+     "credit": "Family collection"
+    }
+   ]
   },
   {
    "id": "wn-cogswell",
@@ -1206,8 +1386,15 @@
     }
    ],
    "tagline": "Judge, New York Supreme Court",
-   "photo": "photos/morgan-obrien.jpg",
-   "photoCredit": "Portrait, 1900. Wikimedia Commons, public domain."
+   "photos": [
+    {
+     "src": "photos/morgan-obrien-full.jpg",
+     "face": "photos/morgan-obrien.jpg",
+     "date": "1900",
+     "caption": "Portrait as a justice of the New York Supreme Court",
+     "credit": "Wikimedia Commons, public domain"
+    }
+   ]
   },
   {
    "id": "rose-obrien",
@@ -1307,7 +1494,7 @@
    "sex": "f",
    "years": "born 1926",
    "place": "Illinois",
-   "note": "Bookkeeper. Married 21 July 1951, East Alton, Illinois. Maiden name not found yet.",
+   "note": "Bookkeeper. Her maiden name has not been found.",
    "link": "record",
    "bio": "Alyce Templeman was a co-plaintiff with William Templeman in a suit against Chris Craft over the burning and sinking of their yacht. The suit was begun in 1974 and decided on appeal in 1985.",
    "sources": [
@@ -2254,8 +2441,14 @@
     }
    ],
    "tagline": "Merchant · Newport, N.H., then Rochester",
-   "photo": "photos/james-breck.jpg",
-   "photoCredit": "Engraving from the Genealogy of the Breck Family (1889)."
+   "photos": [
+    {
+     "src": "photos/james-breck-full.jpg",
+     "face": "photos/james-breck.jpg",
+     "caption": "Engraved portrait",
+     "credit": "Genealogy of the Breck Family (1889)"
+    }
+   ]
   },
   {
    "id": "martha-burr",
@@ -2674,24 +2867,43 @@
    "sex": "m",
    "years": "1872–1943",
    "place": "Born Paris, Tennessee. Died Memphis.",
-   "note": "Railroad conductor. Matched through his death certificate, signed by “Mrs. George S. Johnston”.",
+   "note": "Confirmed by his daughter Marguerite’s written recollections.",
    "father": "bennett-aden",
    "mother": "mary-yowell",
-   "link": "lead",
-   "bio": "Percy A. Aden was a railroad conductor, born in Paris, Tennessee, in 1872; he died in Memphis in 1943. A P. A. Aden was president of the Linden Motor Company in Memphis in 1926, where George Sim Johnston Sr. was general manager; whether that was Percy is not confirmed.",
+   "link": "record",
+   "bio": "Percy A. Aden was born in Paris, Tennessee, in 1872 and worked as a conductor on the L&N railroad between Paris and Memphis. He and his wife, May Irion, built a cottage on Dunlap Street next door to her parents, later moved to a two-storey house on Poplar Street, and for a time lived in Bowling Green, Kentucky, and Erwin, Tennessee.\n\nAbout 1912 he moved the family to 1930 Peabody Avenue in Memphis. He was a partner in a jewelry store and a Shriner, and with his son-in-law George Johnston he built the Linden Motor Company at Linden and Pauline, of which a P. A. Aden was president in 1926. He and May had four children: Marguerite, Carleen, Ruth, who died of polio at five, and Percy. He died in Memphis in 1943.",
    "journey": [
     {
+     "year": "1872",
      "place": "Paris, Tennessee",
-     "what": "Born",
-     "year": "1872"
+     "what": "Born; later built a cottage on Dunlap Street"
     },
     {
+     "place": "Bowling Green, Kentucky",
+     "what": "Lived here a while, and in Erwin, Tennessee"
+    },
+    {
+     "year": "about 1912",
      "place": "Memphis, Tennessee",
-     "what": "Died",
-     "year": "1943"
+     "what": "Moved to 1930 Peabody Avenue"
+    },
+    {
+     "year": "1943",
+     "place": "Memphis, Tennessee",
+     "what": "Died"
     }
    ],
-   "tagline": "Railroad conductor · Memphis"
+   "tagline": "Railroad conductor · Paris, Tenn., then Memphis",
+   "sources": [
+    {
+     "label": "Recollections of Marguerite Aden Johnston",
+     "doc": "marguerite-memoir"
+    },
+    {
+     "label": "Automotive Daily News, 23 April 1926, 'Fourth Hudson-Essex dealer for Memphis'",
+     "url": "https://archive.org/details/sim_automotive-news_1926-04-23_2_167"
+    }
+   ]
   },
   {
    "id": "may-irion",
@@ -2699,19 +2911,35 @@
    "sex": "f",
    "years": "1874–1957",
    "place": "Memphis, Tennessee",
-   "note": "Matched by address: she died at the Johnston home on Avalon Street.",
+   "note": "Confirmed by her daughter Marguerite’s written recollections.",
    "father": "john-irion",
    "mother": "elizabeth-walters",
-   "link": "lead",
-   "bio": "May Irion died in Memphis in 1957, at the Johnston home on Avalon Street.",
+   "link": "record",
+   "bio": "May Irion was a daughter of Dr. John T. Irion of Paris, Tennessee, and married Percy A. Aden, a railroad conductor. Their first child, Marguerite, was born at her parents’ house in 1897, and the couple built a cottage next door. Marguerite remembered her mother curling her waist-length hair, lock by lock, around a cedar stick. The family moved to Memphis about 1912. May died in 1957 at her daughter’s home on Avalon Street.",
    "journey": [
     {
+     "year": "1897",
+     "place": "Paris, Tennessee",
+     "what": "Daughter Marguerite born at her parents’ house"
+    },
+    {
+     "year": "about 1912",
      "place": "Memphis, Tennessee",
-     "what": "Died at the Johnston home on Avalon Street",
-     "year": "1957"
+     "what": "Moved to 1930 Peabody Avenue"
+    },
+    {
+     "year": "1957",
+     "place": "Memphis, Tennessee",
+     "what": "Died at her daughter’s home on Avalon Street"
     }
    ],
-   "tagline": "Memphis, Tennessee"
+   "tagline": "Memphis, Tennessee",
+   "sources": [
+    {
+     "label": "Recollections of Marguerite Aden Johnston",
+     "doc": "marguerite-memoir"
+    }
+   ]
   },
   {
    "id": "bennett-aden",
@@ -2744,8 +2972,8 @@
    "id": "john-irion",
    "name": "Dr. John Thomas Irion",
    "sex": "m",
-   "link": "lead",
-   "bio": "Dr. John Thomas Irion (1837-1908) was a physician of Paris, Tennessee. In the Confederate army he served in the Fifth Tennessee Infantry: a lieutenant who was detailed to act as surgeon after Shiloh, then captain, wounded and captured at Perryville, resigning in 1863 and becoming inspector of Cheatham’s Division hospitals. His obituary in the Journal of the American Medical Association credits him with a University of Nashville medical degree in 1872, fifteen years as editor of the Paris Post-Intelligencer and four years as postmaster of Paris. He was Grand Master of Tennessee Freemasons in the early 1880s. He died at home in Paris on August 9, 1908, after several years of lung disease.",
+   "link": "record",
+   "bio": "Dr. John Thomas Irion (1837-1908) was a physician of Paris, Tennessee. In the Confederate army he served in the Fifth Tennessee Infantry: a lieutenant who was detailed to act as surgeon after Shiloh, then captain, wounded and captured at Perryville, resigning in 1863 and becoming inspector of Cheatham’s Division hospitals. His obituary in the Journal of the American Medical Association credits him with a University of Nashville medical degree in 1872, fifteen years as editor of the Paris Post-Intelligencer and four years as postmaster of Paris. He was Grand Master of Tennessee Freemasons in the early 1880s. He died at home in Paris on August 9, 1908, after several years of lung disease. His granddaughter Marguerite Aden was born at his house at Dunlap and Thompson streets in 1897; she remembered him as a doctor, editor, minister, Mason, soldier and postmaster, and wrote that her grandparents “were wonderful to us.”",
    "journey": [
     {
      "place": "Henry County, Tennessee",
@@ -2785,6 +3013,10 @@
    ],
    "sources": [
     {
+     "label": "Recollections of Marguerite Aden Johnston",
+     "doc": "marguerite-memoir"
+    },
+    {
      "label": "Rennolds, History of the Henry County Commands (1904)",
      "url": "https://archive.org/details/historyofhenryco00renn"
     },
@@ -2816,8 +3048,15 @@
    "years": "1837–1908",
    "place": "Paris, Tennessee",
    "tagline": "Physician and editor · Paris, Tenn.",
-   "photo": "photos/john-irion.jpg",
-   "photoCredit": "As a Confederate captain, 1860s. From E. H. Rennolds, A History of the Henry County Commands (1904)."
+   "photos": [
+    {
+     "src": "photos/john-irion-full.jpg",
+     "face": "photos/john-irion.jpg",
+     "date": "1860s",
+     "caption": "As a Confederate captain",
+     "credit": "E. H. Rennolds, A History of the Henry County Commands (1904)"
+    }
+   ]
   },
   {
    "id": "elizabeth-walters",
@@ -3194,15 +3433,11 @@
    "Barbara Eidell’s maiden name, and a record tying Jack Eidell to Gerald and Mamie Eidell of Nashville.",
    "Anna Gaffney’s parents in Rochester.",
    "Which county in Ireland the O’Briens came from. The Crimminses came from Limerick.",
-   "A record naming Marguerite Aden’s parents. Percy Aden and May Irion are matched only by an address and a signature.",
    "A record naming the parents of George Johnston (1792–1827). Everything before him rests on one compiled family page.",
    "The parents of Alexander Samuel Erwin (1775–1843). Nathaniel Erwin and Leah Julian were taken off the chart: their son Alexander was a different man.",
    "Page 337 of The Gentle Johnstons and Their Kin, which has not been read."
   ],
   "sources": [
-   {
-    "label": "Family emails, October 2018"
-   },
    {
     "label": "Cynthia Cogswell Johnston Eaton, Find a Grave",
     "url": "https://www.findagrave.com/memorial/222563575/cynthia-johnston_eaton"
@@ -3284,5 +3519,29 @@
    "label": "Johnston family tree: open questions",
    "url": "https://claude.ai/artifact/D8v2DtKfi83UrAnf7T4d4p"
   }
- }
+ },
+ "documents": [
+  {
+   "id": "marguerite-memoir",
+   "title": "Recollections of Marguerite Aden Johnston",
+   "by": "Marguerite Aden Johnston (1897–1988)",
+   "date": "written about 1982–1984",
+   "about": "Twelve typed pages in her own words: a childhood in Paris, Tennessee, the move to Memphis about 1912, meeting George, and her children and grandchildren. Sent to Wells by Bill in 2016. The transcript keeps her spelling.",
+   "text": "sources/marguerite-memoir.txt",
+   "pages": [
+    "sources/marguerite-memoir/p01.jpg",
+    "sources/marguerite-memoir/p02.jpg",
+    "sources/marguerite-memoir/p03.jpg",
+    "sources/marguerite-memoir/p04.jpg",
+    "sources/marguerite-memoir/p05.jpg",
+    "sources/marguerite-memoir/p06.jpg",
+    "sources/marguerite-memoir/p07.jpg",
+    "sources/marguerite-memoir/p08.jpg",
+    "sources/marguerite-memoir/p09.jpg",
+    "sources/marguerite-memoir/p10.jpg",
+    "sources/marguerite-memoir/p11.jpg",
+    "sources/marguerite-memoir/p12.jpg"
+   ]
+  }
+ ]
 }
