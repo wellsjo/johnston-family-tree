@@ -1,10 +1,12 @@
 # Family tree
 
-An interactive ancestor chart: a fan, a left-to-right tree and a timeline, all drawn from one config file.
+An interactive family chart: a fan, a left-to-right tree and a timeline, all drawn from one config file.
 
-- `family-tree/family.json` holds everything about the family: people, parents, dates, places, biographies, life journeys, photos and sources.
+- `family-tree/family.json` holds everything about the family: people, parents, dates, places, biographies, life journeys, photos, relatives and sources. **Almost every change is an edit to this file.**
 - `family-tree/app.js` draws it. It contains no family data.
-- `family-tree/photos/` holds portraits named in the config.
+- `family-tree/index.html` holds the page and its styles.
+- `family-tree/photos/` holds the pictures named in the config.
+- `family-tree/sources/` holds family papers that can be read in the page (for example a memoir as text).
 - `family-tree/backdrop.js` renders the forest backdrop once to `forest.jpg`. The page only loads the image.
 
 ## Run it
@@ -15,6 +17,27 @@ python3 tools/serve.py 8765
 
 Then open http://localhost:8765.
 
+## Making changes (for a person or an LLM)
+
+1. Find the person in `family.json` by `id` or `name`. Every person is one object in the `people` list.
+2. Change the field (see below). Keep the file valid JSON with one-space indentation.
+3. Reload the page and open that person's card to check it. Run `node --check family-tree/app.js` only if you touched `app.js`.
+
+Common requests and where they go:
+
+| Request | What to edit |
+|---|---|
+| Fix a caption, date or credit on a photo | That photo's `caption`, `date` or `credit` in the person's `photos`. The same picture can sit on several people, so search for its `src` and change each copy. |
+| Someone confirms a guess | Delete the `unconfirmed` field from the photo (every copy) or from the person. Correct the caption first if the guess was wrong. |
+| Mark something as a guess | Add `"unconfirmed": "what is unsure and why"` to the photo or the person. |
+| Add a photo | Put the file in `photos/`, strip its metadata, then add an entry to the person's `photos`. Ten show per person, oldest first. |
+| Add a brother, sister, spouse or child to a card | Add an entry to the person's `relatives`. |
+| Add a fact | Edit `bio` (plain sentences), and add a `journey` step if it is a place they lived. Add where the fact came from to `sources`. |
+| Add an ancestor | Add a new person and point to them with `father` or `mother` on their child. |
+| Add a link to the Sources page | Add to `about.sources`. |
+
+Rules of thumb: never name people in a photo from their faces, only from captions, notes or what a relative says; if a name is inferred, say so with `unconfirmed`. Living people carry `"living": true`. No street addresses, phone numbers, health or money details.
+
 ## A person in the config
 
 ```json
@@ -23,11 +46,26 @@ Then open http://localhost:8765.
   "name": "Example Person",
   "sex": "f",
   "years": "1900–1980",
+  "tagline": "Teacher · Town",
   "place": "Born Town, State. Died Other Town, State.",
-  "bio": "Two to five plain sentences.",
+  "bio": "Two to five plain sentences.\n\nA blank line starts a new paragraph.",
+  "note": "A short extra line.",
+  "unconfirmed": "Optional. Shown on the card as 'Not yet confirmed.' followed by this text.",
   "journey": [{ "year": 1900, "place": "Town, State", "what": "Born" }],
-  "photo": "photos/example.jpg",
-  "photoCredit": "Where the picture came from",
+  "photos": [
+    {
+      "src": "photos/example.jpg",
+      "face": "photos/example-face.jpg",
+      "date": "around 1930",
+      "caption": "Who is in it and where",
+      "credit": "Where the picture came from",
+      "unconfirmed": "Optional. What is a guess. Shows a 'Not yet confirmed' tag on the photo.",
+      "cover": true
+    }
+  ],
+  "relatives": [
+    { "label": "Brother", "name": "Example Brother", "note": "One line about him", "id": "optional-id-of-someone-on-the-chart" }
+  ],
   "sources": [{ "label": "Source name", "url": "https://example.com" }],
   "link": "record",
   "father": "father-id",
@@ -35,4 +73,15 @@ Then open http://localhost:8765.
 }
 ```
 
-`link` is `record` when the tie to the next generation comes from a record, book or family account, and `lead` when it still needs checking. Living people carry `"living": true` and are shown by name only.
+- `years`: `"1900–1980"`, `"born 1950"` or `"died 1946"`. The first four-digit number in a photo's `date` sets its order.
+- `face` is a square crop used as the small portrait. `cover: true` picks which photo is the portrait; otherwise the oldest is used.
+- `link` is `record` when the tie to the next generation comes from a record, book or family account, and `lead` when it still needs checking.
+- `parentSets` replaces `father`/`mother` when someone has two sets of parents (birth and adoptive): `[{ "family": "birth", "label": "Birth", "father": "...", "mother": "..." }, ...]`. The `families` block at the top of the file names the choices for the toggle.
+- A source with `"doc": "key"` instead of `url` opens a paper from the top-level `documents` block inside the page.
+
+## The top of the config
+
+- `root`: the id of the person the chart starts from.
+- On the root person, `"partner": "id"` and `"children": ["id"]` draw a spouse and children beside them in all three views. They are people in the list like anyone else.
+- `about.sources`: links for the Sources page. `{ "label", "url", "note", "group" }`; `group` gives the heading they are listed under and `note` is a line of explanation.
+- `title`, `dedication`, `chart.layout` (`fan`, `tree` or `timeline`) set the heading and the opening view.

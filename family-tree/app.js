@@ -72,9 +72,15 @@ function buildModel(cfg, mode, maxDepth) {
   (function post(n) { n.parents.forEach(post); if (n.year == null) { const ys = n.parents.map(q => q.year).filter(v => v != null); if (ys.length) { n.year = Math.max(...ys) + 28; n.est = true; } } })(root);
   if (root.year == null) { root.year = new Date().getFullYear() - 40; root.est = true; }
   (function pre(n) { n.parents.forEach(q => { if (q.year == null) { q.year = n.year - 30; q.est = true; } pre(q); }); })(root);
+  // The starting person's own household: a partner beside them, and their children. They are not ancestors, so each layout places them by hand.
+  const first = t => t.split(' ')[0], rp = root.p, pp = byId.get(rp.partner), kin = [];
+  const addKin = (id, kind, rel) => { const n = Object.assign({ id, p: byId.get(id), depth: 0, kin: kind, rel, child: null, parents: [], hidden: 0 }, parseYears(byId.get(id).years)); nodes.push(n); kin.push(n); return n; };
+  const partner = pp ? addKin(rp.partner, 'partner', first(rp.name) + '\u2019s ' + (pp.sex === 'f' ? 'wife' : pp.sex === 'm' ? 'husband' : 'partner')) : null;
+  const kids = (rp.children || []).filter(id => byId.has(id)).map(id => { const c = byId.get(id); return addKin(id, 'child', first(rp.name) + (pp ? ' and ' + first(pp.name) : '') + '\u2019s ' + (c.sex === 'f' ? 'daughter' : c.sex === 'm' ? 'son' : 'child')); });
+  kin.forEach(n => { if (n.year == null) { n.year = n.kin === 'partner' ? root.year : new Date().getFullYear(); n.est = true; } });
   const known = nodes.filter(n => !n.est);
-  nodes.forEach(n => { n.sub = [n.p.years, n.setLabel ? n.setLabel.toLowerCase() + ' ' + n.role : null, n.hidden ? '+' + n.hidden + ' more' : null].filter(Boolean).join(' \u00b7 '); });
-  return { root, nodes, depth: Math.max(...nodes.map(n => n.depth)), minYear: Math.min(...nodes.map(n => n.year)), earliest: known.length ? Math.min(...known.map(n => n.year)) : null };
+  nodes.forEach(n => { n.sub = [n.p.years, n.setLabel ? n.setLabel.toLowerCase() + ' ' + n.role : null, n.hidden ? '+' + n.hidden + ' more' : null, n.rel || null].filter(Boolean).join(' \u00b7 '); });
+  return { root, nodes, partner, kids, kin, depth: Math.max(...nodes.map(n => n.depth)), minYear: Math.min(...nodes.map(n => n.year)), earliest: known.length ? Math.min(...known.map(n => n.year)) : null };
 }
 // Where someone lived, in order. Uses the config's "journey" steps; without them, reads "Born X. Died Y." out of the place line.
 function journeyOf(n) {
@@ -88,6 +94,7 @@ function journeyOf(n) {
   return stops;
 }
 function relation(n, rootFirst) {
+  if (n.rel) return n.rel;
   if (n.depth === 0) return 'Start of the chart';
   const base = n.role === 'father' ? 'father' : 'mother';
   let r = n.depth === 1 ? base : n.depth === 2 ? 'grand' + base : n.depth === 3 ? 'great-grand' + base : ord(n.depth - 2) + ' great-grand' + base;
@@ -122,20 +129,32 @@ function layoutTree(model) {
   model.root.y = 0;
   (function place(n) { n.x = n.depth * PITCH; n.w = W; n.h = CARD_H; n.cx = n.x + W / 2; n.cy = n.y; n.parents.forEach(q => { q.y = n.y + q.rel; place(q); }); })(model.root);
   const links = model.nodes.filter(n => n.child).map(n => ({ n, d: elbow(n.child.x + W, n.child.y, n.child.x + W + 36, n.x, n.y) }));
+  // the household: partner under the starting person, children one column to the left, joined to both parents
+  const r0 = model.root, q = model.partner, put = (n, x, y) => { n.x = x; n.y = y; n.w = W; n.h = CARD_H; n.cx = x + W / 2; n.cy = y; };
+  if (q) { put(q, r0.x, r0.y + CARD_H + 14); links.push({ n: q, d: `M${f1(r0.x + 31)} ${f1(r0.y + CARD_H / 2)}V${f1(q.y - CARD_H / 2)}` }); }
+  model.kids.forEach((k, i) => {
+    put(k, r0.x - PITCH, (q ? (r0.y + q.y) / 2 : r0.y) + (i - (model.kids.length - 1) / 2) * (CARD_H + 12));
+    links.push({ n: k, d: elbow(k.x + W, k.y, k.x + W + 36, r0.x, r0.y) }); if (q) links.push({ n: q, d: elbow(k.x + W, k.y, k.x + W + 36, q.x, q.y) });
+  });
   const ys = model.nodes.map(n => n.y), y0 = Math.min(...ys) - CARD_H / 2, y1 = Math.max(...ys) + CARD_H / 2;
-  return { links, spans: [], W, PITCH, bounds: { x0: 0, y0: y0 - 46, x1: model.depth * PITCH + W, y1 } };
+  return { links, spans: [], W, PITCH, bounds: { x0: model.kids.length ? -PITCH : 0, y0: y0 - 46, x1: model.depth * PITCH + W, y1 } };
 }
 // One row per person, placed by birth year, with a line for the lifespan. Each person sits between their father's and mother's rows.
 function layoutTimeline(model) {
   let row = 0;
-  (function inorder(n) { const h = Math.ceil(n.parents.length / 2); n.parents.slice(0, h).forEach(inorder); n.row = row++; n.parents.slice(h).forEach(inorder); })(model.root);
+  (function inorder(n) { const h = Math.ceil(n.parents.length / 2); n.parents.slice(0, h).forEach(inorder); n.row = row++; if (n === model.root) model.kids.forEach(k => { k.row = row++; }); n.parents.slice(h).forEach(inorder); })(model.root);
+  if (model.partner) model.partner.row = model.root.row;
   const spans = [];
   model.nodes.forEach(n => {
     n.nameW = width(n.p.name, FONT.pill); n.yrs = n.est ? '' : (n.p.years || '');
     n.x = (n.year - model.minYear) * PXY; n.y = n.row * ROW; n.h = PILL_H; n.w = 30 + n.nameW + (n.yrs ? 9 + width(n.yrs, FONT.sub) : 0) + 13; n.cx = n.x + n.w / 2; n.cy = n.y;
     if (!n.est && n.death) spans.push({ n, x: (n.death - model.minYear) * PXY, y: n.y, d: `M${f1(n.x + n.w)} ${f1(n.y)}H${f1((n.death - model.minYear) * PXY)}`, short: (n.death - model.minYear) * PXY <= n.x + n.w + 4 });
   });
-  const links = model.nodes.filter(n => n.child).map(n => { const c = n.child, vx = c.x + 14, from = n.x + n.w - 4; return { n, d: from < vx - 14 ? elbow(from, n.y, vx, vx, c.y).replace(/H[\d.-]+$/, '') : `M${f1(vx)} ${f1(n.y)}V${f1(c.y)}` }; });
+  // the household: partner on the same line just after the starting person, children on the lines below, hung from the join between the two
+  const r0 = model.root, q = model.partner, jx = r0.x + r0.w + (q ? 9 : -14), kinLinks = [];
+  if (q) { q.x = r0.x + r0.w + 18; q.cx = q.x + q.w / 2; kinLinks.push({ n: q, d: `M${f1(r0.x + r0.w)} ${f1(r0.y)}H${f1(q.x)}` }); }
+  model.kids.forEach(k => { k.x = jx - 14; k.cx = k.x + k.w / 2; kinLinks.push({ n: k, d: `M${f1(jx)} ${f1(r0.y)}V${f1(k.y)}` }); });
+  const links = model.nodes.filter(n => n.child).map(n => { const c = n.child, vx = c.x + 14, from = n.x + n.w - 4; return { n, d: from < vx - 14 ? elbow(from, n.y, vx, vx, c.y).replace(/H[\d.-]+$/, '') : `M${f1(vx)} ${f1(n.y)}V${f1(c.y)}` }; }).concat(kinLinks);
   return { links, spans, bounds: { x0: 0, y0: -PILL_H, x1: Math.max(...model.nodes.map(n => n.x + n.w)), y1: (row - 1) * ROW + PILL_H } };
 }
 // Fan: the starting person in the middle, one ring per generation. A wedge's share of the circle follows how many ancestors sit behind it.
@@ -183,6 +202,14 @@ function layoutFan(model) {
     rings.push({ d, ri: r, ro: r + w }); r += w;
   }
   const b = { x0: -R0, y0: -R0, x1: R0, y1: R0 };
+  // the household sits in the open side of the fan: partner touching the centre, a child tucked against them both
+  const q = model.partner, RP = 62, RK = 46, GAP = 5;
+  if (q) { q.r = RP; q.cx = -(R0 + RP + GAP); q.cy = 0; }
+  model.kids.forEach((k, i) => {
+    k.r = RK; const d1 = R0 + RK + GAP, D = R0 + RP + GAP, d2 = RP + RK + GAP, x = q ? (d2 * d2 - d1 * d1 - D * D) / (2 * D) : -d1, y = q ? Math.sqrt(d1 * d1 - x * x) : 0;
+    k.cx = x - (i >> 1) * (2 * RK + GAP); k.cy = i % 2 ? -y : y;
+  });
+  model.kin.forEach(n => { b.x0 = Math.min(b.x0, n.cx - n.r); b.x1 = Math.max(b.x1, n.cx + n.r); b.y0 = Math.min(b.y0, n.cy - n.r); b.y1 = Math.max(b.y1, n.cy + n.r); });
   model.nodes.forEach(n => { if (!n.depth) return; for (let i = 0; i <= 8; i++) { const a = n.a0 + (n.a1 - n.a0) * i / 8, x = Math.cos(a) * n.ro, y = Math.sin(a) * n.ro; b.x0 = Math.min(b.x0, x); b.x1 = Math.max(b.x1, x); b.y0 = Math.min(b.y0, y); b.y1 = Math.max(b.y1, y); } });
   return { links: [], spans: [], rings, bounds: b };
 }
@@ -230,7 +257,7 @@ async function main() {
   function rebuild(home) {
     const keep = state.sel && state.sel.id;
     const model = state.model = buildModel(cfg, state.mode, state.gens);
-    $('stats').textContent = (model.nodes.length - 1) + ' ancestors \u00b7 ' + (model.depth + 1) + ' generations' + (model.earliest ? ' \u00b7 earliest ' + model.earliest : '');
+    $('stats').textContent = (model.nodes.length - 1 - model.kin.length) + ' ancestors \u00b7 ' + (model.depth + 1) + ' generations' + (model.earliest ? ' \u00b7 earliest ' + model.earliest : '');
     $('gen-val').textContent = state.gens; $('gen-less').disabled = state.gens <= 1; $('gen-more').disabled = state.gens >= state.maxGens;
     state.sel = keep ? model.nodes.find(n => n.id === keep) || null : null;
     render(home); buildPeople(); renderPerson();
@@ -271,13 +298,21 @@ async function main() {
       if (yrs) g.append(S('text', { x: f1(geo.W - 1), y: 11, 'text-anchor': 'end' }, 'axis dim', yrs));
       nodesG.append(g);
     }
+    if (kind === 'tree' && m.kids.length) {
+      const g = S('g', { transform: `translate(${f1(-geo.PITCH)} ${f1(geo.bounds.y0)})` }, 'colhead');
+      g.append(S('text', { x: 1, y: 11 }, 'axis', m.kids.length > 1 ? 'CHILDREN' : 'CHILD'), S('line', { x1: 0, y1: 20, x2: f1(geo.W), y2: 20 }, 'rule')); nodesG.append(g);
+    }
     const defs = S('defs'), hatch = S('pattern', { id: 'hatch', width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' });
     hatch.append(S('line', { x1: 0, y1: 0, x2: 0, y2: 6, stroke: ROOT_INK, 'stroke-opacity': 0.2, 'stroke-width': 1.3 })); defs.append(hatch); nodesG.append(defs);
     m.nodes.forEach((n, i) => {
       const lead = n.p.link === 'lead'; let g;
       if (kind === 'fan') {
         g = S('g', null, 'n');
-        if (n.mode === 'centre') {
+        if (n.kin) {
+          const lines = width(n.p.name, FONT.root) > 2 * n.r - 30 ? n.split : [n.p.name], rows = n.kin === 'child' && n.p.tagline ? lines.concat(n.p.tagline) : lines, T = rows.length;
+          n.shape = S('circle', { cx: f1(n.cx), cy: f1(n.cy), r: n.r - 0.7, fill: PAPER }, 'wedge'); g.append(n.shape, S('circle', { cx: f1(n.cx), cy: f1(n.cy), r: n.r - 6 }, 'core' + (n.p.expected ? ' soon' : '')));
+          rows.forEach((t, j) => g.append(S('text', { 'text-anchor': 'middle', x: f1(n.cx), y: f1(n.cy + 5 + (j - (T - 1) / 2) * 16) }, j >= lines.length ? 'wl sm' : n.kin === 'partner' ? 'wl kin' : 'wl', t)));
+        } else if (n.mode === 'centre') {
           const lines = width(n.p.name, FONT.root) > 2 * R0 - 30 ? n.split : [n.p.name];
           n.shape = S('circle', { r: R0 - 0.7, fill: PAPER }, 'wedge'); g.append(n.shape, S('circle', { r: R0 - 7 }, 'core'));
           lines.forEach((t, j) => g.append(S('text', { 'text-anchor': 'middle', y: f1(5.5 + (j - (lines.length - 1) / 2) * 19) }, 'wl root', t)));
@@ -306,11 +341,11 @@ async function main() {
         g.append(face(n, defs, i, 11, (n.h - 40) / 2, 40), S('text', { x: 62, y: f1(y0) }, 'nm', n.p.name));
         small.forEach((t, j) => g.append(S('text', { x: 62, y: f1(y0 + 16 + j * 15) }, j || !n.p.tagline ? 'sb' : 'sb tag', t)));
       } else {
-        g = S('g', { transform: `translate(${f1(n.x)} ${f1(n.y - n.h / 2)})` }, 'n card' + (n.est ? ' est' : ''));
+        g = S('g', { transform: `translate(${f1(n.x)} ${f1(n.y - n.h / 2)})` }, 'n card' + (n.est && !n.kin ? ' est' : ''));
         n.shape = S('rect', { width: f1(n.w), height: n.h, rx: n.h / 2 }, 'bg'); g.append(n.shape);
         if (lead) g.append(S('rect', { x: 2.5, y: 2.5, width: f1(n.w - 5), height: n.h - 5, rx: (n.h - 5) / 2 }, 'dash'));
         const name = S('text', { x: 30, y: 17.5 }, 'nm', n.p.name); name.style.fontSize = '14px';
-        g.append(coverOf(n.p) ? face(n, defs, i, 4, 3, 20) : marker(n, 16, n.h / 2, 10, n.est ? softOf(n) : null), name);
+        g.append(coverOf(n.p) ? face(n, defs, i, 4, 3, 20) : marker(n, 16, n.h / 2, 10, n.est && !n.kin ? softOf(n) : null), name);
         if (n.yrs) g.append(S('text', { x: f1(39 + n.nameW), y: 17.5 }, 'sb', n.yrs));
       }
       g.style.setProperty('--d', n.depth); n.g = g; nodesG.append(g);
@@ -335,8 +370,8 @@ async function main() {
     const fit = fitView(), root = state.model.root, W = innerWidth, H = innerHeight, p = insets();
     if (fit.k >= 0.7) return fit;
     const k = W <= 820 ? 0.7 : 0.9, cy = p.top + (H - p.top - p.bottom) / 2;
-    if (state.layout === 'fan') { const k = W <= 820 ? 0.62 : 0.8; return { k, tx: Math.max(R0 * k + 24, W * 0.14), ty: p.top + (H - p.top - p.bottom) / 2 }; }
-    return state.layout === 'tree' ? { k, tx: p.side + 8 - root.x * k, ty: cy - root.y * k } : { k, tx: W - p.side - 20 - (root.x + root.w) * k, ty: cy - root.y * k };
+    if (state.layout === 'fan') { const k = W <= 820 ? 0.62 : 0.8; return { k, tx: Math.max(-state.geo.bounds.x0 * k + 24, W * 0.14), ty: p.top + (H - p.top - p.bottom) / 2 }; }
+    return state.layout === 'tree' ? { k, tx: p.side + 8 - (W <= 820 ? root.x : state.geo.bounds.x0) * k, ty: cy - root.y * k } : { k, tx: W - p.side - 20 - state.geo.bounds.x1 * k, ty: cy - root.y * k };
   }
   function glide(to, ms) {
     const token = ++animToken;
@@ -428,7 +463,7 @@ async function main() {
     function show(k) {
       i = k; const ph = shots[i]; lb.textContent = '';
       const fig = el('figure'), im = el('img'), cap = el('figcaption'); im.src = ph.src; im.alt = ph.caption || 'Photo of ' + p.name;
-      cap.append(el('b', '', [p.name, ph.date].filter(Boolean).join(' \u00b7 '))); if (ph.caption) cap.append(el('span', '', ph.caption)); if (ph.credit) cap.append(el('small', '', ph.credit));
+      cap.append(el('b', '', [p.name, ph.date].filter(Boolean).join(' \u00b7 '))); if (ph.caption) cap.append(el('span', '', ph.caption)); if (ph.unconfirmed) cap.append(el('em', '', 'Not yet confirmed. ' + ph.unconfirmed)); if (ph.credit) cap.append(el('small', '', ph.credit));
       fig.append(im, cap); lb.append(closer('Close photo', () => lb.close()));
       if (shots.length > 1) { const pv = el('button', 'nav prev', '\u2039'), nx = el('button', 'nav next', '\u203a'); pv.type = nx.type = 'button'; pv.setAttribute('aria-label', 'Previous photo'); nx.setAttribute('aria-label', 'Next photo'); pv.onclick = () => lb.step(-1); nx.onclick = () => lb.step(1); lb.append(pv, nx); cap.append(el('small', 'count', (i + 1) + ' of ' + shots.length)); }
       lb.append(fig);
@@ -449,13 +484,23 @@ async function main() {
         const fig = el('figure'), b = el('button'), im = el('img'), cap = el('figcaption'); fig.setAttribute('role', 'listitem');
         b.type = 'button'; b.setAttribute('aria-label', 'Enlarge photo' + (ph.caption ? ': ' + ph.caption : '')); b.onclick = () => lightbox(p, shots, i);
         im.src = ph.src; im.alt = ph.caption || 'Photo of ' + p.name; im.loading = 'lazy'; b.append(im);
-        if (ph.date) cap.append(el('b', '', ph.date)); if (ph.caption) cap.append(el('span', '', ph.caption));
+        if (ph.date) cap.append(el('b', '', ph.date)); if (ph.caption) cap.append(el('span', '', ph.caption)); if (ph.unconfirmed) { const u = el('em', '', 'Not yet confirmed'); u.title = ph.unconfirmed; cap.append(u); }
         fig.append(b); if (cap.childNodes.length) fig.append(cap); strip.append(fig);
       });
       box.append(strip);
     } else if (shots[0]) { const t = [[shots[0].caption, shots[0].date].filter(Boolean).join(', '), shots[0].credit].filter(Boolean).join(' \u00b7 '); if (t) box.append(el('p', 'credit', 'Photo: ' + t)); }
     (p.bio || '').split(/\n\s*\n/).filter(Boolean).forEach(t => box.append(el('p', 'body', t)));
     if (p.note) box.append(el('p', '', p.note));
+    if (p.unconfirmed) box.append(el('p', 'unsure', 'Not yet confirmed. ' + p.unconfirmed));
+    if (p.relatives && p.relatives.length) {
+      box.append(el('h3', '', 'Family')); const ul = el('ul', 'kin');
+      p.relatives.forEach(r => {
+        const li = el('li'), k = r.id && state.model.nodes.find(m => m.id === r.id); li.append(el('span', 'rel', r.label));
+        if (k) { const b = el('button', '', r.name); b.type = 'button'; b.onclick = () => { select(k, true); reveal(k, true); }; li.append(b); } else li.append(el('b', '', r.name));
+        if (r.note) li.append(el('span', '', r.note)); ul.append(li);
+      });
+      box.append(ul);
+    }
     if (stops.length > 1 || (stops.length && p.journey)) {
       box.append(el('h3', '', 'Where ' + (p.living ? (p.sex === 'm' ? 'he has' : 'she has') : p.sex === 'm' ? 'he' : 'she') + ' lived'));
       const ol = el('ol', 'life'); stops.forEach((s, i) => { const li = el('li', i === stops.length - 1 && /died|buried/i.test(s.lines.join(' ')) ? 'end' : ''); li.append(el('b', '', s.place)); s.lines.filter(Boolean).forEach(t => li.append(el('span', '', t))); ol.append(li); }); box.append(ol);
@@ -476,6 +521,7 @@ async function main() {
   function nodeAt(sx, sy) {
     const x = (sx - view.tx) / view.k, y = (sy - view.ty) / view.k, pad = 5 / view.k, ns = state.model.nodes;
     if (state.layout === 'fan') {
+      const kin = ns.find(n => n.kin && Math.hypot(x - n.cx, y - n.cy) < n.r); if (kin) return kin;
       const r = Math.hypot(x, y); let a = Math.atan2(y, x); while (a < FAN_START) a += Math.PI * 2;
       return ns.find(n => r >= n.ri && r < n.ro && (n.depth === 0 || (a >= n.a0 && a < n.a1))) || null;
     }
@@ -492,7 +538,7 @@ async function main() {
     tip.textContent = ''; tip.append(el('b', '', n.p.name), el('span', '', relation(n, rootFirst)));
     if (n.p.years) tip.append(el('span', '', n.p.years));
     if (n.p.tagline || n.p.place) tip.append(el('span', '', n.p.tagline || n.p.place));
-    if (state.layout === 'timeline' && n.est) tip.append(el('span', '', 'Birth year not known. Placed by generation.'));
+    if (state.layout === 'timeline' && n.est && !n.kin) tip.append(el('span', '', 'Birth year not known. Placed by generation.'));
     tip.hidden = false;
     const w = tip.offsetWidth, h = tip.offsetHeight;
     tip.style.transform = `translate(${clamp(x + 16, 8, innerWidth - w - 8)}px,${clamp(y + 18, 8, innerHeight - h - 8)}px)`;
@@ -569,9 +615,10 @@ async function main() {
     const body = el('div'); list.append(closer('Close people list', () => toggle('people', false)), q, body);
     const fill = () => {
       body.textContent = ''; const term = q.value.trim().toLowerCase();
-      for (let d = 0; d <= m.depth; d++) {
-        const row = m.nodes.filter(n => n.depth === d && (!term || n.p.name.toLowerCase().includes(term))); if (!row.length) continue;
-        body.append(el('h3', '', genName(d))); const ul = el('ul');
+      const groups = []; for (let d = 0; d <= m.depth; d++) { groups.push([genName(d), n => n.depth === d && !n.kin]); if (!d) groups.push([rootFirst + '\u2019s family', n => n.kin]); }
+      for (const [title, pick] of groups) {
+        const row = m.nodes.filter(n => pick(n) && (!term || n.p.name.toLowerCase().includes(term))); if (!row.length) continue;
+        body.append(el('h3', '', title)); const ul = el('ul');
         row.forEach(n => { const li = el('li'), b = el('button'); b.type = 'button'; b.append(el('b', '', n.p.name)); b.firstChild.style.fontWeight = n.trunk ? 600 : 400; b.append(el('span', '', n.p.years || '')); b.onclick = () => { select(n, true); reveal(n, true); if (innerWidth <= 820) toggle('people', false); }; li.append(b); ul.append(li); });
         body.append(ul);
       }
@@ -649,7 +696,7 @@ async function main() {
     [PAPERS, nearLabel, ...branches.map(b => b.label)].forEach(g => groups.set(g, new Map()));
     full.nodes.forEach(n => (n.p.sources || []).forEach(x => put(x.url ? (n.branchLabel || nearLabel) : PAPERS, x, n)));
     const cited = new Set(); groups.forEach(m => m.forEach(e => { if (e.x.url) cited.add(e.x.url); }));
-    ((cfg.about || {}).sources || []).forEach(x => { if (!x.url) put(PAPERS, x, null); else if (!cited.has(x.url)) put(GENERAL, x, null); });
+    ((cfg.about || {}).sources || []).forEach(x => { if (x.group) put(x.group, x, null); else if (!x.url) put(PAPERS, x, null); else if (!cited.has(x.url)) put(GENERAL, x, null); });
     const all = new Set(); groups.forEach(m => m.forEach(e => all.add(e.key)));
     const q = el('input'), body = el('div'); q.type = 'search'; q.placeholder = 'Find a source or a person'; q.setAttribute('aria-label', 'Find a source or a person');
     box.append(closer('Close sources', () => toggle('sources', false)), el('h2', '', 'Sources'), el('p', 'body', all.size + ' records, books and family papers stand behind this chart, listed by family line. Linked ones open where they are kept. Family papers can be read here.'), q, body);
@@ -657,13 +704,13 @@ async function main() {
     const fill = () => {
       body.textContent = ''; const term = q.value.trim().toLowerCase();
       groups.forEach((m, g) => {
-        const rows = [...m.values()].filter(e => !term || e.x.label.toLowerCase().includes(term) || e.who.some(n => n.p.name.toLowerCase().includes(term))).sort((a, b) => (b.x.doc ? 1 : 0) - (a.x.doc ? 1 : 0) || a.x.label.localeCompare(b.x.label));
+        const rows = [...m.values()].filter(e => !term || e.x.label.toLowerCase().includes(term) || (e.x.note || '').toLowerCase().includes(term) || e.who.some(n => n.p.name.toLowerCase().includes(term))).sort((a, b) => (b.x.doc ? 1 : 0) - (a.x.doc ? 1 : 0) || (a.x.group ? 0 : a.x.label.localeCompare(b.x.label)));
         if (!rows.length) return;
         body.append(el('h3', '', g)); const ul = el('ul', 'srclist');
         rows.forEach(e => {
           const li = el('li'), d = e.x.doc && docs.get(e.x.doc);
           if (d) { li.className = 'doc'; li.append(el('b', '', d.title)); const by = [d.by, d.date].filter(Boolean).join(' \u00b7 '); if (by) li.append(el('span', '', by)); if (d.about) li.append(el('span', '', d.about)); const b = el('button', 'read', 'Read it'); b.type = 'button'; b.onclick = () => reader(d); li.append(b); }
-          else li.append(srcLink(e.x));
+          else { li.append(srcLink(e.x)); if (e.x.note) li.append(el('span', 'srcnote', e.x.note)); }
           if (e.who.length) { const w = el('div', 'cited', 'For '); e.who.slice().sort((a, b) => a.depth - b.depth).forEach((n, i) => { if (i) w.append(', '); const b = el('button', '', n.p.name); b.type = 'button'; b.onclick = () => go(n); w.append(b); }); li.append(w); }
           ul.append(li);
         });
