@@ -51,37 +51,27 @@
    "mother": "vickie",
    "years": "born 1990",
    "tagline": "Delray Beach, Florida",
-   "bio": "Wells Johnston was born on 18 March 1990. He went to the Cathedral School for Boys in San Francisco, and from 2008 to 2012 to Vanderbilt University’s School of Engineering in Nashville, where he took a Bachelor of Science with a double major in mathematics and computer science and made the Dean’s List. He worked as a self-employed software consultant from 2011, while still a student, until 2013.\n\nIn November 2013 he joined Spotify in New York as a software engineer, working on payments, authentication and web security. In May 2015 he became the first employee of Littlstar, a platform for 360-degree video and virtual reality, where he built the data team as Head of Data and Analytics and, from June 2016, Chief Data Officer; his heatmaps of where viewers look in virtual reality were written up in the trade press. He joined the engineering team at Kraken, the cryptocurrency exchange, in November 2017, and later co-founded B25 Capital.\n\nHe married Mariia Sliusarenko at the Living Sculpture Sanctuary in Davie, Florida, on 18 May 2025. They live in Delray Beach, Florida, with their dog, Mello.",
+   "bio": "Wells Johnston was born on 18 March 1990. He went to the Cathedral School for Boys in San Francisco and studied mathematics and computer science at Vanderbilt University in Nashville, then worked as a software engineer in New York.\n\nHe married Mariia Sliusarenko at the Living Sculpture Sanctuary in Davie, Florida, on 18 May 2025. They live in Delray Beach, Florida, with their dog, Mello.",
    "journey": [
     {
      "year": "about 2001",
      "place": "San Francisco, California",
-     "what": "Pupil at the Cathedral School for Boys"
+     "what": "Cathedral School for Boys"
     },
     {
      "year": "2008",
      "place": "Nashville, Tennessee",
-     "what": "Vanderbilt University, School of Engineering, 2008 to 2012"
+     "what": "Vanderbilt University, 2008 to 2012"
     },
     {
      "year": "2013",
      "place": "New York, New York",
-     "what": "Software engineer at Spotify, November 2013 to May 2015"
-    },
-    {
-     "year": "2015",
-     "place": "New York, New York",
-     "what": "First employee at Littlstar; Chief Data Officer from June 2016"
-    },
-    {
-     "year": "2017",
-     "place": "New York, New York",
-     "what": "Living in the West Village; joined Kraken in November"
+     "what": "Software engineer"
     },
     {
      "year": "2025",
      "place": "Davie, Florida",
-     "what": "Married Mariia Sliusarenko at the Living Sculpture Sanctuary, 18 May"
+     "what": "Married Mariia Sliusarenko, 18 May"
     },
     {
      "year": "2026",
