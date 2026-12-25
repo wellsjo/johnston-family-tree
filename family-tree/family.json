@@ -1965,6 +1965,10 @@
     {
      "label": "Jack Templeman obituary, Patch",
      "url": "https://patch.com/illinois/lakeforest/obituary-jack-templeman-86"
+    },
+    {
+     "label": "Bill Templeman’s Thanksgiving post, 22 November 2012",
+     "url": "https://www.facebook.com/photo.php?fbid=433867279996035"
     }
    ],
    "tagline": "Ran Premier Electric · Chicago",
@@ -1974,6 +1978,14 @@
      "date": "around 1970",
      "credit": "Templeman family collection, shared by a cousin in 2018",
      "caption": "With Alyce and their five children beside a boat"
+    },
+    {
+     "src": "photos/templeman-thanksgiving-2012.jpg",
+     "face": "photos/templeman-1926-2012-face.jpg",
+     "date": "2012",
+     "caption": "Thanksgiving at the St. Petersburg Yacht Club, Florida. William is probably the man seated in front",
+     "credit": "Posted by his son Bill, 22 November 2012",
+     "unconfirmed": "Nobody is named in the post."
     }
    ],
    "relatives": [
@@ -2211,6 +2223,10 @@
     {
      "label": "Gary Eidell’s birthday post for his father (Facebook, 30 January 2022)",
      "url": "https://www.facebook.com/photo.php?fbid=10158728005456395"
+    },
+    {
+     "label": "Gary Eidell’s Father’s Day post, June 2023",
+     "url": "https://www.facebook.com/photo.php?fbid=10159753221946395"
     }
    ],
    "tagline": "Stockbroker · San Francisco",
@@ -2228,6 +2244,13 @@
      "face": "photos/jack-eidell-face.jpg",
      "caption": "In later life",
      "credit": "Posted by his son Gary on what would have been his 106th birthday"
+    },
+    {
+     "src": "photos/jack-gary-beach.jpg",
+     "date": "around 1960",
+     "caption": "At the beach with his son, Gary",
+     "credit": "Posted by Gary for Father’s Day 2023",
+     "unconfirmed": "The year is a guess from Gary’s age."
     }
    ],
    "relatives": [
@@ -2240,21 +2263,23 @@
   },
   {
    "id": "barbara-eidell",
-   "name": "Barbara Eidell",
+   "name": "Barbara Corkern",
    "sex": "f",
    "years": "1920–2001",
    "link": "record",
    "place": "Born New Orleans. Died Menlo Park, California.",
-   "note": "Her maiden name has not been found.",
-   "bio": "Barbara Eidell was a native of New Orleans and graduated with honors from Southern Methodist University in Dallas. She served five years as a WAVES officer and was discharged from the Navy as a lieutenant (junior grade). In San Francisco she was a past president of the city chapter of Pro America, campaign chairman of the state chapter in 1954-55 and, by 1956, state president. She was also a member of the county Republican committee and chaired the Junior Committee of the de Young Museum Society. She was a chairman for Richard Nixon when he campaigned in San Francisco for the United States Senate.",
+   "father": "walter-corkern",
+   "mother": "leah-corkern",
+   "bio": "Sarah Barbara Corkern, known as Barbara, was a native of New Orleans, the daughter of Walter and Leah Victoria Corkern. By 1939 her home was in Dallas, where she was a junior at Southern Methodist University. The yearbook has her in the Sigma Kappa sorority, on the debate squad and in the drama workshop, and winning first honors in a joke essay contest on the theme “Gosh I’m Swell”. She graduated with honors.\n\nShe served five years as a WAVES officer and was discharged from the Navy as a lieutenant (junior grade). She married Jack Eidell, and they adopted Vickie and Gary.\n\nIn San Francisco she was a past president of the city chapter of Pro America, campaign chairman of the state chapter in 1954-55 and, by 1956, state president. She was also a member of the county Republican committee and chaired the Junior Committee of the de Young Museum Society. She was a chairman for Richard Nixon when he campaigned in San Francisco for the United States Senate.",
    "journey": [
     {
      "place": "New Orleans, Louisiana",
      "what": "Born (described as a native)"
     },
     {
+     "year": "1939",
      "place": "Dallas, Texas",
-     "what": "Studied at Southern Methodist University; graduated with honors"
+     "what": "Home, and a junior at Southern Methodist University; graduated with honors"
     },
     {
      "place": "San Francisco, California",
@@ -2264,16 +2289,36 @@
    ],
    "sources": [
     {
+     "label": "Told by Vickie, December 2026"
+    },
+    {
+     "label": "The Rotunda, Southern Methodist University yearbook, 1939",
+     "url": "https://archive.org/details/rotunda1939sout"
+    },
+    {
+     "label": "The California Register, 1962, listing Mrs. John Gerald Eidell as Barbara Corkern",
+     "url": "https://archive.org/details/californiaregist00ryan"
+    },
+    {
      "label": "San Rafael Daily Independent Journal, 27 January 1956",
      "url": "https://archive.org/details/san-rafael-daily-independent-journal-1956-01-27"
     },
     {
      "label": "Emily Pike oral history, Bancroft Library, pp. 65-66",
      "url": "https://archive.org/details/repubpartycamp00pikerich"
+    },
+    {
+     "label": "Gary Eidell’s Mother’s Day post, 11 May 2025",
+     "url": "https://www.facebook.com/photo.php?fbid=10161637279161395"
     }
    ],
    "tagline": "Navy WAVES officer · San Francisco",
    "relatives": [
+    {
+     "label": "Husband",
+     "name": "John Gerald “Jack” Eidell",
+     "id": "jack-eidell"
+    },
     {
      "label": "Children",
      "name": "Vickie and Gary",
@@ -2288,6 +2333,59 @@
      "date": "1940s",
      "caption": "In her Navy uniform, as a WAVES officer",
      "credit": "Family collection"
+    },
+    {
+     "src": "photos/barbara-eidell-navy.jpg",
+     "face": "photos/barbara-eidell-navy-face.jpg",
+     "date": "1940s",
+     "caption": "In her Navy uniform, a hand-coloured portrait",
+     "credit": "Posted by her son Gary for Mother’s Day 2025"
+    }
+   ]
+  },
+  {
+   "id": "walter-corkern",
+   "name": "Walter Corkern",
+   "sex": "m",
+   "link": "record",
+   "tagline": "Barbara’s father",
+   "bio": "Walter Corkern was Barbara’s father and the second husband of Leah Victoria. The family was in New Orleans when Barbara was born, in about 1920.",
+   "note": "His dates and parents have not been found.",
+   "relatives": [
+    {
+     "label": "Daughter",
+     "name": "Barbara Corkern",
+     "id": "barbara-eidell"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Told by Vickie, December 2026"
+    }
+   ]
+  },
+  {
+   "id": "leah-corkern",
+   "name": "Leah Victoria Corkern",
+   "sex": "f",
+   "link": "record",
+   "tagline": "Barbara’s mother",
+   "bio": "Leah Victoria was Barbara’s mother. Her first marriage was to a man named Sauls; she later married Walter Corkern, Barbara’s father.",
+   "note": "Corkern is her married name. Her maiden name, her dates and Mr. Sauls’s first name have not been found.",
+   "relatives": [
+    {
+     "label": "First husband",
+     "name": "Mr. Sauls"
+    },
+    {
+     "label": "Daughter",
+     "name": "Barbara Corkern",
+     "id": "barbara-eidell"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Told by Vickie, December 2026"
     }
    ]
   },
@@ -4094,7 +4192,7 @@
    "sex": "m",
    "living": true,
    "placedAt": 1952,
-   "bio": "George Sim Johnston III, the eldest of the four brothers. His father was away in the service when he was born and first saw him at nine months.",
+   "bio": "George Sim Johnston III, the eldest of the four brothers. His father was away in the service when he was born and first saw him at nine months. He studied English literature at Harvard and was an investment banker at Salomon Brothers in the 1970s and early 1980s.\n\nSince then he has been a writer, with pieces in The Wall Street Journal, Harper’s and Commentary, and a book, Did Darwin Get It Right? He and Lisa raised their four children in New York.",
    "relatives": [
     {
      "label": "Wife",
@@ -4115,8 +4213,13 @@
     },
     {
      "label": "Johnston family contact lists, 2007–2014 (Dad’s emails)"
+    },
+    {
+     "label": "Author page, Catholic Education Resource Center",
+     "url": "https://catholiceducation.org/en/author/george-sim-johnston"
     }
-   ]
+   ],
+   "tagline": "Writer, New York City"
   },
   {
    "id": "scott-johnston",
@@ -4124,11 +4227,12 @@
    "sex": "m",
    "living": true,
    "placedAt": 1960,
-   "bio": "The third of the four brothers. Yale, class of 1982.",
+   "bio": "The third of the four brothers. He grew up in Manhattan and graduated from Yale in 1982, and later taught there. He worked at Salomon Brothers, spent time in Hong Kong, ran a hedge fund and helped start two technology companies.\n\nHe and Kelley Lewis were married on 30 July 1994 and raised their three children in Bedford, New York. He is the author of the novels Campusland (2019) and The Sandersons Fail Manhattan. They now live in Charlottesville, Virginia, where Kelley keeps bees.",
    "relatives": [
     {
      "label": "Wife",
-     "name": "Kelley Johnston"
+     "name": "Kelley Johnston",
+     "note": "Née Lewis. Married 30 July 1994"
     }
    ],
    "children": [
@@ -4146,6 +4250,67 @@
     },
     {
      "label": "Johnston family contact lists, 2007–2014 (Dad’s emails)"
+    },
+    {
+     "label": "Author page, Macmillan",
+     "url": "https://us.macmillan.com/author/scottjohnston"
+    },
+    {
+     "label": "Bedford Playhouse author talk",
+     "url": "https://bedfordplayhouse.org/special_events/the-sandersons-fail-manhattan/"
+    },
+    {
+     "label": "Scott Johnston’s Facebook page",
+     "url": "https://www.facebook.com/scott.johnston.1000469"
+    },
+    {
+     "label": "Kelley Lewis Johnston’s Facebook page",
+     "url": "https://www.facebook.com/kelley.l.johnston"
+    }
+   ],
+   "tagline": "Novelist, Charlottesville, Virginia",
+   "journey": [
+    {
+     "place": "New York, New York",
+     "what": "Grew up"
+    },
+    {
+     "year": "1982",
+     "place": "New Haven, Connecticut",
+     "what": "Graduated from Yale"
+    },
+    {
+     "place": "Hong Kong",
+     "what": "Work"
+    },
+    {
+     "year": "1994",
+     "what": "Married Kelley Lewis, 30 July"
+    },
+    {
+     "place": "Bedford, New York",
+     "what": "Raised his family"
+    },
+    {
+     "place": "Charlottesville, Virginia",
+     "what": "Home"
+    }
+   ],
+   "photos": [
+    {
+     "src": "photos/scott-kelley-1994.jpg",
+     "face": "photos/scott-johnston-1994-face.jpg",
+     "cover": true,
+     "date": "30 July 1994",
+     "caption": "With Kelley, leaving their wedding reception",
+     "credit": "Posted by the family on their 29th anniversary, July 2023"
+    },
+    {
+     "src": "photos/scott-johnston-family-2025.jpg",
+     "date": "May 2025",
+     "caption": "At Brady’s graduation. From the left: Caroline, Brady, Tucker, Kelley and Scott",
+     "credit": "Posted by the family, June 2025",
+     "unconfirmed": "The order is worked out from the occasion and ages, not from a caption."
     }
    ]
   },
@@ -4155,7 +4320,7 @@
    "sex": "m",
    "living": true,
    "placedAt": 1964,
-   "bio": "The youngest of the four brothers. He was at Middlesex School in the early 1980s.",
+   "bio": "The youngest of the four brothers. He was at Middlesex School in Massachusetts in the early 1980s, studied English at the University of Vermont, graduating in 1987, and spent two years at NBC News. After business school at Columbia he went into investment management, and he has been at Silvercrest in New York since 2004. He and Claire raised their four children in Bedford, New York.",
    "relatives": [
     {
      "label": "Wife",
@@ -4163,9 +4328,9 @@
     }
    ],
    "children": [
+    "anna-johnston",
     "george-hw-johnston",
     "elise-johnston",
-    "anna-johnston",
     "burnham-johnston"
    ],
    "sources": [
@@ -4178,6 +4343,43 @@
     },
     {
      "label": "Johnston family contact lists, 2007–2014 (Dad’s emails)"
+    },
+    {
+     "label": "Bart Johnston on ZoomInfo",
+     "url": "https://www.zoominfo.com/p/Bart-Johnston/532425925"
+    },
+    {
+     "label": "Bart Johnston on LinkedIn",
+     "url": "https://www.linkedin.com/in/bajohnston/"
+    }
+   ],
+   "tagline": "Bedford, New York",
+   "journey": [
+    {
+     "place": "New York, New York",
+     "what": "Grew up"
+    },
+    {
+     "place": "Concord, Massachusetts",
+     "what": "Middlesex School"
+    },
+    {
+     "year": "1983–1987",
+     "place": "Burlington, Vermont",
+     "what": "University of Vermont"
+    },
+    {
+     "year": "1988–1990",
+     "what": "NBC News"
+    },
+    {
+     "year": "1990–1992",
+     "place": "New York, New York",
+     "what": "Columbia Business School"
+    },
+    {
+     "place": "Bedford, New York",
+     "what": "Raised his family"
     }
    ]
   },
@@ -4187,7 +4389,7 @@
    "sex": "m",
    "living": true,
    "years": "born 1982",
-   "bio": "George Andrew Johnston, who goes by Andrew.",
+   "bio": "George Andrew Johnston, who goes by Andrew. He grew up in New York City and studied philosophy and computer science at Columbia, graduating in 2004.\n\nHe worked at BlackRock until 2009, then served six years as an airborne infantryman in the Army National Guard. Since then he has been a software engineer in New York. He and Robin Faulkner have been married since June 2015.",
    "sources": [
     {
      "label": "Recollections of Marguerite Aden Johnston",
@@ -4195,6 +4397,49 @@
     },
     {
      "label": "Johnston family contact lists, 2007–2014 (Dad’s emails)"
+    },
+    {
+     "label": "Andrew Johnston on LinkedIn",
+     "url": "https://www.linkedin.com/in/gandrewjohnston/"
+    },
+    {
+     "label": "Andrew Johnston’s Facebook page",
+     "url": "https://www.facebook.com/g.andrew.johnston"
+    }
+   ],
+   "tagline": "Software engineer, New York City",
+   "relatives": [
+    {
+     "label": "Wife",
+     "name": "Robin Faulkner",
+     "note": "Married June 2015"
+    }
+   ],
+   "journey": [
+    {
+     "place": "New York, New York",
+     "what": "Grew up"
+    },
+    {
+     "year": "2000–2004",
+     "place": "New York, New York",
+     "what": "Columbia University"
+    },
+    {
+     "year": "2010–2016",
+     "what": "Army National Guard, airborne infantry"
+    },
+    {
+     "place": "New York, New York",
+     "what": "Home"
+    }
+   ],
+   "photos": [
+    {
+     "src": "photos/andrew-johnston-2018.jpg",
+     "date": "2018",
+     "caption": "His Facebook portrait",
+     "credit": "Posted by Andrew, November 2018"
     }
    ]
   },
@@ -4204,11 +4449,81 @@
    "sex": "m",
    "living": true,
    "years": "born 1984",
-   "tagline": "Artist",
+   "tagline": "Sculptor and painter, Southampton",
    "sources": [
     {
      "label": "Recollections of Marguerite Aden Johnston",
      "doc": "marguerite-memoir"
+    },
+    {
+     "label": "Family emails"
+    },
+    {
+     "label": "Johnston family contact lists, 2007–2014 (Dad’s emails)"
+    },
+    {
+     "label": "Brendan Johnston’s website",
+     "url": "https://www.brendanhjohnston.com/about"
+    },
+    {
+     "label": "Bringing Stone to Life, Hamptons Real Estate Showcase (2025)",
+     "url": "https://hamptonsrealestateshowcase.com/lifestyle/arts/bringing-stone-to-life/"
+    },
+    {
+     "label": "The Epoch Times on Brendan (2016)",
+     "url": "https://www.theepochtimes.com/artist-brendan-johnstons-profound-search-to-affirm-life_2016525.html"
+    },
+    {
+     "label": "The Epoch Times on Katie Whipple (2017)",
+     "url": "https://www.theepochtimes.com/artist-katie-g-whipple-kindles-joy-and-contemplation_2264275.html"
+    },
+    {
+     "label": "Katie Whipple and Brendan Johnston’s House of Art, The Purist (2026)",
+     "url": "https://thepuristonline.com/2026/09/katie-whipple-and-brendan-johnstons-house-of-art/"
+    }
+   ],
+   "bio": "Brendan grew up in New York, five blocks from the Metropolitan Museum. He studied art history at McGill University in Montreal, then drawing, painting and sculpture at the Grand Central Atelier in New York, where he later taught.\n\nHe carves stone and paints in Southampton. One of his portraits hung at the National Portrait Gallery in London in 2019. He is married to the painter Katie Whipple, whom he met in art school. They live in Southampton with their two children.",
+   "relatives": [
+    {
+     "label": "Wife",
+     "name": "Katie G. Whipple",
+     "note": "Painter, from Avon, Indiana"
+    }
+   ],
+   "journey": [
+    {
+     "place": "New York, New York",
+     "what": "Grew up"
+    },
+    {
+     "place": "Montreal, Canada",
+     "what": "McGill University"
+    },
+    {
+     "year": "2008–2013",
+     "place": "New York, New York",
+     "what": "Studied at the Grand Central Atelier"
+    },
+    {
+     "place": "Southampton, New York",
+     "what": "Home and studio"
+    }
+   ],
+   "children": [
+    "hewitt-johnston"
+   ]
+  },
+  {
+   "id": "hewitt-johnston",
+   "name": "Hewitt Johnston",
+   "sex": "m",
+   "living": true,
+   "placedAt": 2021,
+   "bio": "Brendan and Katie’s son.",
+   "sources": [
+    {
+     "label": "Katie Whipple, Willow Art Catalogue",
+     "url": "https://www.willowvt.com/catalogue/p/katie-whipple-longing"
     },
     {
      "label": "Family emails"
@@ -4219,10 +4534,35 @@
    "id": "peter-johnston",
    "name": "Peter Johnston",
    "living": true,
-   "unconfirmed": "Placed as Sim and Lisa’s child from the order of names in Dad’s family contact lists; no source says it outright.",
    "sources": [
     {
      "label": "Johnston family contact lists, 2007–2014 (Dad’s emails)"
+    },
+    {
+     "label": "Family emails"
+    },
+    {
+     "label": "Mary Johnston’s Facebook page",
+     "url": "https://www.facebook.com/mary.baunach"
+    }
+   ],
+   "sex": "m",
+   "bio": "Sim and Lisa’s son. He grew up in New York City. He and Mary Baunach, who is from Chicago, have been married since May 2015.",
+   "relatives": [
+    {
+     "label": "Wife",
+     "name": "Mary Johnston",
+     "note": "Née Baunach. Married May 2015"
+    }
+   ],
+   "photos": [
+    {
+     "src": "photos/peter-mary-johnston-2023.jpg",
+     "face": "photos/peter-johnston-2023-face.jpg",
+     "date": "2023",
+     "caption": "With his wife, Mary",
+     "credit": "Posted by Mary, November 2023",
+     "unconfirmed": "The post has no caption; he is taken to be Peter."
     }
    ]
   },
@@ -4231,12 +4571,12 @@
    "name": "Christina Johnston",
    "sex": "f",
    "living": true,
-   "unconfirmed": "Placed as Sim and Lisa’s child from the order of names in Dad’s family contact lists; no source says it outright.",
    "sources": [
     {
      "label": "Johnston family contact lists, 2007–2014 (Dad’s emails)"
     }
-   ]
+   ],
+   "bio": "Sim and Lisa’s daughter. She grew up in New York City, went to the Brearley School, and was at Columbia by 2010."
   },
   {
    "id": "tucker-johnston",
@@ -4245,8 +4585,37 @@
    "sources": [
     {
      "label": "Johnston family contact lists, 2007–2014 (Dad’s emails)"
+    },
+    {
+     "label": "Family emails"
+    },
+    {
+     "label": "Tucker Johnston on LinkedIn",
+     "url": "https://www.linkedin.com/in/tucker-johnston-528258156/"
     }
-   ]
+   ],
+   "tagline": "New York City",
+   "bio": "The eldest of Scott and Kelley’s three children. He grew up in Bedford, New York, and studied history at Trinity College in Hartford, Connecticut, graduating in 2019. He works in New York, at the investment firm Belstar since 2025.",
+   "photos": [
+    {
+     "src": "photos/scott-johnston-family-2025.jpg",
+     "date": "May 2025",
+     "caption": "At Brady’s graduation. From the left: Caroline, Brady, Tucker, Kelley and Scott",
+     "credit": "Posted by the family, June 2025",
+     "unconfirmed": "The order is worked out from the occasion and ages, not from a caption."
+    },
+    {
+     "src": "photos/tucker-johnston-2026.jpg",
+     "face": "photos/tucker-johnston-2026-face.jpg",
+     "cover": true,
+     "date": "2026",
+     "caption": "In black tie",
+     "credit": "Posted for his birthday, March 2026"
+    }
+   ],
+   "sex": "m",
+   "years": "born about 1997",
+   "unconfirmed": "The year is worked out from a Father’s Day post."
   },
   {
    "id": "caroline-johnston",
@@ -4259,6 +4628,64 @@
     },
     {
      "label": "Johnston family contact lists, 2007–2014 (Dad’s emails)"
+    },
+    {
+     "label": "Caroline Johnston’s Facebook page",
+     "url": "https://www.facebook.com/caroline.johnston.3386"
+    },
+    {
+     "label": "Caroline Johnston on LinkedIn",
+     "url": "https://www.linkedin.com/in/caroline-johnston-a87417188/"
+    },
+    {
+     "label": "Family post, 27 September 2022",
+     "url": "https://www.facebook.com/photo.php?fbid=10224805914308815"
+    }
+   ],
+   "bio": "Scott and Kelley’s daughter, sometimes called C.J. She grew up in Bedford, New York, and went to Groton School in Massachusetts, where she finished in 2017.\n\nAfter a year at Georgetown, playing squash, she transferred to the United States Naval Academy, where she studied English and Chinese and graduated in 2022. She is a submarine officer in the Navy, based in Connecticut.",
+   "photos": [
+    {
+     "src": "photos/scott-johnston-family-2025.jpg",
+     "date": "May 2025",
+     "caption": "At Brady’s graduation. From the left: Caroline, Brady, Tucker, Kelley and Scott",
+     "credit": "Posted by the family, June 2025",
+     "unconfirmed": "The order is worked out from the occasion and ages, not from a caption."
+    },
+    {
+     "src": "photos/caroline-johnston-2022.jpg",
+     "face": "photos/caroline-johnston-2022-face.jpg",
+     "cover": true,
+     "date": "2022",
+     "caption": "In Navy whites, with her parents, Kelley and Scott",
+     "credit": "Posted by the family, September 2022"
+    }
+   ],
+   "years": "born 1999",
+   "tagline": "Navy submarine officer",
+   "journey": [
+    {
+     "place": "Bedford, New York",
+     "what": "Grew up"
+    },
+    {
+     "year": "2014–2017",
+     "place": "Groton, Massachusetts",
+     "what": "Groton School"
+    },
+    {
+     "year": "2017–2018",
+     "place": "Washington, District of Columbia",
+     "what": "Georgetown University"
+    },
+    {
+     "year": "2018–2022",
+     "place": "Annapolis, Maryland",
+     "what": "United States Naval Academy"
+    },
+    {
+     "year": "from 2024",
+     "place": "Connecticut",
+     "what": "Submarine officer, United States Navy"
     }
    ]
   },
@@ -4269,6 +4696,56 @@
    "sources": [
     {
      "label": "Johnston family contact lists, 2007–2014 (Dad’s emails)"
+    },
+    {
+     "label": "Brady Johnston on LinkedIn",
+     "url": "https://www.linkedin.com/in/bradyjohnston1/"
+    },
+    {
+     "label": "Graduation post, 18 May 2025",
+     "url": "https://www.facebook.com/photo.php?fbid=10231985782761039"
+    }
+   ],
+   "bio": "Scott and Kelley’s younger son. He grew up in Bedford, New York, and went to Brunswick School in Connecticut. He studied economics at Southern Methodist University in Dallas, graduating in May 2025, and took a master’s in finance at the University of Virginia in 2026.",
+   "photos": [
+    {
+     "src": "photos/scott-johnston-family-2025.jpg",
+     "date": "May 2025",
+     "caption": "At Brady’s graduation. From the left: Caroline, Brady, Tucker, Kelley and Scott",
+     "credit": "Posted by the family, June 2025",
+     "unconfirmed": "The order is worked out from the occasion and ages, not from a caption."
+    },
+    {
+     "src": "photos/brady-johnston-2025.jpg",
+     "face": "photos/brady-johnston-2025-face.jpg",
+     "cover": true,
+     "date": "May 2025",
+     "caption": "At his graduation from Southern Methodist University",
+     "credit": "Posted by the family, 18 May 2025"
+    }
+   ],
+   "sex": "m",
+   "years": "born about 2003",
+   "unconfirmed": "The year is worked out from his school years.",
+   "journey": [
+    {
+     "place": "Bedford, New York",
+     "what": "Grew up"
+    },
+    {
+     "year": "2008–2021",
+     "place": "Greenwich, Connecticut",
+     "what": "Brunswick School"
+    },
+    {
+     "year": "2021–2025",
+     "place": "Dallas, Texas",
+     "what": "Southern Methodist University"
+    },
+    {
+     "year": "2025–2026",
+     "place": "Charlottesville, Virginia",
+     "what": "University of Virginia"
     }
    ]
   },
@@ -4276,23 +4753,33 @@
    "id": "george-hw-johnston",
    "name": "George H.W. Johnston",
    "living": true,
-   "unconfirmed": "Placed as Bart and Claire’s child from the order of names in Dad’s family contact lists; no source says it outright.",
    "sources": [
     {
      "label": "Johnston family contact lists, 2007–2014 (Dad’s emails)"
     }
-   ]
+   ],
+   "bio": "One of Bart and Claire’s four children. He grew up in Bedford, New York, and was at the Taft School in Connecticut in 2014."
   },
   {
    "id": "elise-johnston",
    "name": "Elise Johnston",
    "living": true,
-   "unconfirmed": "Placed as Bart and Claire’s child from the order of names in Dad’s family contact lists; no source says it outright.",
    "sources": [
     {
      "label": "Johnston family contact lists, 2007–2014 (Dad’s emails)"
+    },
+    {
+     "label": "Anna and Ben’s wedding, Over The Moon (2022)",
+     "url": "https://blog.overthemoon.com/weddings/anna-johnston-ben-rogers-in-new-york/"
+    },
+    {
+     "label": "Elise Johnston on LinkedIn",
+     "url": "https://www.linkedin.com/in/elise-johnston-cfp%C2%AE-b74804186/"
     }
-   ]
+   ],
+   "bio": "Bart and Claire’s daughter, who grew up in Bedford, New York. She went to Berkshire School, like Anna and Burnham, and to the University of Virginia, where she wrote for the student paper, The Cavalier Daily. She works in New York as a financial planner. She was maid of honor at her sister Anna’s wedding.",
+   "sex": "f",
+   "tagline": "New York City"
   },
   {
    "id": "anna-johnston",
@@ -4305,6 +4792,57 @@
     },
     {
      "label": "Johnston family contact lists, 2007–2014 (Dad’s emails)"
+    },
+    {
+     "label": "Anna Johnston’s Facebook page",
+     "url": "https://www.facebook.com/ajohnst"
+    },
+    {
+     "label": "Anna and Ben’s first ceremony, Over The Moon (2020)",
+     "url": "https://blog.overthemoon.com/weddings/anna-johnston-and-benjamin-rogers-in-southampton/"
+    },
+    {
+     "label": "Anna and Ben’s wedding, Over The Moon (2022)",
+     "url": "https://blog.overthemoon.com/weddings/anna-johnston-ben-rogers-in-new-york/"
+    }
+   ],
+   "bio": "Bart and Claire’s daughter. She grew up in Bedford, New York, and went to Berkshire School in Massachusetts. She began college at Southern Methodist University in Dallas and finished in art history at New York University in 2016. After a master’s at Sotheby’s Institute of Art she became an adviser on contemporary art in New York.\n\nShe married Ben Rogers in Southampton on 15 August 2020, in a small ceremony during the pandemic, and they held the big party at the Meadow Club a year later. Her sister Elise was maid of honor. In 2016 she shared the Glamour magazine picture of her grandmother Cynthia.",
+   "tagline": "Art adviser, New York",
+   "relatives": [
+    {
+     "label": "Husband",
+     "name": "Ben Rogers",
+     "note": "Married 15 August 2020"
+    }
+   ],
+   "journey": [
+    {
+     "place": "Bedford, New York",
+     "what": "Grew up"
+    },
+    {
+     "year": "2009–2012",
+     "place": "Sheffield, Massachusetts",
+     "what": "Berkshire School"
+    },
+    {
+     "year": "2014–2016",
+     "place": "New York, New York",
+     "what": "New York University"
+    },
+    {
+     "year": "2017–2018",
+     "place": "New York, New York",
+     "what": "Sotheby’s Institute of Art"
+    },
+    {
+     "year": "2020",
+     "place": "Southampton, New York",
+     "what": "Married Ben Rogers, 15 August"
+    },
+    {
+     "place": "New York, New York",
+     "what": "Home"
     }
    ]
   },
@@ -4312,12 +4850,24 @@
    "id": "burnham-johnston",
    "name": "Burnham Johnston",
    "living": true,
-   "unconfirmed": "Placed as Bart and Claire’s child from the order of names on a 2019 family email; no source says it outright.",
    "sources": [
     {
      "label": "Family emails"
+    },
+    {
+     "label": "Johnston family contact lists, 2007–2014 (Dad’s emails)"
+    },
+    {
+     "label": "Burnham Johnston, Trinity College men’s squash",
+     "url": "https://bantamsports.com/sports/mens-squash/roster/burnham-johnston/12837"
+    },
+    {
+     "label": "Burnham Johnston on LinkedIn",
+     "url": "https://www.linkedin.com/in/burnham-johnston-70ba15268/"
     }
-   ]
+   ],
+   "bio": "Bart and Claire’s son. He grew up in Bedford and Southampton, New York. Like Anna and Elise, he went to Berkshire School in Massachusetts. He studied political science at Trinity College in Hartford, Connecticut, where he played squash for four years. In September 2025 he joined the sports agency GSE Worldwide. He enjoys fishing.",
+   "sex": "m"
   },
   {
    "id": "gary-eidell",
@@ -4326,8 +4876,8 @@
    "living": true,
    "placedAt": 1954,
    "tagline": "Gold Canyon, Arizona",
-   "bio": "Vickie’s brother in the Eidell family. Like her, he was adopted through The Cradle.",
-   "unconfirmed": "Whether he has children is still to be asked.",
+   "bio": "Vickie’s brother in the Eidell family, the son of Jack and Barbara. Like her, he was adopted through The Cradle in Evanston, Illinois; he came home at four days old and grew up in San Francisco.\n\nHe worked for the telephone company for thirty years: at Pacific Bell from 1970, where he ran the crews who installed and repaired the lines, then at U S WEST until 2000. Later he moved to Oregon and worked for Costco, looking after members and safety. He married in 2009 and has retired to Gold Canyon, Arizona.\n\nHe likes Labradors, the San Francisco Giants and long bike rides.",
+   "unconfirmed": "His wife’s name is taken from family posts on his page. Whether he has children is still to be asked.",
    "sources": [
     {
      "label": "Family emails"
@@ -4335,6 +4885,84 @@
     {
      "label": "Gary Eidell’s Facebook page",
      "url": "https://www.facebook.com/jgeidell"
+    },
+    {
+     "label": "Templeman family emails, October 2018"
+    },
+    {
+     "label": "Gary Eidell on LinkedIn",
+     "url": "https://www.linkedin.com/in/gary-eidell-a9316472/"
+    },
+    {
+     "label": "Gary’s post with three friends, 5 August 2025",
+     "url": "https://www.facebook.com/photo.php?fbid=10162035038731395"
+    },
+    {
+     "label": "Gary’s Father’s Day post, June 2023",
+     "url": "https://www.facebook.com/photo.php?fbid=10159753221946395"
+    }
+   ],
+   "relatives": [
+    {
+     "label": "Wife",
+     "name": "Kathleen Eidell",
+     "note": "Married 2009"
+    }
+   ],
+   "journey": [
+    {
+     "place": "San Francisco, California",
+     "what": "Grew up"
+    },
+    {
+     "year": "1970–1996",
+     "place": "California",
+     "what": "Pacific Bell, managing installation and repair crews"
+    },
+    {
+     "year": "1996–2000",
+     "what": "U S WEST, manager"
+    },
+    {
+     "year": "from 2008",
+     "place": "Oregon",
+     "what": "Costco"
+    },
+    {
+     "place": "Gold Canyon, Arizona",
+     "what": "Home in retirement"
+    }
+   ],
+   "photos": [
+    {
+     "src": "photos/gary-eidell-boy.jpg",
+     "face": "photos/gary-eidell-boy-face.jpg",
+     "date": "1950s",
+     "caption": "A studio portrait as a small boy",
+     "credit": "Posted by Gary, December 2022",
+     "unconfirmed": "Gary posted this without a caption, so it is taken to be him."
+    },
+    {
+     "src": "photos/jack-gary-beach.jpg",
+     "date": "around 1960",
+     "caption": "At the beach with his father, Jack",
+     "credit": "Posted by Gary for Father’s Day 2023",
+     "unconfirmed": "The year is a guess from Gary’s age."
+    },
+    {
+     "src": "photos/gary-eidell-friends.jpg",
+     "date": "around 1970",
+     "caption": "With friends. Gary is third from the left, holding the box",
+     "credit": "Posted by Gary, August 2025",
+     "unconfirmed": "The year is a guess."
+    },
+    {
+     "src": "photos/gary-eidell-2023.jpg",
+     "face": "photos/gary-eidell-2023-face.jpg",
+     "cover": true,
+     "date": "2023",
+     "caption": "A portrait from his Facebook page",
+     "credit": "Posted by Gary, June 2023"
     }
    ]
   },
@@ -4344,7 +4972,7 @@
    "sex": "m",
    "living": true,
    "years": "born 1953",
-   "bio": "William Templeman Jr. He was the first of her birth family Vickie met, in November 2018. He has flown with the volunteer pilots of Angel Flight of Georgia.",
+   "bio": "William Templeman Jr., the eldest of the five children Alyce and Bill Templeman raised. He grew up in Medinah, Illinois, and studied at Georgia Tech. He was the first of her birth family Vickie met, in November 2018.\n\nHe is a pilot who flew with the volunteers of Angel Flight of Georgia, and he and Sharon flew from Clearwater to Cedar Key for lunch the day they met. In 2018 he was working in marine construction in Clearwater, on Florida’s Gulf coast; his page also lists the Gilbane Building Company.",
    "relatives": [
     {
      "label": "Partner",
@@ -4361,6 +4989,34 @@
     {
      "label": "Vickie’s Facebook post on meeting her brother (4 November 2018)",
      "url": "https://www.facebook.com/photo.php?fbid=10218704314745541"
+    },
+    {
+     "label": "William Templeman’s Facebook page",
+     "url": "https://www.facebook.com/william.templeman.37"
+    }
+   ],
+   "tagline": "Clearwater Beach, Florida",
+   "journey": [
+    {
+     "place": "Medinah, Illinois",
+     "what": "Grew up"
+    },
+    {
+     "place": "Atlanta, Georgia",
+     "what": "Georgia Tech"
+    },
+    {
+     "place": "Clearwater, Florida",
+     "what": "Home"
+    }
+   ],
+   "photos": [
+    {
+     "src": "photos/templeman-thanksgiving-2012.jpg",
+     "date": "2012",
+     "caption": "Thanksgiving at the St. Petersburg Yacht Club, Florida, a photograph he posted",
+     "credit": "Posted by Bill, 22 November 2012",
+     "unconfirmed": "Nobody is named in the post."
     }
    ]
   },
@@ -4370,7 +5026,7 @@
    "sex": "f",
    "living": true,
    "years": "born 1956",
-   "bio": "Born Mary Templeman. Her birthday and Vickie’s are a day apart.",
+   "bio": "Born Mary Templeman, the only daughter Alyce and Bill Templeman raised. She grew up in Medinah, Illinois, and went to Stephens College in Missouri. She runs a medical billing company, AccumedD. Her birthday and Vickie’s are a day apart.\n\nShe wrote to Vickie for the first time on 19 October 2018, days after learning she had a sister. She and her husband John had by then moved to Bradenton, Florida.",
    "relatives": [
     {
      "label": "Husband",
@@ -4385,6 +5041,47 @@
    "sources": [
     {
      "label": "Templeman family emails, October 2018"
+    },
+    {
+     "label": "Mary Bergin’s Facebook page",
+     "url": "https://www.facebook.com/mary.templemanbergin"
+    },
+    {
+     "label": "Jenni Bergin’s post, 16 January 2020",
+     "url": "https://www.facebook.com/photo.php?fbid=10103246977283491"
+    }
+   ],
+   "tagline": "Bradenton, Florida",
+   "journey": [
+    {
+     "year": "1956",
+     "place": "Medinah, Illinois",
+     "what": "Grew up"
+    },
+    {
+     "place": "Columbia, Missouri",
+     "what": "Stephens College"
+    },
+    {
+     "year": "by 2018",
+     "place": "Bradenton, Florida",
+     "what": "Home"
+    }
+   ],
+   "photos": [
+    {
+     "src": "photos/mary-bergin-2015.jpg",
+     "cover": true,
+     "date": "2015",
+     "caption": "Her Facebook portrait",
+     "credit": "Posted by Mary, September 2015"
+    },
+    {
+     "src": "photos/mary-sara-jenni-bergin.jpg",
+     "date": "by 2020",
+     "caption": "Sara, Mary and Jenni Bergin, probably in that order from the left",
+     "credit": "Posted by Jenni, January 2020",
+     "unconfirmed": "Jenni’s post names the three of them but not the order."
     }
    ]
   },
@@ -4393,23 +5090,24 @@
    "name": "James Templeman",
    "sex": "m",
    "living": true,
-   "placedAt": 1958,
+   "placedAt": 1957,
    "sources": [
     {
      "label": "Templeman family emails, October 2018"
     }
-   ]
+   ],
+   "bio": "One of the four Templeman brothers Vickie learned of in 2018."
   },
   {
    "id": "andrew-templeman",
    "name": "Andrew Templeman",
    "sex": "m",
    "living": true,
-   "placedAt": 1960,
    "relatives": [
     {
      "label": "Wife",
-     "name": "Eileen Templeman"
+     "name": "Eileen Templeman",
+     "note": "Née Yarbrough. Married October 1981"
     }
    ],
    "children": [
@@ -4420,6 +5118,50 @@
    "sources": [
     {
      "label": "Templeman family emails, October 2018"
+    },
+    {
+     "label": "Andy Templeman on LinkedIn",
+     "url": "https://www.linkedin.com/in/andy-templeman-126aa63b/"
+    },
+    {
+     "label": "Andrew Templeman’s Facebook page",
+     "url": "https://www.facebook.com/profile.php?id=61585635208288"
+    },
+    {
+     "label": "Eileen Templeman’s post on Kevin’s wedding, 19 October 2026",
+     "url": "https://www.facebook.com/photo.php?fbid=10242823742359911"
+    }
+   ],
+   "tagline": "Punta Gorda, Florida",
+   "bio": "Known as Andy, one of the four Templeman brothers Vickie learned of in 2018. He grew up in Medinah, Illinois, and studied electrical engineering at Purdue, graduating in 1980. He and Eileen Yarbrough were married in October 1981.\n\nHe worked for the Indiana power company and then, from 1985, at Premier Power Maintenance in Indianapolis, the electrical engineering company he and Eileen ran and where their children now work. He has retired to Punta Gorda, Florida.",
+   "years": "born 1958",
+   "journey": [
+    {
+     "place": "Medinah, Illinois",
+     "what": "Grew up"
+    },
+    {
+     "year": "1976–1980",
+     "place": "West Lafayette, Indiana",
+     "what": "Purdue University"
+    },
+    {
+     "year": "from 1985",
+     "place": "Indianapolis, Indiana",
+     "what": "Premier Power Maintenance"
+    },
+    {
+     "place": "Punta Gorda, Florida",
+     "what": "Home in retirement"
+    }
+   ],
+   "photos": [
+    {
+     "src": "photos/andrew-eileen-templeman-2026.jpg",
+     "face": "photos/andrew-templeman-2026-face.jpg",
+     "date": "October 2026",
+     "caption": "With Eileen at their son Kevin’s wedding in Indianapolis",
+     "credit": "Posted by Eileen, October 2026"
     }
    ]
   },
@@ -4433,31 +5175,57 @@
     {
      "label": "Templeman family emails, October 2018"
     }
-   ]
+   ],
+   "bio": "One of the four Templeman brothers Vickie learned of in 2018."
   },
   {
    "id": "lauren-templeman",
-   "name": "Lauren",
+   "name": "Lauren Plain",
    "sex": "f",
    "living": true,
-   "unconfirmed": "Her surname is still to add.",
    "sources": [
     {
      "label": "Templeman family emails, October 2018"
+    },
+    {
+     "label": "Lauren Plain’s Facebook page",
+     "url": "https://www.facebook.com/lauren.plain"
+    },
+    {
+     "label": "William Templeman’s page, which lists her as his daughter",
+     "url": "https://www.facebook.com/william.templeman.37"
+    }
+   ],
+   "bio": "Bill’s daughter. She grew up in Roswell, Georgia, studied for a time in Seville, Spain, and has been married since May 2007. She lives in Littleton, Colorado, where she runs a Chick-fil-A restaurant.\n\nIn 2014 she was photographed with her father and her grandfather, in a picture of four generations of Templemans.",
+   "tagline": "Littleton, Colorado",
+   "journey": [
+    {
+     "place": "Roswell, Georgia",
+     "what": "Grew up"
+    },
+    {
+     "place": "Seville, Spain",
+     "what": "Universidad de Sevilla"
+    },
+    {
+     "place": "Littleton, Colorado",
+     "what": "Home"
     }
    ]
   },
   {
    "id": "brad-bergin",
-   "name": "Brad",
+   "name": "Brad Bergin",
    "living": true,
    "years": "born about 1981",
-   "unconfirmed": "Surname still to add. The year comes from an age given in 2018.",
+   "unconfirmed": "His surname is taken from his parents and sisters. The year comes from an age given in 2018.",
    "sources": [
     {
      "label": "Templeman family emails, October 2018"
     }
-   ]
+   ],
+   "sex": "m",
+   "bio": "The oldest of Mary and John Bergin’s three children."
   },
   {
    "id": "sara-von-bargen",
@@ -4468,18 +5236,64 @@
    "sources": [
     {
      "label": "Templeman family emails, October 2018"
+    },
+    {
+     "label": "Sara Von Bargen’s Facebook page",
+     "url": "https://www.facebook.com/sara.vonbargen"
+    }
+   ],
+   "tagline": "Lake Villa, Illinois",
+   "bio": "Mary and John Bergin’s middle child. She grew up in Grayslake, Illinois, and married Jason Von Bargen in March 2008. She trained as a nurse at the University of Wisconsin–Milwaukee and lives in Lake Villa, north of Chicago. She loves to travel, and takes her family to Cape Cod every summer.\n\nShe was close to her grandmother Alyce and visited her every other week. Alyce had told her about a baby girl born in 1952, and Sara believed her. When Vickie wrote in October 2018, she answered the same day.",
+   "photos": [
+    {
+     "src": "photos/mary-sara-jenni-bergin.jpg",
+     "face": "photos/sara-von-bargen-face.jpg",
+     "date": "by 2020",
+     "caption": "Sara, Mary and Jenni Bergin, probably in that order from the left",
+     "credit": "Posted by Jenni, January 2020",
+     "unconfirmed": "Jenni’s post names the three of them but not the order."
+    }
+   ],
+   "relatives": [
+    {
+     "label": "Husband",
+     "name": "Jason Von Bargen",
+     "note": "Married March 2008"
     }
    ]
   },
   {
    "id": "jennifer-bergin",
-   "name": "Jennifer",
+   "name": "Jenni Bergin",
    "living": true,
    "years": "born about 1986",
-   "unconfirmed": "Surname still to add. The year comes from an age given in 2018.",
+   "unconfirmed": "The year comes from an age given in 2018.",
    "sources": [
     {
      "label": "Templeman family emails, October 2018"
+    },
+    {
+     "label": "Jenni Bergin’s Facebook page",
+     "url": "https://www.facebook.com/jenni.bergin"
+    }
+   ],
+   "sex": "f",
+   "bio": "The youngest of Mary and John Bergin’s three children. She studied at Loyola University Chicago.",
+   "photos": [
+    {
+     "src": "photos/mary-sara-jenni-bergin.jpg",
+     "date": "by 2020",
+     "caption": "Sara, Mary and Jenni Bergin, probably in that order from the left",
+     "credit": "Posted by Jenni, January 2020",
+     "unconfirmed": "Jenni’s post names the three of them but not the order."
+    },
+    {
+     "src": "photos/jenni-bergin-2023.jpg",
+     "face": "photos/jenni-bergin-2023-face.jpg",
+     "cover": true,
+     "date": "2023",
+     "caption": "Her Facebook portrait",
+     "credit": "Posted by Jenni, April 2023"
     }
    ]
   },
@@ -4493,6 +5307,32 @@
    "sources": [
     {
      "label": "Templeman family emails, October 2018"
+    },
+    {
+     "label": "Kevin Templeman on LinkedIn",
+     "url": "https://www.linkedin.com/in/kevin-t-95557a44/"
+    },
+    {
+     "label": "Eileen Templeman’s post on the wedding, 19 October 2026",
+     "url": "https://www.facebook.com/photo.php?fbid=10242823742359911"
+    }
+   ],
+   "bio": "The oldest of Andrew and Eileen’s three children. He is vice president of operations at Premier Power Maintenance, the company his parents ran in Indianapolis. He and Kylie were married in October 2026 at the old Union Station in Indianapolis, with their dogs in the wedding pictures.",
+   "relatives": [
+    {
+     "label": "Wife",
+     "name": "Kylie Templeman",
+     "note": "Married October 2026"
+    }
+   ],
+   "tagline": "Indianapolis, Indiana",
+   "photos": [
+    {
+     "src": "photos/kevin-kylie-wedding-2026.jpg",
+     "face": "photos/kevin-templeman-2026-face.jpg",
+     "date": "October 2026",
+     "caption": "With Kylie and the dogs on their wedding day",
+     "credit": "Taken by a guest and shared by his mother, Eileen"
     }
    ]
   },
@@ -4506,8 +5346,20 @@
    "sources": [
     {
      "label": "Templeman family emails, October 2018"
+    },
+    {
+     "label": "Brian Templeman on LinkedIn",
+     "url": "https://www.linkedin.com/in/brian-templeman-33712547/"
     }
-   ]
+   ],
+   "bio": "The middle of Andrew and Eileen’s three children. He studied at Purdue, like his father, and is president of Premier Power Maintenance, the company his parents ran in Indianapolis. He has worked with electrical substations for about twenty years.",
+   "relatives": [
+    {
+     "label": "Wife",
+     "name": "Nina Templeman"
+    }
+   ],
+   "tagline": "Indianapolis, Indiana"
   },
   {
    "id": "megan-templeman",
@@ -4515,7 +5367,7 @@
    "sex": "f",
    "living": true,
    "years": "born 1990",
-   "bio": "Born the same spring as Wells. She studied at Indiana University.",
+   "bio": "Andrew and Eileen’s youngest, born the same spring as Wells. She studied accounting, human resources and management at Indiana University, then joined her parents’ electrical engineering company and rose to vice president of finance. She likes boating and crafts. When she wrote to Vickie in 2018, she said she had always wanted a cousin her own age.",
    "sources": [
     {
      "label": "Templeman family emails, October 2018"
@@ -4528,7 +5380,8 @@
   "stillToFind": [
    "Alyce Templeman’s maiden name and parents. Her children would know.",
    "The parents of William James Templeman, and whether Elizabeth Skirpan came from Monessen, Pennsylvania.",
-   "Barbara Eidell’s maiden name, and a record tying Jack Eidell to Gerald and Mamie Eidell of Nashville.",
+   "Leah Victoria Corkern’s maiden name, the first name of her first husband, Mr. Sauls, and any dates or parents for her and Walter Corkern.",
+   "A record tying Jack Eidell to Gerald and Mamie Eidell of Nashville.",
    "Anna Gaffney’s parents in Rochester.",
    "Which county in Ireland the O’Briens came from. The Crimminses came from Limerick.",
    "A record naming the parents of George Johnston (1792–1827). Everything before him rests on one compiled family page.",
@@ -4706,6 +5559,60 @@
     "label": "Caroline Johnston",
     "url": "https://www.facebook.com/caroline.johnston.3386",
     "note": "Cousin, Scott’s daughter. Posted the 2019 photograph with Cynthia.",
+    "group": "Family on Facebook"
+   },
+   {
+    "label": "Andrew Johnston",
+    "url": "https://www.facebook.com/g.andrew.johnston",
+    "note": "Sim’s son.",
+    "group": "Family on Facebook"
+   },
+   {
+    "label": "Mary Johnston",
+    "url": "https://www.facebook.com/mary.baunach",
+    "note": "Peter’s wife; source of the picture of the two of them.",
+    "group": "Family on Facebook"
+   },
+   {
+    "label": "Mary Bergin",
+    "url": "https://www.facebook.com/mary.templemanbergin",
+    "note": "Vickie’s sister.",
+    "group": "Family on Facebook"
+   },
+   {
+    "label": "Jenni Bergin",
+    "url": "https://www.facebook.com/jenni.bergin",
+    "note": "Mary’s daughter.",
+    "group": "Family on Facebook"
+   },
+   {
+    "label": "William Templeman",
+    "url": "https://www.facebook.com/william.templeman.37",
+    "note": "Bill, Vickie’s brother; the Thanksgiving 2012 picture.",
+    "group": "Family on Facebook"
+   },
+   {
+    "label": "Lauren Plain",
+    "url": "https://www.facebook.com/lauren.plain",
+    "note": "Bill’s daughter.",
+    "group": "Family on Facebook"
+   },
+   {
+    "label": "Andrew Templeman",
+    "url": "https://www.facebook.com/profile.php?id=61585635208288",
+    "note": "Vickie’s brother.",
+    "group": "Family on Facebook"
+   },
+   {
+    "label": "Eileen Yarbrough Templeman",
+    "url": "https://www.facebook.com/eileen.y.templeman",
+    "note": "Andrew’s wife; the pictures of Kevin’s wedding.",
+    "group": "Family on Facebook"
+   },
+   {
+    "label": "Brian Templeman",
+    "url": "https://www.facebook.com/brian.templeman",
+    "note": "Andrew’s son.",
     "group": "Family on Facebook"
    }
   ],

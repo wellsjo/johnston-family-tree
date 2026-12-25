@@ -118,7 +118,7 @@ h1{margin:0;font:500 25px/1.08 var(--serif);letter-spacing:-.015em}
 
 .bar{position:fixed;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .bar.top{right:var(--r);top:var(--t);justify-content:flex-end}
-.bar.bl{left:var(--l);bottom:var(--b);max-width:calc(100vw - var(--l) - var(--r) - 256px)}
+.bar.bl{left:var(--l);bottom:var(--b);max-width:calc(100vw - var(--l) - var(--r) - 310px)}
 .bar.br{right:var(--r);bottom:var(--b)}
 [hidden]{display:none!important}
 .group{display:flex;align-items:center;gap:2px;padding:4px;margin:0;min-inline-size:0}
@@ -273,7 +273,7 @@ button:disabled{opacity:.35;cursor:default}
 <header>
   <h1 id="title">Family tree</h1>
   <p class="for" id="dedication"></p>
-  <button type="button" id="btn-people" aria-expanded="false" aria-controls="people"><span class="cap">Tree of</span><b id="centre-name" aria-live="polite"></b><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6L8 10L12 6"/></svg></button>
+  <button type="button" id="btn-people" aria-expanded="false" aria-controls="people"><span class="cap" id="centre-cap">Family</span><b id="centre-name" aria-live="polite"></b><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6L8 10L12 6"/></svg></button>
   <p id="stats"></p>
 </header>
 
@@ -287,7 +287,7 @@ button:disabled{opacity:.35;cursor:default}
 </div>
 <div class="bar br">
   <div class="group"><button type="button" id="btn-key" aria-expanded="false" aria-controls="key">Key</button></div>
-  <div class="group"><button type="button" class="sq" id="z-out" aria-label="Zoom out"></button><button type="button" class="sq" id="z-in" aria-label="Zoom in"></button><button type="button" id="z-fit">Fit all</button></div>
+  <div class="group"><button type="button" class="sq" id="z-out" aria-label="Zoom out"></button><button type="button" class="sq" id="z-in" aria-label="Zoom in"></button><button type="button" id="z-fit" style="white-space:nowrap">See everyone</button></div>
 </div>
 
 <aside class="sheet drawer" id="people" aria-label="Everyone on the chart"></aside>
