@@ -33,6 +33,7 @@ Common requests and where they go:
 | Add a photo | Put the file in `photos/`, strip its metadata, then add an entry to the person's `photos`. Ten show per person, oldest first. |
 | Add a brother, sister, spouse or child to a card | Add an entry to the person's `relatives`. |
 | Add a fact | Edit `bio` (plain sentences), and add a `journey` step if it is a place they lived. Add where the fact came from to `sources`. |
+| Add an aunt, uncle or cousin | Add a new person, then list their id in the parent's `siblings` (aunt, uncle) or in that aunt's or uncle's `children` (cousin). |
 | Add an ancestor | Add a new person and point to them with `father` or `mother` on their child. |
 | Add a link to the Sources page | Add to `about.sources`. |
 
@@ -83,5 +84,7 @@ Rules of thumb: never name people in a photo from their faces, only from caption
 
 - `root`: the id of the person the chart starts from.
 - On the root person, `"partner": "id"` and `"children": ["id"]` draw a spouse and children beside them in all three views. They are people in the list like anyone else.
+- `"siblings": ["id"]` on either of the root person's parents draws that parent's brothers and sisters, oldest first, in all three views; each sibling's own `"children": ["id"]` draws the cousins. For a parent with `parentSets`, put `siblings` inside the set they belong to, so they follow the birth/adoptive toggle. They are not counted as ancestors.
+- `"placedAt": 1960` puts one of them near that year on the timeline when the birth year is not known (drawn faintly, never shown as a date). Leave `sex` out if no source says; the marker is then a diamond.
 - `about.sources`: links for the Sources page. `{ "label", "url", "note", "group" }`; `group` gives the heading they are listed under and `note` is a line of explanation.
 - `title`, `dedication`, `chart.layout` (`fan`, `tree` or `timeline`) set the heading and the opening view.

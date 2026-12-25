@@ -248,18 +248,25 @@
     {
      "label": "Brother",
      "name": "Sim Johnston",
-     "note": "The eldest. Married Lisa on 8 December 1979; their sons are George Andrew (born 1982) and Brendan (born 1984)"
+     "note": "The eldest",
+     "id": "sim-johnston"
     },
     {
      "label": "Brother",
      "name": "Scott Johnston",
-     "note": "Yale, class of 1982. Married to Kelley; their children include Caroline, Brady and Tucker"
+     "id": "scott-johnston"
     },
     {
      "label": "Brother",
      "name": "Bart Johnston",
-     "note": "The youngest; at Middlesex School in the early 1980s. His daughter is Anna"
+     "note": "The youngest",
+     "id": "bart-johnston"
     }
+   ],
+   "siblings": [
+    "sim-johnston",
+    "scott-johnston",
+    "bart-johnston"
    ]
   },
   {
@@ -272,13 +279,23 @@
      "family": "birth",
      "label": "Birth",
      "father": "templeman-1926",
-     "mother": "alyce"
+     "mother": "alyce",
+     "siblings": [
+      "bill-templeman-jr",
+      "mary-bergin",
+      "james-templeman",
+      "andrew-templeman",
+      "robert-templeman"
+     ]
     },
     {
      "family": "adoptive",
      "label": "Adoptive",
      "father": "jack-eidell",
-     "mother": "barbara-eidell"
+     "mother": "barbara-eidell",
+     "siblings": [
+      "gary-eidell"
+     ]
     }
    ],
    "years": "born 1952",
@@ -383,29 +400,35 @@
     {
      "label": "Brother",
      "name": "Gary Eidell",
-     "note": "Her brother in the Eidell family; also adopted through The Cradle"
+     "note": "Her brother in the Eidell family; also adopted through The Cradle",
+     "id": "gary-eidell"
     },
     {
      "label": "Birth family",
      "name": "Bill Templeman",
-     "note": "William Jr., born 1953. The brother she met first, in November 2018"
+     "note": "The brother she met first, in November 2018",
+     "id": "bill-templeman-jr"
     },
     {
      "label": "",
-     "name": "Mary Templeman Bergin",
-     "note": "Born 1956; their birthdays are a day apart. Her children are Brad, Sara and Jennifer"
+     "name": "Mary Bergin",
+     "note": "Their birthdays are a day apart",
+     "id": "mary-bergin"
     },
     {
      "label": "",
-     "name": "James Templeman"
+     "name": "James Templeman",
+     "id": "james-templeman"
     },
     {
      "label": "",
-     "name": "Andrew Templeman"
+     "name": "Andrew Templeman",
+     "id": "andrew-templeman"
     },
     {
      "label": "",
-     "name": "Robert Templeman"
+     "name": "Robert Templeman",
+     "id": "robert-templeman"
     }
    ]
   },
@@ -739,8 +762,8 @@
     },
     {
      "label": "Grandchildren",
-     "name": "George Andrew, Brendan, Wells, Caroline, Brady, Tucker and Anna",
-     "note": "Sim’s sons, Bill’s son, Scott’s three and Bart’s daughter. The list may not be complete"
+     "name": "Andrew, Brendan, Peter, Christina, Wells, Tucker, Caroline, Brady, George, Elise, Anna and Burnham",
+     "note": "Twelve, the number in her obituary. Some are placed from family contact lists and not yet confirmed"
     },
     {
      "label": "Sister",
@@ -4063,10 +4086,444 @@
      "url": "https://www.facebook.com/mariia.johnston"
     }
    ]
+  },
+  {
+   "id": "sim-johnston",
+   "name": "Sim Johnston",
+   "sex": "m",
+   "living": true,
+   "placedAt": 1952,
+   "bio": "George Sim Johnston III, the eldest of the four brothers. His father was away in the service when he was born and first saw him at nine months.",
+   "relatives": [
+    {
+     "label": "Wife",
+     "name": "Lisa Johnston",
+     "note": "Married 8 December 1979"
+    }
+   ],
+   "children": [
+    "andrew-johnston",
+    "brendan-johnston",
+    "peter-johnston",
+    "christina-johnston"
+   ],
+   "sources": [
+    {
+     "label": "Recollections of Marguerite Aden Johnston",
+     "doc": "marguerite-memoir"
+    },
+    {
+     "label": "Johnston family contact lists, 2007–2014 (Dad’s emails)"
+    }
+   ]
+  },
+  {
+   "id": "scott-johnston",
+   "name": "Scott Johnston",
+   "sex": "m",
+   "living": true,
+   "placedAt": 1960,
+   "bio": "The third of the four brothers. Yale, class of 1982.",
+   "relatives": [
+    {
+     "label": "Wife",
+     "name": "Kelley Johnston"
+    }
+   ],
+   "children": [
+    "tucker-johnston",
+    "caroline-johnston",
+    "brady-johnston"
+   ],
+   "sources": [
+    {
+     "label": "Recollections of Marguerite Aden Johnston",
+     "doc": "marguerite-memoir"
+    },
+    {
+     "label": "Family emails"
+    },
+    {
+     "label": "Johnston family contact lists, 2007–2014 (Dad’s emails)"
+    }
+   ]
+  },
+  {
+   "id": "bart-johnston",
+   "name": "Bart Johnston",
+   "sex": "m",
+   "living": true,
+   "placedAt": 1964,
+   "bio": "The youngest of the four brothers. He was at Middlesex School in the early 1980s.",
+   "relatives": [
+    {
+     "label": "Wife",
+     "name": "Claire Johnston"
+    }
+   ],
+   "children": [
+    "george-hw-johnston",
+    "elise-johnston",
+    "anna-johnston",
+    "burnham-johnston"
+   ],
+   "sources": [
+    {
+     "label": "Recollections of Marguerite Aden Johnston",
+     "doc": "marguerite-memoir"
+    },
+    {
+     "label": "Family emails"
+    },
+    {
+     "label": "Johnston family contact lists, 2007–2014 (Dad’s emails)"
+    }
+   ]
+  },
+  {
+   "id": "andrew-johnston",
+   "name": "Andrew Johnston",
+   "sex": "m",
+   "living": true,
+   "years": "born 1982",
+   "bio": "George Andrew Johnston, who goes by Andrew.",
+   "sources": [
+    {
+     "label": "Recollections of Marguerite Aden Johnston",
+     "doc": "marguerite-memoir"
+    },
+    {
+     "label": "Johnston family contact lists, 2007–2014 (Dad’s emails)"
+    }
+   ]
+  },
+  {
+   "id": "brendan-johnston",
+   "name": "Brendan Johnston",
+   "sex": "m",
+   "living": true,
+   "years": "born 1984",
+   "tagline": "Artist",
+   "sources": [
+    {
+     "label": "Recollections of Marguerite Aden Johnston",
+     "doc": "marguerite-memoir"
+    },
+    {
+     "label": "Family emails"
+    }
+   ]
+  },
+  {
+   "id": "peter-johnston",
+   "name": "Peter Johnston",
+   "living": true,
+   "unconfirmed": "Placed as Sim and Lisa’s child from the order of names in Dad’s family contact lists; no source says it outright.",
+   "sources": [
+    {
+     "label": "Johnston family contact lists, 2007–2014 (Dad’s emails)"
+    }
+   ]
+  },
+  {
+   "id": "christina-johnston",
+   "name": "Christina Johnston",
+   "sex": "f",
+   "living": true,
+   "unconfirmed": "Placed as Sim and Lisa’s child from the order of names in Dad’s family contact lists; no source says it outright.",
+   "sources": [
+    {
+     "label": "Johnston family contact lists, 2007–2014 (Dad’s emails)"
+    }
+   ]
+  },
+  {
+   "id": "tucker-johnston",
+   "name": "Tucker Johnston",
+   "living": true,
+   "sources": [
+    {
+     "label": "Johnston family contact lists, 2007–2014 (Dad’s emails)"
+    }
+   ]
+  },
+  {
+   "id": "caroline-johnston",
+   "name": "Caroline Johnston",
+   "sex": "f",
+   "living": true,
+   "sources": [
+    {
+     "label": "Told by Wells, December 2026"
+    },
+    {
+     "label": "Johnston family contact lists, 2007–2014 (Dad’s emails)"
+    }
+   ]
+  },
+  {
+   "id": "brady-johnston",
+   "name": "Brady Johnston",
+   "living": true,
+   "sources": [
+    {
+     "label": "Johnston family contact lists, 2007–2014 (Dad’s emails)"
+    }
+   ]
+  },
+  {
+   "id": "george-hw-johnston",
+   "name": "George H.W. Johnston",
+   "living": true,
+   "unconfirmed": "Placed as Bart and Claire’s child from the order of names in Dad’s family contact lists; no source says it outright.",
+   "sources": [
+    {
+     "label": "Johnston family contact lists, 2007–2014 (Dad’s emails)"
+    }
+   ]
+  },
+  {
+   "id": "elise-johnston",
+   "name": "Elise Johnston",
+   "living": true,
+   "unconfirmed": "Placed as Bart and Claire’s child from the order of names in Dad’s family contact lists; no source says it outright.",
+   "sources": [
+    {
+     "label": "Johnston family contact lists, 2007–2014 (Dad’s emails)"
+    }
+   ]
+  },
+  {
+   "id": "anna-johnston",
+   "name": "Anna Johnston",
+   "sex": "f",
+   "living": true,
+   "sources": [
+    {
+     "label": "Told by Wells, December 2026"
+    },
+    {
+     "label": "Johnston family contact lists, 2007–2014 (Dad’s emails)"
+    }
+   ]
+  },
+  {
+   "id": "burnham-johnston",
+   "name": "Burnham Johnston",
+   "living": true,
+   "unconfirmed": "Placed as Bart and Claire’s child from the order of names on a 2019 family email; no source says it outright.",
+   "sources": [
+    {
+     "label": "Family emails"
+    }
+   ]
+  },
+  {
+   "id": "gary-eidell",
+   "name": "Gary Eidell",
+   "sex": "m",
+   "living": true,
+   "placedAt": 1954,
+   "tagline": "Gold Canyon, Arizona",
+   "bio": "Vickie’s brother in the Eidell family. Like her, he was adopted through The Cradle.",
+   "unconfirmed": "Whether he has children is still to be asked.",
+   "sources": [
+    {
+     "label": "Family emails"
+    },
+    {
+     "label": "Gary Eidell’s Facebook page",
+     "url": "https://www.facebook.com/jgeidell"
+    }
+   ]
+  },
+  {
+   "id": "bill-templeman-jr",
+   "name": "Bill Templeman",
+   "sex": "m",
+   "living": true,
+   "years": "born 1953",
+   "bio": "William Templeman Jr. He was the first of her birth family Vickie met, in November 2018. He has flown with the volunteer pilots of Angel Flight of Georgia.",
+   "relatives": [
+    {
+     "label": "Partner",
+     "name": "Sharon"
+    }
+   ],
+   "children": [
+    "lauren-templeman"
+   ],
+   "sources": [
+    {
+     "label": "Templeman family emails, October 2018"
+    },
+    {
+     "label": "Vickie’s Facebook post on meeting her brother (4 November 2018)",
+     "url": "https://www.facebook.com/photo.php?fbid=10218704314745541"
+    }
+   ]
+  },
+  {
+   "id": "mary-bergin",
+   "name": "Mary Bergin",
+   "sex": "f",
+   "living": true,
+   "years": "born 1956",
+   "bio": "Born Mary Templeman. Her birthday and Vickie’s are a day apart.",
+   "relatives": [
+    {
+     "label": "Husband",
+     "name": "John Bergin"
+    }
+   ],
+   "children": [
+    "brad-bergin",
+    "sara-von-bargen",
+    "jennifer-bergin"
+   ],
+   "sources": [
+    {
+     "label": "Templeman family emails, October 2018"
+    }
+   ]
+  },
+  {
+   "id": "james-templeman",
+   "name": "James Templeman",
+   "sex": "m",
+   "living": true,
+   "placedAt": 1958,
+   "sources": [
+    {
+     "label": "Templeman family emails, October 2018"
+    }
+   ]
+  },
+  {
+   "id": "andrew-templeman",
+   "name": "Andrew Templeman",
+   "sex": "m",
+   "living": true,
+   "placedAt": 1960,
+   "relatives": [
+    {
+     "label": "Wife",
+     "name": "Eileen Templeman"
+    }
+   ],
+   "children": [
+    "kevin-templeman",
+    "brian-templeman",
+    "megan-templeman"
+   ],
+   "sources": [
+    {
+     "label": "Templeman family emails, October 2018"
+    }
+   ]
+  },
+  {
+   "id": "robert-templeman",
+   "name": "Robert Templeman",
+   "sex": "m",
+   "living": true,
+   "placedAt": 1962,
+   "sources": [
+    {
+     "label": "Templeman family emails, October 2018"
+    }
+   ]
+  },
+  {
+   "id": "lauren-templeman",
+   "name": "Lauren",
+   "sex": "f",
+   "living": true,
+   "unconfirmed": "Her surname is still to add.",
+   "sources": [
+    {
+     "label": "Templeman family emails, October 2018"
+    }
+   ]
+  },
+  {
+   "id": "brad-bergin",
+   "name": "Brad",
+   "living": true,
+   "years": "born about 1981",
+   "unconfirmed": "Surname still to add. The year comes from an age given in 2018.",
+   "sources": [
+    {
+     "label": "Templeman family emails, October 2018"
+    }
+   ]
+  },
+  {
+   "id": "sara-von-bargen",
+   "name": "Sara Von Bargen",
+   "sex": "f",
+   "living": true,
+   "years": "born 1984",
+   "sources": [
+    {
+     "label": "Templeman family emails, October 2018"
+    }
+   ]
+  },
+  {
+   "id": "jennifer-bergin",
+   "name": "Jennifer",
+   "living": true,
+   "years": "born about 1986",
+   "unconfirmed": "Surname still to add. The year comes from an age given in 2018.",
+   "sources": [
+    {
+     "label": "Templeman family emails, October 2018"
+    }
+   ]
+  },
+  {
+   "id": "kevin-templeman",
+   "name": "Kevin Templeman",
+   "sex": "m",
+   "living": true,
+   "years": "born about 1986",
+   "unconfirmed": "The year comes from an age given in 2018.",
+   "sources": [
+    {
+     "label": "Templeman family emails, October 2018"
+    }
+   ]
+  },
+  {
+   "id": "brian-templeman",
+   "name": "Brian Templeman",
+   "sex": "m",
+   "living": true,
+   "years": "born about 1988",
+   "unconfirmed": "The year comes from an age given in 2018.",
+   "sources": [
+    {
+     "label": "Templeman family emails, October 2018"
+    }
+   ]
+  },
+  {
+   "id": "megan-templeman",
+   "name": "Megan Templeman",
+   "sex": "f",
+   "living": true,
+   "years": "born 1990",
+   "bio": "Born the same spring as Wells. She studied at Indiana University.",
+   "sources": [
+    {
+     "label": "Templeman family emails, October 2018"
+    }
+   ]
   }
  ],
  "about": {
-  "howToRead": "Wells is at the centre of the fan, and each ring out is one generation older. Colour shows the branch of the family, and it pales with each generation back. A plain card or wedge means the link comes from family emails, an obituary, a record or a published genealogy. A dashed or hatched one comes from a volunteer-compiled tree or an indirect match and still needs checking. Squares are men and circles are women, and in the tree the heavier line follows the Johnston name. Living people are shown by name only. On the timeline, people with no known birth year are placed by generation and drawn faintly.",
+  "howToRead": "Wells is at the centre of the fan, and each ring out is one generation older. Colour shows the branch of the family, and it pales with each generation back. A plain card or wedge means the link comes from family emails, an obituary, a record or a published genealogy. A dashed or hatched one comes from a volunteer-compiled tree or an indirect match and still needs checking. Squares are men and circles are women, and in the tree the heavier line follows the Johnston name. Bill’s and Vickie’s brothers and sisters, with their children, sit beside them: aunts, uncles and cousins, not ancestors, so they are not in the count. Living people are shown with only a few details. On the timeline, people with no known birth year are placed by generation and drawn faintly.",
   "gentleJohnstons": "Three books share this title. Yours is Henry Poellnitz Johnston’s “The Gentle Johnstons and Their Kin” (1966): its index lists George Sim Johnston and Marguerite Aden on page 337, and it carries the line back to George Johnston, who died at Hawfields, North Carolina, in 1762. This was checked from the index and short excerpts only, so page 337 itself is still worth reading.",
   "stillToFind": [
    "Alyce Templeman’s maiden name and parents. Her children would know.",
