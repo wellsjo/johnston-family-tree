@@ -4412,7 +4412,8 @@
     {
      "label": "Wife",
      "name": "Robin Faulkner",
-     "note": "Married June 2015"
+     "note": "Married June 2015",
+     "id": "robin-faulkner"
     }
    ],
    "journey": [
@@ -4440,6 +4441,60 @@
      "date": "2018",
      "caption": "His Facebook portrait",
      "credit": "Posted by Andrew, November 2018"
+    }
+   ],
+   "partner": "robin-faulkner"
+  },
+  {
+   "id": "robin-faulkner",
+   "name": "Robin Faulkner",
+   "sex": "f",
+   "living": true,
+   "tagline": "New York City",
+   "bio": "She comes from Killen, a small town in the northwest corner of Alabama. She and Andrew were married in June 2015; their save-the-date gave Southampton, New York. She earned her degree from the Silberman School of Social Work at Hunter College in 2017.",
+   "relatives": [
+    {
+     "label": "Husband",
+     "name": "Andrew Johnston",
+     "id": "andrew-johnston",
+     "note": "Married June 2015"
+    },
+    {
+     "label": "Family",
+     "name": "David and John Faulkner"
+    }
+   ],
+   "journey": [
+    {
+     "place": "Killen, Alabama",
+     "what": "Grew up"
+    },
+    {
+     "year": "to 2017",
+     "place": "New York, New York",
+     "what": "Hunter College, social work"
+    },
+    {
+     "place": "New York, New York",
+     "what": "Home"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Robin Faulkner’s Facebook page",
+     "url": "https://www.facebook.com/o1o1o1o1o1o1o1"
+    },
+    {
+     "label": "Andrew and Robin’s save-the-date email, December 2014"
+    }
+   ],
+   "photos": [
+    {
+     "src": "photos/robin-faulkner-2022.jpg",
+     "face": "photos/robin-faulkner-2022-face.jpg",
+     "date": "2022",
+     "caption": "With an owl, her Facebook portrait",
+     "credit": "Posted by Robin, June 2022"
     }
    ]
   },
@@ -4980,9 +5035,13 @@
     }
    ],
    "children": [
-    "lauren-templeman"
+    "lauren-templeman",
+    "alex-templeman"
    ],
    "sources": [
+    {
+     "label": "Told by Wells, December 2026"
+    },
     {
      "label": "Templeman family emails, October 2018"
     },
@@ -5070,6 +5129,11 @@
    ],
    "photos": [
     {
+     "src": "photos/templeman-reunion-john-alex-mary.jpg",
+     "caption": "John Bergin, Alex Templeman and Mary Bergin at a Templeman family reunion",
+     "credit": "Sent to Vickie by her cousin Lindsay, October 2018"
+    },
+    {
      "src": "photos/mary-bergin-2015.jpg",
      "cover": true,
      "date": "2015",
@@ -5107,7 +5171,8 @@
     {
      "label": "Wife",
      "name": "Eileen Templeman",
-     "note": "Née Yarbrough. Married October 1981"
+     "note": "Née Yarbrough. Married October 1981",
+     "id": "eileen-templeman"
     }
    ],
    "children": [
@@ -5163,6 +5228,56 @@
      "caption": "With Eileen at their son Kevin’s wedding in Indianapolis",
      "credit": "Posted by Eileen, October 2026"
     }
+   ],
+   "partner": "eileen-templeman"
+  },
+  {
+   "id": "eileen-templeman",
+   "name": "Eileen Templeman",
+   "sex": "f",
+   "living": true,
+   "years": "born 1958",
+   "tagline": "Punta Gorda, Florida",
+   "bio": "Born Eileen Yarbrough. She and Andrew were married in October 1981 and raised Kevin, Brian and Megan. Together they ran Premier Power Maintenance, the electrical engineering company in Indianapolis where their children now work.",
+   "relatives": [
+    {
+     "label": "Husband",
+     "name": "Andrew Templeman",
+     "id": "andrew-templeman",
+     "note": "Married October 1981"
+    },
+    {
+     "label": "Sister",
+     "name": "Jeanne Barger"
+    }
+   ],
+   "journey": [
+    {
+     "place": "Indianapolis, Indiana",
+     "what": "Premier Power Maintenance"
+    },
+    {
+     "place": "Punta Gorda, Florida",
+     "what": "Home in retirement"
+    }
+   ],
+   "photos": [
+    {
+     "src": "photos/andrew-eileen-templeman-2026.jpg",
+     "face": "photos/eileen-templeman-2026-face.jpg",
+     "date": "October 2026",
+     "caption": "With Andrew at their son Kevin’s wedding in Indianapolis",
+     "credit": "Posted by Eileen, October 2026"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Eileen Templeman’s Facebook page",
+     "url": "https://www.facebook.com/eileen.y.templeman"
+    },
+    {
+     "label": "Templeman family emails, October 2018"
+    }
    ]
   },
   {
@@ -5214,18 +5329,70 @@
    ]
   },
   {
+   "id": "alex-templeman",
+   "name": "Alex Templeman",
+   "sex": "m",
+   "living": true,
+   "years": "born 1986",
+   "tagline": "Tampa, Florida",
+   "bio": "Bill’s son. He grew up in Alpharetta, Georgia, and went to Centennial High School there, then to Georgia Southern University, graduating in 2010. He took a master’s degree at Southern Polytechnic State University in 2015 and has worked in construction, first in Atlanta and now in Tampa, Florida.\n\nIn 2018 he was one of the 28 men on the fourteenth season of The Bachelorette, with Becca Kufrin. He made it to the second week.",
+   "journey": [
+    {
+     "place": "Alpharetta, Georgia",
+     "what": "Grew up"
+    },
+    {
+     "year": "to 2010",
+     "place": "Statesboro, Georgia",
+     "what": "Georgia Southern University"
+    },
+    {
+     "year": "by 2016",
+     "place": "Atlanta, Georgia",
+     "what": "Construction project manager"
+    },
+    {
+     "place": "Tampa, Florida",
+     "what": "Home"
+    }
+   ],
+   "photos": [
+    {
+     "src": "photos/templeman-reunion-john-alex-mary.jpg",
+     "face": "photos/alex-templeman-face.jpg",
+     "caption": "John Bergin, Alex Templeman and Mary Bergin at a Templeman family reunion",
+     "credit": "Sent to Vickie by her cousin Lindsay, October 2018"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Told by Wells, December 2026"
+    },
+    {
+     "label": "Atlanta Journal-Constitution, 18 May 2018",
+     "url": "https://www.ajc.com/blog/radiotvtalk/alex-templeman-atlanta-construction-manager-the-bachelorette-may/77xVG9uh6qLOZXMauTo6nL"
+    },
+    {
+     "label": "His Facebook page"
+    },
+    {
+     "label": "Templeman family emails, October 2018"
+    }
+   ]
+  },
+  {
    "id": "brad-bergin",
-   "name": "Brad Bergin",
+   "name": "Brad",
    "living": true,
    "years": "born about 1981",
-   "unconfirmed": "His surname is taken from his parents and sisters. The year comes from an age given in 2018.",
+   "unconfirmed": "His surname is still to be asked. The year comes from an age given in 2018.",
    "sources": [
     {
      "label": "Templeman family emails, October 2018"
     }
    ],
    "sex": "m",
-   "bio": "The oldest of Mary and John Bergin’s three children."
+   "bio": "The oldest of Mary Bergin’s three children."
   },
   {
    "id": "sara-von-bargen",
@@ -5243,7 +5410,7 @@
     }
    ],
    "tagline": "Lake Villa, Illinois",
-   "bio": "Mary and John Bergin’s middle child. She grew up in Grayslake, Illinois, and married Jason Von Bargen in March 2008. She trained as a nurse at the University of Wisconsin–Milwaukee and lives in Lake Villa, north of Chicago. She loves to travel, and takes her family to Cape Cod every summer.\n\nShe was close to her grandmother Alyce and visited her every other week. Alyce had told her about a baby girl born in 1952, and Sara believed her. When Vickie wrote in October 2018, she answered the same day.",
+   "bio": "Mary Bergin’s middle child. She grew up in Grayslake, Illinois, and married Jason Von Bargen in March 2008. She trained as a nurse at the University of Wisconsin–Milwaukee and lives in Lake Villa, north of Chicago. She loves to travel, and takes her family to Cape Cod every summer.\n\nShe was close to her grandmother Alyce and visited her every other week. Alyce had told her about a baby girl born in 1952, and Sara believed her. When Vickie wrote in October 2018, she answered the same day.",
    "photos": [
     {
      "src": "photos/mary-sara-jenni-bergin.jpg",
@@ -5278,7 +5445,7 @@
     }
    ],
    "sex": "f",
-   "bio": "The youngest of Mary and John Bergin’s three children. She studied at Loyola University Chicago.",
+   "bio": "The youngest of Mary Bergin’s three children. She studied at Loyola University Chicago.",
    "photos": [
     {
      "src": "photos/mary-sara-jenni-bergin.jpg",
