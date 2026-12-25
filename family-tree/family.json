@@ -90,6 +90,30 @@
    ],
    "photos": [
     {
+     "src": "photos/vickie-wells-2009-sunset.jpg",
+     "date": "spring 2009",
+     "caption": "With his mother on the family trip to the Middle East",
+     "credit": "Posted by Wells, May 2009"
+    },
+    {
+     "src": "photos/vickie-wells-2009-hills.jpg",
+     "date": "spring 2009",
+     "caption": "With his mother on the same trip",
+     "credit": "Posted by Wells, May 2009"
+    },
+    {
+     "src": "photos/vickie-wells-2009-october.jpg",
+     "date": "October 2009",
+     "caption": "With his mother",
+     "credit": "Posted by a family friend, October 2009"
+    },
+    {
+     "src": "photos/vickie-wells-2012.jpg",
+     "date": "May 2012",
+     "caption": "With his mother in San Francisco",
+     "credit": "Posted by Wells, May 2012"
+    },
+    {
      "src": "photos/family-2018.jpg",
      "date": "summer 2018",
      "credit": "Family collection",
@@ -363,9 +387,55 @@
     {
      "label": "Vickie’s Facebook post on meeting her brother (4 November 2018)",
      "url": "https://www.facebook.com/photo.php?fbid=10218704314745541"
+    },
+    {
+     "label": "Vickie’s Facebook page",
+     "url": "https://www.facebook.com/vickie.johnston2"
     }
    ],
    "photos": [
+    {
+     "src": "photos/vickie-wells-2009-sunset.jpg",
+     "date": "spring 2009",
+     "caption": "With Wells on the family trip to the Middle East",
+     "credit": "Posted by Wells, May 2009"
+    },
+    {
+     "src": "photos/vickie-wells-2009-hills.jpg",
+     "date": "spring 2009",
+     "caption": "With Wells on the same trip",
+     "credit": "Posted by Wells, May 2009"
+    },
+    {
+     "src": "photos/vickie-wells-2009-october.jpg",
+     "date": "October 2009",
+     "caption": "With Wells",
+     "credit": "Posted by a family friend, October 2009"
+    },
+    {
+     "src": "photos/vickie-wells-2012.jpg",
+     "date": "May 2012",
+     "caption": "With Wells in San Francisco",
+     "credit": "Posted by Wells, May 2012"
+    },
+    {
+     "src": "photos/vickie-2013.jpg",
+     "date": "January 2013",
+     "caption": "In Berlin, on a visit with Wells",
+     "credit": "Posted by Wells, May 2013"
+    },
+    {
+     "src": "photos/vickie-2015-hat.jpg",
+     "date": "2015",
+     "caption": "Her hat for the Mad Hatter party",
+     "credit": "Posted by Vickie, August 2016"
+    },
+    {
+     "src": "photos/vickie-2016-croquet.jpg",
+     "date": "August 2016",
+     "caption": "With a finalist’s plate at the Westhampton Mallet, a croquet tournament",
+     "credit": "Posted by Vickie, August 2016"
+    },
     {
      "src": "photos/family-2018.jpg",
      "date": "summer 2018",
