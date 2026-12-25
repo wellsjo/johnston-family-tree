@@ -35,6 +35,10 @@
    {
     "id": "timeline",
     "label": "Timeline"
+   },
+   {
+    "id": "map",
+    "label": "Map"
    }
   ]
  },
@@ -55,14 +59,27 @@
    "bio": "Wells Johnston was born on 18 March 1990. He went to the Cathedral School for Boys in San Francisco and studied mathematics and computer science at Vanderbilt University in Nashville, then worked as a software engineer in New York.\n\nHe married Mariia Sliusarenko at the Living Sculpture Sanctuary in Davie, Florida, on 18 May 2025. They live in Delray Beach, Florida, with their dog, Mello.",
    "journey": [
     {
-     "year": "about 2001",
-     "place": "San Francisco, California",
-     "what": "Cathedral School for Boys"
+     "year": "1990",
+     "what": "Born 18 March"
     },
     {
-     "year": "2008",
+     "year": "about 1990",
+     "place": "Hong Kong",
+     "what": "Lived in Hong Kong as a small child"
+    },
+    {
+     "year": "about 1997",
+     "place": "San Francisco, California",
+     "what": "Grew up; Cathedral School for Boys"
+    },
+    {
+     "place": "Ross, California",
+     "what": "The Branson School"
+    },
+    {
+     "year": "2008–2012",
      "place": "Nashville, Tennessee",
-     "what": "Vanderbilt University, 2008 to 2012"
+     "what": "Vanderbilt University"
     },
     {
      "year": "2013",
@@ -170,6 +187,14 @@
    "bio": "William C. Johnston, known as Bill, was born on 3 May 1953. He is the second of the four sons of George Sim Johnston Jr. and Cynthia Cogswell; his grandmother Marguerite called him Billy. He graduated from Choate, the boarding school in Wallingford, Connecticut, in 1971, went to Harvard, and then to business school at Stanford. By the early 1980s, his grandmother wrote, he was a vice president of his company; he later ran his own investment firm, Bayon Capital Management, as managing partner.\n\nHe and Vickie spent seven years in Hong Kong and fourteen in San Francisco, where Wells grew up, before moving to Palm Beach, Florida, in 2011. They spend summers in Southampton, New York, where his mother’s family had summered since the 1920s. He plays golf. He passed on to Wells his grandmother Marguerite Aden Johnston’s written recollections and the 1930s photograph of his other grandmother, Estelle, outside the Beach Club.",
    "journey": [
     {
+     "year": "1953",
+     "what": "Born 3 May"
+    },
+    {
+     "place": "New York, New York",
+     "what": "Grew up, the second of four brothers"
+    },
+    {
      "year": "1971",
      "place": "Wallingford, Connecticut",
      "what": "Graduated from Choate"
@@ -183,19 +208,30 @@
      "what": "Stanford Graduate School of Business"
     },
     {
+     "what": "Married Vickie Eidell"
+    },
+    {
+     "year": "1990",
+     "what": "Wells born"
+    },
+    {
      "year": "about 1990",
      "place": "Hong Kong",
-     "what": "Seven years"
+     "what": "Moved to Hong Kong for seven years"
     },
     {
      "year": "about 1997",
      "place": "San Francisco, California",
-     "what": "Fourteen years"
+     "what": "Moved to San Francisco for fourteen years"
     },
     {
      "year": "2011",
      "place": "Palm Beach, Florida",
      "what": "Home"
+    },
+    {
+     "year": "by 2012",
+     "what": "Ran his own investment firm, Bayon Capital Management"
     },
     {
      "place": "Southampton, New York",
@@ -330,17 +366,22 @@
    "journey": [
     {
      "year": "1952",
-     "place": "Evanston, Illinois",
-     "what": "Adopted at six weeks through The Cradle"
+     "place": "Illinois",
+     "what": "Born in January"
     },
     {
-     "year": "1966",
+     "year": "1952",
+     "place": "Evanston, Illinois",
+     "what": "Adopted at six weeks by Jack and Barbara Eidell"
+    },
+    {
+     "year": "1952",
      "place": "San Francisco, California",
-     "what": "Growing up here; she remembers the Sutro Baths burning"
+     "what": "Grew up with her brother, Gary"
     },
     {
      "place": "Monterey, California",
-     "what": "Santa Catalina School"
+     "what": "Santa Catalina School, for high school"
     },
     {
      "place": "Stanford, California",
@@ -352,22 +393,37 @@
     },
     {
      "place": "New York, New York",
-     "what": "Ten years on Wall Street"
+     "what": "Worked on Wall Street for ten years"
+    },
+    {
+     "what": "Married Bill Johnston"
+    },
+    {
+     "year": "1990",
+     "what": "Wells born"
     },
     {
      "year": "about 1990",
      "place": "Hong Kong",
-     "what": "Seven years, exploring Asia"
+     "what": "Moved to Hong Kong for seven years"
     },
     {
      "year": "about 1997",
      "place": "San Francisco, California",
-     "what": "Fourteen years; boards for the arts and sciences"
+     "what": "Moved back for fourteen years; served on boards for the arts and sciences"
     },
     {
      "year": "2011",
      "place": "Palm Beach, Florida",
-     "what": "Home; took up croquet in 2014"
+     "what": "Home"
+    },
+    {
+     "place": "West Palm Beach, Florida",
+     "what": "Ran the pro shop at the National Croquet Center"
+    },
+    {
+     "year": "2018",
+     "what": "Found her birth family, the Templemans"
     },
     {
      "place": "Southampton, New York",
@@ -517,7 +573,7 @@
     {
      "year": "1924",
      "place": "Memphis, Tennessee",
-     "what": "Born at Methodist Hospital; grew up at 458 Avalon Street"
+     "what": "Born in November; Snowden School, then Central High"
     },
     {
      "year": "1942",
@@ -527,7 +583,7 @@
     {
      "year": "about 1944",
      "place": "Staten Island, New York",
-     "what": "Army service, also at Abilene, Texas, and in New England"
+     "what": "Army service, also in Abilene, Texas, and New England"
     },
     {
      "year": "1948",
@@ -535,9 +591,13 @@
      "what": "Graduated from Yale"
     },
     {
-     "year": "1949",
+     "year": "1949–1951",
      "place": "New York, New York",
-     "what": "Postgraduate study at New York University, 1949 to 1951 (reported, still to check)"
+     "what": "New York University (reported, still to check)"
+    },
+    {
+     "place": "New York, New York",
+     "what": "Joined the investment firm Scudder, Stevens & Clark"
     },
     {
      "year": "1951",
@@ -547,27 +607,26 @@
     {
      "year": "about 1951",
      "place": "Colorado",
-     "what": "Stationed here with Cynthia, then sent to Japan and Okinawa"
+     "what": "Back in the Army for the Korean War; then sent to Japan and Okinawa"
+    },
+    {
+     "place": "New York, New York",
+     "what": "Raised four sons"
     },
     {
      "year": "1955",
      "place": "Southampton, New York",
-     "what": "Listed with his wife in the Summer Social Register"
+     "what": "Joined the National Golf Links; its president from 1978"
     },
     {
-     "year": "1979",
+     "year": "by 1989",
      "place": "New York, New York",
-     "what": "President and director of Scudder Special Fund; Scudder offices at 345 Park Avenue"
+     "what": "Chairman and president of Scudder, Stevens & Clark"
     },
     {
-     "year": "1989",
+     "year": "1991",
      "place": "New York, New York",
-     "what": "Chairman, president and managing director of Scudder, Stevens & Clark, Inc.; chairman of the Korea Fund"
-    },
-    {
-     "year": "1955",
-     "place": "Southampton, New York",
-     "what": "Joined the National Golf Links of America; president 1978–1991"
+     "what": "Died"
     }
    ],
    "sources": [
@@ -678,6 +737,7 @@
   {
    "id": "cynthia",
    "name": "Cynthia Cogswell",
+   "married": "Johnston, later Eaton",
    "sex": "f",
    "years": "1930–2021",
    "place": "Born New York City. Died West Palm Beach, Florida.",
@@ -688,34 +748,46 @@
    "bio": "Cynthia Cogswell was born in New York City on 30 April 1930, to William and Estelle Cogswell, and graduated from the Chapin School. She married George Sim Johnston Jr. at 20 and early in the marriage was a successful fashion model. The Army took the couple to Colorado, and their first son was born while George was serving in Japan and Okinawa; she took the baby to Memphis to meet his grandparents. In her forties she earned a master’s degree in psychology and social work from Fordham and counseled underprivileged and incarcerated women with Wildcat. She served on the boards of the Society for the Prevention of Cruelty to Children, the New York Orthopaedic Hospital and Southampton Hospital, and was president of the Orthopaedic Hospital’s Women’s Auxiliary in 1971-72. She married Frederick Eaton in 2005 (he died in 2019), and she died in West Palm Beach, Florida, on 7 February 2021.",
    "journey": [
     {
+     "year": "1930",
      "place": "New York, New York",
-     "what": "Born 30 April",
-     "year": "1930"
+     "what": "Born 30 April; grew up and went to the Chapin School"
     },
     {
+     "year": "1951",
      "place": "New York, New York",
-     "what": "Child at 161 East 74th Street",
-     "year": "1935"
-    },
-    {
-     "place": "Southampton, New York",
-     "what": "Family also listed care of Justin O’Brien, Meadow Lane",
-     "year": "1935"
+     "what": "Married George Sim Johnston Jr.; worked as a fashion model"
     },
     {
      "year": "about 1951",
      "place": "Colorado",
-     "what": "Stationed here with George during the Korean War"
+     "what": "Lived in Colorado while George was in the Army"
     },
     {
+     "place": "New York, New York",
+     "what": "Raised four sons"
+    },
+    {
+     "year": "1958",
      "place": "Southampton, New York",
-     "what": "Summer house ’Sandpiper’, Gin Lane",
-     "year": "1958"
+     "what": "Summer house, Sandpiper"
     },
     {
+     "year": "1970s",
+     "place": "New York, New York",
+     "what": "Master’s degree at Fordham in her forties; then a counselor with Wildcat"
+    },
+    {
+     "year": "1991",
+     "what": "George died"
+    },
+    {
+     "year": "2005",
+     "what": "Married Frederick Eaton"
+    },
+    {
+     "year": "2021",
      "place": "West Palm Beach, Florida",
-     "what": "Died 7 February",
-     "year": "2021"
+     "what": "Died 7 February"
     }
    ],
    "sources": [
@@ -858,30 +930,30 @@
     {
      "year": "1893",
      "place": "Memphis, Tennessee",
-     "what": "Born in the minister’s home, Hernando Street and Linden Avenue"
+     "what": "Born, a Methodist minister’s son"
     },
     {
      "year": "about 1912",
      "place": "Memphis, Tennessee",
-     "what": "Living on Vinton Avenue; met Marguerite Aden"
-    },
-    {
-     "place": "Memphis, Tennessee",
-     "what": "Boarded with the Adens on Peabody Avenue; worked for the Ford Motor Company"
+     "what": "Met Marguerite Aden; went to work for the Ford Motor Company"
     },
     {
      "year": "1915",
      "place": "Memphis, Tennessee",
-     "what": "Married Marguerite Aden at 1930 Peabody Avenue"
+     "what": "Married Marguerite"
     },
     {
      "year": "1926",
      "place": "Memphis, Tennessee",
-     "what": "General manager of the Linden Motor Company, 982 Linden Avenue"
+     "what": "General manager of the Linden Motor Company, which he built with his father-in-law"
     },
     {
      "place": "Memphis, Tennessee",
      "what": "Home at 458 Avalon Street"
+    },
+    {
+     "year": "1971",
+     "what": "Died"
     }
    ],
    "sources": [
@@ -927,21 +999,25 @@
     },
     {
      "place": "Bowling Green, Kentucky",
-     "what": "Lived here a while as a child, and in Erwin, Tennessee"
+     "what": "Lived in Bowling Green as a child, and in Erwin, Tennessee"
     },
     {
      "year": "about 1912",
      "place": "Memphis, Tennessee",
-     "what": "Moved to 1930 Peabody Avenue"
+     "what": "Moved to Memphis; Miss Graham’s and Miss Thompson’s schools"
     },
     {
      "year": "1915",
      "place": "Memphis, Tennessee",
-     "what": "Married George Sim Johnston at home; lived with her parents for thirteen years"
+     "what": "Married George Sim Johnston; lived with her parents for thirteen years"
     },
     {
      "place": "Memphis, Tennessee",
-     "what": "Later homes at Linden and Pauline, Barksdale Street and 458 Avalon Street"
+     "what": "Raised three children; later home at 458 Avalon Street"
+    },
+    {
+     "year": "1988",
+     "what": "Died"
     }
    ],
    "sources": [
@@ -977,101 +1053,104 @@
    "bio": "Henry Bascom Johnston was born on July 6, 1860, in Lauderdale County, Tennessee, and was educated at McTyeire Institute, the Webb school at Culleoka and Vanderbilt University. He joined the Methodist Episcopal Church, South, in 1878 and the Memphis Conference in 1884, and received a D.D. degree in 1908. He served churches in Tennessee and Kentucky, including Hernando Street in Memphis, First Church in Jackson and Broadway in Paducah, and was several times a presiding elder, over a group of churches. By 1911 he had built seven churches, a district parsonage and two houses for retired preachers and preachers’ widows and orphans. He was pastor at Lexington, Tennessee, in 1922 and was buried in Ripley Cemetery that November, survived by his wife, two daughters (Mrs. Hamner Scott of Dyersburg and Miss Mattie Johnston) and two sons, George and Irwin, of Memphis.",
    "journey": [
     {
+     "year": "1860",
      "place": "Lauderdale County, Tennessee",
-     "what": "Born",
-     "year": "1860"
+     "what": "Born 6 July"
     },
     {
      "place": "McKenzie, Tennessee",
-     "what": "Studied at McTyeire Institute (years not given)"
+     "what": "McTyeire Institute"
     },
     {
      "place": "Culleoka, Tennessee",
-     "what": "Studied at the Webb school (years not given)"
+     "what": "The Webb school"
     },
     {
      "place": "Nashville, Tennessee",
-     "what": "Studied at Vanderbilt University (years not given)"
+     "what": "Vanderbilt University"
     },
     {
+     "year": "1884",
+     "what": "Joined the Memphis Conference as a Methodist minister"
+    },
+    {
+     "year": "1886",
+     "what": "Married Mattie Erwin, 2 December"
+    },
+    {
+     "year": "1886",
      "place": "Huntingdon, Tennessee",
-     "what": "Pastor, Huntingdon and Hollow Rock",
-     "year": "1886"
+     "what": "Pastor"
     },
     {
+     "year": "1887–1888",
      "place": "Fulton, Kentucky",
-     "what": "Pastor, Fulton and Water Valley (listed 1887 and 1888)",
-     "year": "1887"
+     "what": "Pastor"
     },
     {
+     "year": "1889–1892",
      "place": "Memphis, Tennessee",
-     "what": "Pastor, Hernando Street church (listed 1889 to 1892)",
-     "year": "1889"
+     "what": "Pastor, Hernando Street church"
     },
     {
+     "year": "1893–1895",
      "place": "Jackson, Tennessee",
-     "what": "Pastor, First Church (listed 1893 to 1895)",
-     "year": "1893"
+     "what": "Pastor, First Church"
     },
     {
+     "year": "1896–1902",
      "place": "Paducah, Kentucky",
-     "what": "Pastor, Broadway church (listed 1896 to 1898)",
-     "year": "1896"
+     "what": "Pastor, Broadway church; then presiding elder"
     },
     {
-     "place": "Paducah, Kentucky",
-     "what": "Presiding elder, Paducah District (listed 1899 to 1902)",
-     "year": "1899"
-    },
-    {
+     "year": "1903–1905",
      "place": "Brownsville, Tennessee",
-     "what": "Pastor, Brownsville Station (listed 1903 to 1905)",
-     "year": "1903"
+     "what": "Pastor"
     },
     {
+     "year": "1906",
      "place": "Union City, Tennessee",
-     "what": "Pastor, Union City Station",
-     "year": "1906"
+     "what": "Pastor"
     },
     {
+     "year": "1907–1910",
      "place": "Dyersburg, Tennessee",
-     "what": "Presiding elder, Dyersburg District (listed 1907 to 1910); also listed in 1907 as agent for the Superannuate Homes (houses for retired preachers)",
-     "year": "1907"
+     "what": "Presiding elder"
     },
     {
+     "year": "1911",
      "place": "Jackson, Tennessee",
-     "what": "Presiding elder, Jackson District",
-     "year": "1911"
+     "what": "Presiding elder"
     },
     {
+     "year": "1912–1913",
      "place": "Memphis, Tennessee",
-     "what": "Presiding elder, Memphis District (listed 1912 and 1913)",
-     "year": "1912"
+     "what": "Presiding elder"
     },
     {
+     "year": "1914–1916",
      "place": "Brownsville, Tennessee",
-     "what": "Presiding elder, Brownsville District (listed 1914 to 1916)",
-     "year": "1914"
+     "what": "Presiding elder"
     },
     {
+     "year": "1917–1918",
      "place": "Paris, Tennessee",
-     "what": "Pastor, Paris Station (listed 1917 and 1918)",
-     "year": "1917"
+     "what": "Pastor"
     },
     {
+     "year": "1919–1920",
      "place": "Hickman, Kentucky",
-     "what": "Pastor, Hickman Station (listed 1919 and 1920)",
-     "year": "1919"
+     "what": "Pastor"
     },
     {
+     "year": "1922",
      "place": "Lexington, Tennessee",
-     "what": "Pastor of the Southern Methodist church",
-     "year": "1922"
+     "what": "Pastor"
     },
     {
+     "year": "1922",
      "place": "Ripley, Tennessee",
-     "what": "Buried in Ripley Cemetery (State Gazette, 17 November 1922)",
-     "year": "1922"
+     "what": "Buried in Ripley Cemetery"
     }
    ],
    "sources": [
@@ -1122,9 +1201,22 @@
    "bio": "Mattie Erwin married Henry Bascom Johnston, a Methodist minister, on December 2, 1886. In 1922 she was living with him at Lexington, Tennessee, where a newspaper noted a visit she made to Jackson with their daughter Martha. She outlived her husband, who was buried at Ripley in November 1922.",
    "journey": [
     {
+     "year": "1861",
+     "what": "Born"
+    },
+    {
+     "year": "1886",
+     "what": "Married Henry Bascom Johnston, a Methodist minister, 2 December"
+    },
+    {
+     "year": "1922",
      "place": "Lexington, Tennessee",
-     "what": "Living here with her husband and family",
-     "year": "1922"
+     "what": "Lived in Lexington with her husband"
+    },
+    {
+     "year": "1925",
+     "place": "Ripley, Tennessee",
+     "what": "Buried"
     }
    ],
    "sources": [
@@ -1155,44 +1247,57 @@
    "bio": "George Johnston was born on March 2, 1821, in Orange (now Alamance) County, North Carolina, and spent his early life on a farm before training as a cabinet-maker, starting his own business in 1840. He moved to Tennessee in 1848, where he worked at his trade, farmed and taught school, and was Lauderdale County court clerk for ten years from 1860. He began preaching in 1845 in the Methodist Protestant Church, was recognized by the Memphis Conference of the Methodist Episcopal Church, South, in 1851 and ordained elder in 1856. He married Elizabeth Lindsley in 1841, with whom he had four sons and three daughters, and after her death married Mrs. Pauline J. Smith in 1879. In 1878 he opened a furniture store in Ripley, George Johnston & Co.",
    "journey": [
     {
+     "year": "1821",
      "place": "Orange (now Alamance) County, North Carolina",
-     "what": "Born",
-     "year": "1821"
+     "what": "Born 2 March"
     },
     {
+     "year": "1840",
+     "what": "Started his own cabinet-making business"
+    },
+    {
+     "year": "1841",
      "place": "Orange County, North Carolina",
-     "what": "Married Elizabeth Lindsey or Lindsley (marriage bond dated 17 May 1841)",
-     "year": "1841"
+     "what": "Married Elizabeth Lindsley"
     },
     {
+     "year": "1845",
+     "what": "Began preaching"
+    },
+    {
+     "year": "1848",
      "place": "Hardeman County, Tennessee",
-     "what": "Moved here",
-     "year": "1848"
+     "what": "Moved to Hardeman County"
     },
     {
+     "year": "1849",
      "place": "Lauderdale County, Tennessee",
-     "what": "Moved here; worked as cabinet-maker, farmer and teacher",
-     "year": "1849"
+     "what": "Moved to Lauderdale County; cabinet-maker, farmer and teacher"
     },
     {
+     "year": "1856",
      "place": "Jackson, Tennessee",
-     "what": "Ordained elder at the annual conference (a visit, not a move)",
-     "year": "1856"
+     "what": "Ordained elder"
     },
     {
+     "year": "1860",
      "place": "Lauderdale County, Tennessee",
-     "what": "Elected county court clerk",
-     "year": "1860"
+     "what": "County court clerk for ten years"
     },
     {
+     "year": "1878",
      "place": "Ripley, Tennessee",
-     "what": "Opened a furniture store",
-     "year": "1878"
+     "what": "Opened a furniture store"
     },
     {
+     "year": "1879",
      "place": "Gibson County, Tennessee",
-     "what": "Married Mrs. Pauline J. Smith",
-     "year": "1879"
+     "what": "Married Mrs. Pauline J. Smith"
+    },
+    {
+     "year": "1904",
+     "place": "Ripley, Tennessee",
+     "what": "Died"
     }
    ],
    "sources": [
@@ -1222,19 +1327,29 @@
    "bio": "Elizabeth, daughter of Arthur Lindsley, was born in 1819 and married George Johnston in Orange County, North Carolina (marriage bond dated May 17, 1841). They had four sons and three daughters and moved to Tennessee, settling in Lauderdale County in 1849. She was a member of the Methodist Church, South, and died in 1878.",
    "journey": [
     {
+     "year": "1819",
+     "place": "Orange (now Alamance) County, North Carolina",
+     "what": "Born"
+    },
+    {
+     "year": "1841",
      "place": "Orange County, North Carolina",
-     "what": "Married George Johnston (marriage bond dated 17 May 1841)",
-     "year": "1841"
+     "what": "Married George Johnston"
     },
     {
+     "year": "1848",
      "place": "Hardeman County, Tennessee",
-     "what": "Moved here with her husband",
-     "year": "1848"
+     "what": "Moved to Hardeman County"
     },
     {
+     "year": "1849",
      "place": "Lauderdale County, Tennessee",
-     "what": "Moved here",
-     "year": "1849"
+     "what": "Moved to Lauderdale County; raised seven children"
+    },
+    {
+     "year": "1878",
+     "place": "Ripley, Tennessee",
+     "what": "Died"
     }
    ],
    "sources": [
@@ -1265,24 +1380,23 @@
    "bio": "George Johnston was born in 1792 or 1793 in what was then Orange County, North Carolina, and lived on a farm there. He married Jane (Jennet) Thompson; her father’s will shows they were married by 30 September 1817. He died in 1827, and a Hawfields Presbyterian Church gravestone reading “G Johnston, 1792 - 28 Jul 1827” is probably his. His son George, born in 1821, became a cabinet-maker, county court clerk and Methodist minister in Tennessee.",
    "journey": [
     {
+     "year": "1792",
      "place": "New Hope, North Carolina",
-     "what": "Born 18 November (compiled family page only)",
-     "year": "1792"
+     "what": "Born 18 November (from a compiled family page)"
     },
     {
      "place": "Orange County, North Carolina",
-     "what": "Married to Jane (Jennet) Thompson by 30 September, the date of her father’s will",
-     "year": "1817"
+     "what": "Farmer"
     },
     {
+     "year": "by 1817",
      "place": "Orange County, North Carolina",
-     "what": "Died",
-     "year": "1827"
+     "what": "Married Jane Thompson"
     },
     {
-     "place": "Hawfields Presbyterian Church, near Mebane, North Carolina",
-     "what": "Probably buried here (stone shows the initial G only)",
-     "year": "1827"
+     "year": "1827",
+     "place": "Orange County, North Carolina",
+     "what": "Died"
     }
    ],
    "sources": [
@@ -1321,29 +1435,34 @@
    "bio": "Jane (Jennet) Thompson was born in Orange County in 1797 or 1798, a daughter of John Thompson, a farmer, miller and legislator. She married George Johnston, had three sons and a daughter with him, and was widowed in 1827. She then married William Russell (a marriage bond is dated 4 January 1832; a biography says 1831) and had four more children. In 1848 the Russells travelled about two months by wagon to Saline County, Arkansas, where she lived until her death in 1882. A county biography says she was a Methodist and in old age could still read fine print without glasses.",
    "journey": [
     {
+     "year": "1798",
      "place": "Orange County, North Carolina",
-     "what": "Born (another source says 1797)",
-     "year": "1798"
+     "what": "Born (another source says 1797)"
     },
     {
+     "year": "by 1817",
      "place": "Orange County, North Carolina",
-     "what": "Already married to George Johnston when her father made his will",
-     "year": "1817"
+     "what": "Married George Johnston"
     },
     {
+     "year": "1827",
      "place": "Orange County, North Carolina",
-     "what": "Married William Russell (bond dated 4 January 1832, as Jane Johnston; the biography of her son George says 1831)",
-     "year": "1832"
+     "what": "George died"
     },
     {
+     "year": "1832",
+     "place": "Orange County, North Carolina",
+     "what": "Married William Russell (another source says 1831)"
+    },
+    {
+     "year": "1848",
      "place": "Bryant Township, Saline County, Arkansas",
-     "what": "Moved here by wagon, about two months on the road",
-     "year": "1848"
+     "what": "Moved to Bryant Township by wagon, about two months on the road"
     },
     {
+     "year": "1882",
      "place": "Saline County, Arkansas",
-     "what": "Died",
-     "year": "1882"
+     "what": "Died"
     }
    ],
    "sources": [
@@ -1372,17 +1491,12 @@
    "journey": [
     {
      "place": "Orange County, North Carolina",
-     "what": "Worked as farmer and miller; served in the legislature"
+     "what": "Farmer and miller; several terms in the state legislature"
     },
     {
+     "year": "by 1820",
      "place": "Orange County, North Carolina",
-     "what": "Made his will on 30 September",
-     "year": "1817"
-    },
-    {
-     "place": "Orange County, North Carolina",
-     "what": "Will proved at February court, so he had died by then",
-     "year": "1820"
+     "what": "Died"
     }
    ],
    "sources": [
@@ -1428,33 +1542,24 @@
    "bio": "Alexander Parrish Erwin was born in Tennessee on December 10, 1820. A compiled genealogy says he married Sarah Ann Hoover in Lewis County on March 20, 1842, and after her death in 1857 married Elizabeth Ann Moody in Henry County on January 9, 1858; it lists Mattie as a daughter of the second marriage. A descendant’s 1997 query reports family stories that he was a marshal or sheriff and was wounded in the line of duty. The genealogy says he died in Henry County about November 1863.",
    "journey": [
     {
+     "year": "1820",
      "place": "Tennessee",
-     "what": "Born (December 10)",
-     "year": "1820"
+     "what": "Born 10 December"
     },
     {
+     "year": "1842",
      "place": "Lewis County, Tennessee",
-     "what": "Married Sarah Ann Hoover (March 20)",
-     "year": "1842"
+     "what": "Married Sarah Ann Hoover, 20 March"
     },
     {
-     "place": "Lewis County, Tennessee",
-     "what": "Listed in the census, as reported in a 1997 query",
-     "year": "1850"
-    },
-    {
+     "year": "1858",
      "place": "Henry County, Tennessee",
-     "what": "Married Elizabeth Ann Moody (January 9)",
-     "year": "1858"
+     "what": "Married Elizabeth Ann Moody, 9 January"
     },
     {
+     "year": "about 1863",
      "place": "Henry County, Tennessee",
-     "what": "Died",
-     "year": "about 1863"
-    },
-    {
-     "place": "Manley Chapel (Old Campground) Cemetery, Henry County, Tennessee",
-     "what": "Buried"
+     "what": "Died"
     }
    ],
    "sources": [
@@ -1478,14 +1583,18 @@
    "bio": "Elizabeth Ann Moody was born on November 2, 1835. She married Alexander Parrish Erwin, a widower with children, in Henry County, Tennessee, on January 9, 1858. A compiled genealogy lists Elnor and Mattie as their daughters. She died in Henry County on August 9, 1906.",
    "journey": [
     {
-     "place": "Henry County, Tennessee",
-     "what": "Married Alexander P. Erwin",
-     "year": "1858"
+     "year": "1835",
+     "what": "Born 2 November"
     },
     {
+     "year": "1858",
      "place": "Henry County, Tennessee",
-     "what": "Died (August 9)",
-     "year": "1906"
+     "what": "Married Alexander Parrish Erwin, 9 January"
+    },
+    {
+     "year": "1906",
+     "place": "Henry County, Tennessee",
+     "what": "Died 9 August"
     }
    ],
    "sources": [
@@ -1513,19 +1622,31 @@
    "bio": "Theodorick Webb Erwin was born on November 24, 1800, in one of the Carolinas and was a farmer. He married Lucy S. Parrish in January 1820, Charlotte Embeigh Hoover in 1839 and Mary Caroline Leike in 1866. His son James H. was born in Maury County, Tennessee, in 1830. A Theodric Erwin, probably this man, was among the incorporators of the Columbia, Centerville and Pine River Railroad in the legislative session that met in October 1859. He died on April 11, in 1872 or 1874; the compiled genealogy places his death at Shady Grove, Hickman County.",
    "journey": [
     {
+     "year": "1800",
      "place": "South Carolina or North Carolina",
-     "what": "Born",
-     "year": "1800"
+     "what": "Born 24 November"
     },
     {
+     "year": "1820",
+     "what": "Married Lucy S. Parrish"
+    },
+    {
+     "year": "1830",
      "place": "Maury County, Tennessee",
-     "what": "Son James H. born here",
-     "year": "1830"
+     "what": "Farmer; son James born"
     },
     {
+     "year": "1839",
+     "what": "Married Charlotte Embeigh Hoover"
+    },
+    {
+     "year": "1866",
+     "what": "Married Mary Caroline Leike"
+    },
+    {
+     "year": "1872 or 1874",
      "place": "Shady Grove, Hickman County, Tennessee",
-     "what": "Died (April 11)",
-     "year": "1872 or 1874"
+     "what": "Died 11 April"
     }
    ],
    "sources": [
@@ -1553,14 +1674,22 @@
    "bio": "Lucy S. Parrish married Theodorick Webb Erwin in January 1820. The compiled genealogy credits them with eight children, including William B. (born December 1826), and an 1886 county history names James H. (born 1830) as their son. That history says she was born in Alabama about 1788 and died in 1833.",
    "journey": [
     {
+     "year": "about 1788",
      "place": "Alabama",
-     "what": "Born (per 1886 county history)",
-     "year": "about 1788"
+     "what": "Born (an 1886 county history; the family genealogy says 1799)"
     },
     {
+     "year": "1820",
+     "what": "Married Theodorick Webb Erwin"
+    },
+    {
+     "year": "1830",
      "place": "Maury County, Tennessee",
-     "what": "Son James H. born here",
-     "year": "1830"
+     "what": "Son James born"
+    },
+    {
+     "year": "1836",
+     "what": "Died"
     }
    ],
    "sources": [
@@ -1586,29 +1715,24 @@
    "bio": "Alexander Samuel Erwin was born in Mecklenburg County, North Carolina, on September 9, 1775, and was a farmer. He married Priscilla Webb in York County, South Carolina, on March 4, 1798, and they had nine children. The family was in Maury County, Tennessee, by 1806. He died there on August 24, 1843, and is buried at Jones Presbyterian Church Cemetery at Isom.",
    "journey": [
     {
+     "year": "1775",
      "place": "Mecklenburg County, North Carolina",
-     "what": "Born",
-     "year": "1775"
+     "what": "Born 9 September"
     },
     {
+     "year": "1798",
      "place": "York County, South Carolina",
-     "what": "Married Priscilla Webb",
-     "year": "1798"
+     "what": "Married Priscilla Webb, 4 March"
     },
     {
+     "year": "by 1806",
      "place": "Maury County, Tennessee",
-     "what": "Twin sons born here",
-     "year": "1806"
+     "what": "Moved to Maury County; farmer"
     },
     {
+     "year": "1843",
      "place": "Maury County, Tennessee",
-     "what": "Died (August 24)",
-     "year": "1843"
-    },
-    {
-     "place": "Jones Presbyterian Church Cemetery, Isom, Tennessee",
-     "what": "Buried",
-     "year": "1843"
+     "what": "Died 24 August"
     }
    ],
    "sources": [
@@ -1630,14 +1754,22 @@
    "bio": "Priscilla Webb married Alexander Samuel Erwin in York County, South Carolina, on March 4, 1798. They had nine children and were living in Maury County, Tennessee, by 1806.",
    "journey": [
     {
-     "place": "York County, South Carolina",
-     "what": "Married Alexander Samuel Erwin",
-     "year": "1798"
+     "year": "1777",
+     "what": "Born"
     },
     {
+     "year": "1798",
+     "place": "York County, South Carolina",
+     "what": "Married Alexander Samuel Erwin, 4 March"
+    },
+    {
+     "year": "by 1806",
      "place": "Maury County, Tennessee",
-     "what": "Twin sons born here",
-     "year": "1806"
+     "what": "Moved to Maury County; raised nine children"
+    },
+    {
+     "year": "1862",
+     "what": "Died"
     }
    ],
    "sources": [
@@ -1667,28 +1799,42 @@
    "bio": "William Francis Cogswell was born in Rochester on 26 September 1891, the son of William Nathaniel and Anna (Gaffney) Cogswell, and attended the Newman School in Hackensack, New Jersey. He was at Harvard College from 1909 to 1912 and received the A.B. (1913) and the LL.B. (1916). In a class report published by 1917 he wrote that he had graduated from the Law School the previous June and had been with the New York law firm of Simpson, Thacher and Bartlett since September. He was then unmarried, with his home at 102 Waverly Place.",
    "journey": [
     {
+     "year": "1891",
      "place": "Rochester, New York",
-     "what": "Born 26 September",
-     "year": "1891"
+     "what": "Born 26 September"
     },
     {
      "place": "Hackensack, New Jersey",
-     "what": "Attended the Newman School"
+     "what": "The Newman School"
     },
     {
+     "year": "1909–1916",
      "place": "Cambridge, Massachusetts",
-     "what": "At Harvard College from 1909; A.B. 1913, LL.B. 1916",
-     "year": "1909"
+     "what": "Harvard College, then Harvard Law School"
     },
     {
+     "year": "1916",
      "place": "New York, New York",
-     "what": "Worked in the law office of Simpson, Thacher and Bartlett; home at 102 Waverly Place",
-     "year": "1917"
+     "what": "Lawyer at Simpson, Thacher and Bartlett"
+    },
+    {
+     "year": "1925",
+     "place": "New York, New York",
+     "what": "Married Estelle O’Brien, 15 October"
+    },
+    {
+     "year": "1935",
+     "place": "New York, New York",
+     "what": "Home on East 74th Street"
     },
     {
      "place": "Southampton, New York",
-     "what": "Weekend guest, with his wife, of former Justice and Mrs. Morgan J. O’Brien at Ville Millefiori",
-     "year": "1926"
+     "what": "Summers"
+    },
+    {
+     "year": "1963",
+     "place": "Southampton, New York",
+     "what": "Died"
     }
    ],
    "sources": [
@@ -1734,14 +1880,31 @@
    "bio": "Estelle O’Brien was at Barnard College in New York, where the yearbooks list her in the class of 1915 and in the Craigie Club. Her address then was 729 Park Avenue. In July 1926 Mr. and Mrs. William F. Cogswell were weekend guests of former Justice and Mrs. Morgan J. O’Brien at Ville Millefiori in Southampton.",
    "journey": [
     {
+     "year": "1892",
+     "what": "Born"
+    },
+    {
+     "year": "about 1913",
      "place": "New York, New York",
-     "what": "Student at Barnard College (class of 1915); address 729 Park Avenue",
-     "year": "about 1913"
+     "what": "Barnard College, class of 1915"
+    },
+    {
+     "year": "1925",
+     "place": "New York, New York",
+     "what": "Married William Francis Cogswell, 15 October"
+    },
+    {
+     "year": "1935",
+     "place": "New York, New York",
+     "what": "Home on East 74th Street"
     },
     {
      "place": "Southampton, New York",
-     "what": "Weekend guest with her husband at Ville Millefiori, the house of Justice and Mrs. Morgan J. O’Brien",
-     "year": "1926"
+     "what": "Summers"
+    },
+    {
+     "year": "1972",
+     "what": "Died"
     }
    ],
    "sources": [
@@ -1792,14 +1955,18 @@
    "bio": "William Nathaniel Cogswell was born on 9 July 1857 (one source says 1858), the only son of the Rochester lawyer William F. Cogswell and Martha Breck. He became a lawyer and was in the Rochester firm of Cogswell, Bentley and Cogswell with his father and his brother-in-law Sardius D. Bentley.",
    "journey": [
     {
+     "year": "1857",
      "place": "Rochester, New York",
-     "what": "Born 9 July; the sources say the family lived in Rochester but do not name his birthplace",
-     "year": "1857"
+     "what": "Born 9 July (the town is assumed, from the family’s home)"
     },
     {
+     "year": "by 1889",
      "place": "Rochester, New York",
-     "what": "Lawyer in Rochester, with an address in the Powers Building",
-     "year": "1889"
+     "what": "Lawyer in his father’s firm, Cogswell, Bentley and Cogswell"
+    },
+    {
+     "year": "1913",
+     "what": "Died"
     }
    ],
    "sources": [
@@ -1828,14 +1995,25 @@
    "bio": "Anna Gaffney married William Nathaniel Cogswell, and their son William Francis was born in Rochester in 1891. The Social Register issued in December 1917 lists her at 102 Waverly Place in New York City, the same address as her son.",
    "journey": [
     {
-     "place": "Rochester, New York",
-     "what": "Son William Francis born",
-     "year": "1891"
+     "year": "1867",
+     "what": "Born"
     },
     {
+     "what": "Married William Nathaniel Cogswell"
+    },
+    {
+     "year": "1891",
+     "place": "Rochester, New York",
+     "what": "Son William Francis born"
+    },
+    {
+     "year": "1917",
      "place": "New York, New York",
-     "what": "Listed at 102 Waverly Place",
-     "year": "1917"
+     "what": "Home at 102 Waverly Place"
+    },
+    {
+     "year": "1934",
+     "what": "Died"
     }
    ],
    "sources": [
@@ -1862,49 +2040,44 @@
    "bio": "Morgan Joseph O’Brien was born in New York City on April 28, 1852, studied at St. John’s College (Fordham), St. Francis Xavier College and Columbia Law School, and was admitted to the bar in 1875. He married Rose M. Crimmins on February 5, 1880. In 1887 he served briefly as New York City’s Corporation Counsel and was then elected a justice of the New York Supreme Court; he moved to the Appellate Division in the 1890s and became its Presiding Justice in 1905, resigning in 1906. He later returned to law practice, served as a trustee of the New York Public Library and the Equitable Life Assurance Society, chaired city planning (1926) and charter reform (1936) committees, and was knighted by the Pope. He died of pneumonia at his home in Manhattan on June 16, 1937.",
    "journey": [
     {
+     "year": "1852",
      "place": "New York City, New York",
-     "what": "Born",
-     "year": "1852"
+     "what": "Born 28 April"
     },
     {
-     "place": "New York",
-     "what": "Graduated A.B. from St. John’s College (Fordham)",
-     "year": "1872"
-    },
-    {
+     "year": "1872",
      "place": "New York City, New York",
-     "what": "LL.B. from Columbia Law School; admitted to the bar and opened a law firm",
-     "year": "1875"
+     "what": "Graduated from St. John’s College, now Fordham"
     },
     {
-     "place": "New York",
-     "what": "Married Rose M. Crimmins, February 5",
-     "year": "1880"
-    },
-    {
+     "year": "1875",
      "place": "New York City, New York",
-     "what": "Corporation Counsel, then elected Supreme Court justice",
-     "year": "1887"
+     "what": "Columbia Law School; opened a law firm"
     },
     {
+     "year": "1880",
      "place": "New York City, New York",
-     "what": "Made Presiding Justice of the Appellate Division, First Department (resigned 1906)",
-     "year": "1905"
+     "what": "Married Rose Crimmins, 5 February"
     },
     {
+     "year": "1887",
+     "place": "New York City, New York",
+     "what": "Corporation Counsel, then a justice of the New York Supreme Court"
+    },
+    {
+     "year": "1905",
+     "place": "New York City, New York",
+     "what": "Presiding Justice of the Appellate Division; went back to practising law after 1906"
+    },
+    {
+     "year": "1928",
      "place": "Havana, Cuba",
-     "what": "Represented the United States at the Pan-American Conference",
-     "year": "1928"
+     "what": "United States delegate at the Pan-American Conference"
     },
     {
+     "year": "1937",
      "place": "Manhattan, New York",
-     "what": "Died at home, June 16",
-     "year": "1937"
-    },
-    {
-     "place": "Bronx, New York",
-     "what": "Buried at Corpus Christi Monastery",
-     "year": "1937"
+     "what": "Died at home, 16 June"
     }
    ],
    "sources": [
@@ -1959,9 +2132,17 @@
    "bio": "Rose M. Crimmins married Morgan J. O’Brien, a young New York lawyer, on February 5, 1880; he became a justice of the New York Supreme Court in 1887. They were married for more than fifty years and had a large family (sources say nine or ten children), including Kenneth O’Brien, who also became a New York Supreme Court judge. Her brother John D. Crimmins was a prominent New York contractor.",
    "journey": [
     {
-     "place": "New York",
-     "what": "Married Morgan J. O’Brien, February 5",
-     "year": "1880"
+     "year": "1856",
+     "what": "Born"
+    },
+    {
+     "year": "1880",
+     "place": "New York City, New York",
+     "what": "Married Morgan J. O’Brien, 5 February; raised a large family"
+    },
+    {
+     "year": "1940",
+     "what": "Died"
     }
    ],
    "sources": [
@@ -1996,19 +2177,28 @@
    "bio": "He graduated from Loyola Academy in Chicago in 1944, where he played saxophone in the band and swing band, chaired the senior war bond drive and worked on the yearbook. He gave up electrical engineering studies at Northwestern to take over his late father’s firm, Premier Electric Construction Co.; a 1953 wire story said its annual income had since risen from $220,000 to nearly $500,000. A suit against Chris Craft over the sinking of his boat was begun in 1974, with William and Alyce Templeman as plaintiffs, and a federal jury in Puerto Rico awarded $238,293 in 1984. The Templeman family owned the company until 1986.",
    "journey": [
     {
-     "place": "Chicago, Illinois",
-     "what": "Graduated from Loyola Academy",
-     "year": "1944"
+     "year": "1926",
+     "what": "Born"
     },
     {
+     "year": "1944",
      "place": "Chicago, Illinois",
-     "what": "Left electrical engineering studies at Northwestern University and took over the family firm",
-     "year": "about 1947"
+     "what": "Graduated from Loyola Academy"
     },
     {
+     "year": "about 1947",
+     "place": "Chicago, Illinois",
+     "what": "Left Northwestern University to run the family firm, Premier Electric"
+    },
+    {
+     "year": "1951",
+     "place": "East Alton, Illinois",
+     "what": "Married Alyce, 21 July"
+    },
+    {
+     "year": "by 1963",
      "place": "Medinah, Illinois",
-     "what": "Listed with a Medinah P.O. box as president of Premier Electrical Construction Co. (162 N. Clinton St., Chicago)",
-     "year": "1963"
+     "what": "Lived in Medinah; raised five children"
     }
    ],
    "sources": [
@@ -2069,10 +2259,26 @@
   {
    "id": "alyce",
    "name": "Alyce Templeman",
+   "maiden": "unknown",
    "sex": "f",
    "years": "born 1926",
    "place": "Illinois",
    "note": "Bookkeeper. Married William Templeman on 21 July 1951 at East Alton, Illinois. Her maiden name has not been found.",
+   "journey": [
+    {
+     "year": "1926",
+     "what": "Born"
+    },
+    {
+     "year": "1951",
+     "place": "East Alton, Illinois",
+     "what": "Married William Templeman, 21 July"
+    },
+    {
+     "place": "Medinah, Illinois",
+     "what": "Raised five children; worked as a bookkeeper"
+    }
+   ],
    "link": "record",
    "bio": "Alyce Templeman was a co-plaintiff with William Templeman in a suit against Chris Craft over the burning and sinking of their yacht. The suit was begun in 1974 and decided on appeal in 1985.",
    "sources": [
@@ -2108,19 +2314,23 @@
    "bio": "William James Templeman ran Premier Electric in Chicago, a business the company dates to 1902, when it began as a vacuum cleaner and motor repair shop. In 1921 he was its supervising electrician and wrote a trade-journal article on estimating costs for electrical contracting. He was president of the Cook County (Chicago) Electrical Contractors Association in 1939 and 1940, then joined its executive committee. His children included William, Doris, John Raymond “Jack” (born 1931) and Elizabeth “Bettye”.",
    "journey": [
     {
+     "year": "1902",
      "place": "Chicago, Illinois",
-     "what": "Opened a vacuum cleaner and motor repair shop (company history)",
-     "year": "1902"
+     "what": "Opened a vacuum cleaner and motor repair shop, later Premier Electric"
     },
     {
+     "year": "1921",
      "place": "Chicago, Illinois",
-     "what": "Supervising electrician, Premier Electric Co.",
-     "year": "1921"
+     "what": "Supervising electrician at Premier Electric"
     },
     {
+     "year": "1939–1940",
      "place": "Chicago, Illinois",
-     "what": "President of the Cook County Electrical Contractors Association",
-     "year": "1939"
+     "what": "President of the Cook County Electrical Contractors Association"
+    },
+    {
+     "year": "about 1946",
+     "what": "Died"
     }
    ],
    "sources": [
@@ -2178,8 +2388,12 @@
    "journey": [
     {
      "place": "Chicago, Illinois",
-     "what": "Son Jack born",
-     "year": "1931"
+     "what": "Married William James Templeman"
+    },
+    {
+     "year": "1931",
+     "place": "Chicago, Illinois",
+     "what": "Son Jack born"
     }
    ],
    "sources": [
@@ -2227,34 +2441,53 @@
    "bio": "John Gerald Eidell, known as Jack, was born on 30 January 1916. He gave a Nashville home address in the 1947 Harvard Business School yearbook, was freshman class president at Georgetown in 1935 and took his A.B. there in 1938. A former statistician for Universal Pictures, he won a seat on its board in March 1950 with proxies, and was still a director in August 1951. He was manager of the analytical department of the San Francisco brokerage Shuman, Agnew & Co., which announced he would become a partner on 1 March 1951. He joined Hooker & Fay in 1955 and McDonnell & Co. as a limited partner in 1958. He was president of the San Francisco Security Analysts in 1953.",
    "journey": [
     {
+     "year": "1916",
+     "what": "Born 30 January"
+    },
+    {
+     "year": "1938",
      "place": "Washington, District of Columbia",
-     "what": "Studied at Georgetown (freshman class president; A.B. 1938)",
-     "year": "1935"
+     "what": "Graduated from Georgetown"
     },
     {
-     "place": "Nashville, Tennessee",
-     "what": "Listed home address 105 19th Avenue South, in the Harvard Business School yearbook",
-     "year": "1947"
+     "year": "1947",
+     "place": "Boston, Massachusetts",
+     "what": "Harvard Business School"
     },
     {
-     "place": "California",
-     "what": "Associated with a California stock brokerage; elected a Universal Pictures director at the stockholders meeting in Wilmington, Delaware",
-     "year": "1950"
+     "year": "1950",
+     "what": "Won a seat on the board of Universal Pictures"
     },
     {
+     "year": "1951",
      "place": "San Francisco, California",
-     "what": "Admitted to partnership in Shuman, Agnew & Co. (announced for 1 March)",
-     "year": "1951"
+     "what": "Partner in the brokerage Shuman, Agnew & Co."
     },
     {
-     "place": "San Francisco, California",
-     "what": "Joined Hooker & Fay",
-     "year": "1955"
+     "what": "Married Barbara Corkern"
     },
     {
+     "year": "1952",
      "place": "San Francisco, California",
-     "what": "Joined McDonnell & Co. as a limited partner",
-     "year": "1958"
+     "what": "Adopted Vickie, and later Gary"
+    },
+    {
+     "year": "1955",
+     "place": "San Francisco, California",
+     "what": "Joined Hooker & Fay"
+    },
+    {
+     "year": "1958",
+     "place": "San Francisco, California",
+     "what": "Joined McDonnell & Co."
+    },
+    {
+     "place": "Menlo Park, California",
+     "what": "Later home"
+    },
+    {
+     "year": "1993",
+     "what": "Died"
     }
    ],
    "sources": [
@@ -2343,18 +2576,35 @@
    "bio": "Sarah Barbara Corkern, known as Barbara, was a native of New Orleans, the daughter of Walter and Leah Victoria Corkern. By 1939 her home was in Dallas, where she was a junior at Southern Methodist University. The yearbook has her in the Sigma Kappa sorority, on the debate squad and in the drama workshop, and winning first honors in a joke essay contest on the theme “Gosh I’m Swell”. She graduated with honors.\n\nShe served five years as a WAVES officer and was discharged from the Navy as a lieutenant (junior grade). She married Jack Eidell, and they adopted Vickie and Gary.\n\nIn San Francisco she was a past president of the city chapter of Pro America, campaign chairman of the state chapter in 1954-55 and, by 1956, state president. She was also a member of the county Republican committee and chaired the Junior Committee of the de Young Museum Society. She was a chairman for Richard Nixon when he campaigned in San Francisco for the United States Senate.",
    "journey": [
     {
+     "year": "about 1920",
      "place": "New Orleans, Louisiana",
-     "what": "Born (described as a native)"
+     "what": "Born"
     },
     {
      "year": "1939",
      "place": "Dallas, Texas",
-     "what": "Home, and a junior at Southern Methodist University; graduated with honors"
+     "what": "Southern Methodist University"
     },
     {
+     "what": "Navy WAVES officer for five years"
+    },
+    {
+     "what": "Married Jack Eidell"
+    },
+    {
+     "year": "1952",
      "place": "San Francisco, California",
-     "what": "Lived here; president of California Pro America",
-     "year": "1956"
+     "what": "Adopted Vickie, and later Gary"
+    },
+    {
+     "year": "1956",
+     "place": "San Francisco, California",
+     "what": "State president of Pro America"
+    },
+    {
+     "year": "2001",
+     "place": "Menlo Park, California",
+     "what": "Died"
     }
    ],
    "sources": [
@@ -2437,6 +2687,8 @@
   {
    "id": "leah-corkern",
    "name": "Leah Victoria Corkern",
+   "married": "Sauls, then Corkern",
+   "maiden": "unknown",
    "sex": "f",
    "link": "record",
    "tagline": "Barbara’s mother",
@@ -2471,28 +2723,28 @@
    "bio": "William Francis Cogswell was born in Perinton, New York, on 26 September 1824, studied law in Brighton and Rochester, and was admitted to the bar in 1846. In 1850 he sought a nomination for district attorney, did not get it, and gave up political ambitions; as a civil lawyer in Rochester he was very successful and gained considerable wealth. He was in partnership with James Breck Perkins from 1871 to 1881, then with his son-in-law Sardius D. Bentley and later his son. He married Martha Breck in 1851, had a son and four daughters, was active in the Third Presbyterian Church, and died on 12 February 1905.",
    "journey": [
     {
+     "year": "1824",
      "place": "Perinton, New York",
-     "what": "Born 26 September",
-     "year": "1824"
+     "what": "Born 26 September"
     },
     {
      "place": "Brighton, New York",
-     "what": "Studied law there and in Rochester"
+     "what": "Studied law"
     },
     {
+     "year": "1846",
      "place": "Rochester, New York",
-     "what": "Passed the bar; practised law in Rochester",
-     "year": "1846"
+     "what": "Admitted to the bar; a lawyer for the rest of his career"
     },
     {
+     "year": "1851",
      "place": "Rochester, New York",
-     "what": "Married Martha Breck of Rochester, 1 October (the sources do not name the place of the wedding)",
-     "year": "1851"
+     "what": "Married Martha Breck, 1 October; raised five children"
     },
     {
+     "year": "1905",
      "place": "Rochester, New York",
-     "what": "Died 12 February; place of death not stated (the library’s cited memorial places his burial in Mount Hope Cemetery, Rochester)",
-     "year": "1905"
+     "what": "Died 12 February"
     }
    ],
    "sources": [
@@ -2523,24 +2775,24 @@
    "bio": "Martha Breck was born in Newport, New Hampshire, on 21 April 1828, the daughter of James Breck and Martha Burr. Her father moved to Rochester in 1840. She married the lawyer William F. Cogswell on 1 October 1851, and they had a son and four daughters. She died in Rochester on 31 October 1881.",
    "journey": [
     {
+     "year": "1828",
      "place": "Newport, New Hampshire",
-     "what": "Born 21 April",
-     "year": "1828"
+     "what": "Born 21 April"
     },
     {
+     "year": "1840",
      "place": "Rochester, New York",
-     "what": "Her father moved to Rochester; she presumably came with the family",
-     "year": "1840"
+     "what": "Moved to Rochester with her family"
     },
     {
+     "year": "1851",
      "place": "Rochester, New York",
-     "what": "Married William F. Cogswell, 1 October (place of the wedding not stated)",
-     "year": "1851"
+     "what": "Married William F. Cogswell, 1 October; raised five children"
     },
     {
+     "year": "1881",
      "place": "Rochester, New York",
-     "what": "Died 31 October",
-     "year": "1881"
+     "what": "Died 31 October"
     }
    ],
    "sources": [
@@ -2567,24 +2819,32 @@
    "bio": "Born 1 November 1784 in Gilmanton, New Hampshire, a son of Judge Thomas Cogswell and Ruth Badger. He was a farmer and held a captain’s commission in the War of 1812. He married Mary Dudley on 7 May 1815. The family lived in Pittsford, New York, and he died in Rochester on 1 January 1853.",
    "journey": [
     {
+     "year": "1784",
      "place": "Gilmanton, New Hampshire",
-     "what": "Born",
-     "year": "1784"
+     "what": "Born 1 November"
     },
     {
+     "year": "about 1812",
+     "what": "Captain in the War of 1812"
+    },
+    {
+     "year": "1815",
+     "what": "Married Mary Dudley, 7 May"
+    },
+    {
+     "year": "by 1819",
      "place": "Pittsford, New York",
-     "what": "Daughter Mary born here; the family’s home was Pittsford",
-     "year": "1819"
+     "what": "Farmer; the family’s home"
     },
     {
+     "year": "1824",
      "place": "Perinton, New York",
-     "what": "Son William Francis born here",
-     "year": "1824"
+     "what": "Son William Francis born"
     },
     {
+     "year": "1853",
      "place": "Rochester, New York",
-     "what": "Died",
-     "year": "1853"
+     "what": "Died 1 January"
     }
    ],
    "sources": [
@@ -2603,24 +2863,28 @@
    "bio": "Born 28 February 1798 in Guilford, Connecticut, a daughter of Darling Dudley and his wife. She married Capt. William Cogswell on 7 May 1815, and they lived in Pittsford, New York. They had five children, one of whom died in infancy. She died in Attica, New York, on 31 March 1876.",
    "journey": [
     {
+     "year": "1798",
      "place": "Guilford, Connecticut",
-     "what": "Born",
-     "year": "1798"
+     "what": "Born 28 February"
     },
     {
+     "year": "1815",
+     "what": "Married Capt. William Cogswell, 7 May"
+    },
+    {
+     "year": "by 1819",
      "place": "Pittsford, New York",
-     "what": "Daughter Mary born here; the family’s home was Pittsford",
-     "year": "1819"
+     "what": "The family’s home; raised her children"
     },
     {
+     "year": "1824",
      "place": "Perinton, New York",
-     "what": "Son William Francis born here",
-     "year": "1824"
+     "what": "Son William Francis born"
     },
     {
+     "year": "1876",
      "place": "Attica, New York",
-     "what": "Died",
-     "year": "1876"
+     "what": "Died 31 March"
     }
    ],
    "sources": [
@@ -2645,34 +2909,34 @@
    "bio": "Born 4 August 1746 in Haverhill, Massachusetts, he married his cousin Ruth Badger in 1770. He served as an officer through the Revolutionary War, beginning as a captain in April 1775, fighting at Bunker Hill and rising to lieutenant colonel. After the war he settled on a farm in Gilmanton, New Hampshire, where he had a mill, served as town moderator and selectman, and was an original trustee of the Academy. From 1784 until his death he was a judge of the Court of Common Pleas (the 1845 Gilmanton history says chief justice). He died on 3 September 1810, and his church put up a stone at his grave.",
    "journey": [
     {
+     "year": "1746",
      "place": "Haverhill, Massachusetts",
-     "what": "Born",
-     "year": "1746"
+     "what": "Born 4 August"
     },
     {
+     "year": "1770",
      "place": "Haverhill, Massachusetts",
-     "what": "Married Ruth Badger and lived here",
-     "year": "1770"
+     "what": "Married Ruth Badger"
     },
     {
+     "year": "1775",
      "place": "Boston, Massachusetts",
-     "what": "Army service: Bunker Hill and the siege of Boston",
-     "year": "1775"
+     "what": "Officer in the Revolutionary War; fought at Bunker Hill"
     },
     {
+     "year": "about 1783",
      "place": "Gilmanton, New Hampshire",
-     "what": "Settled on a farm after the war",
-     "year": "about 1783"
+     "what": "Settled on a farm"
     },
     {
+     "year": "1784",
      "place": "Gilmanton, New Hampshire",
-     "what": "Appointed judge of the Court of Common Pleas",
-     "year": "1784"
+     "what": "Judge of the Court of Common Pleas, until his death"
     },
     {
+     "year": "1810",
      "place": "Gilmanton, New Hampshire",
-     "what": "Died and buried",
-     "year": "1810"
+     "what": "Died 3 September"
     }
    ],
    "sources": [
@@ -2699,19 +2963,23 @@
    "bio": "Born 14 September 1751 in Haverhill, Massachusetts, a daughter of Gen. Joseph Badger of Gilmanton. She married her cousin Thomas Cogswell on 26 February 1770. While he was away in the Revolutionary War, she and the children lived at her father’s home in Gilmanton. They had eleven children, several of whom died young, and she died on 16 October 1839.",
    "journey": [
     {
+     "year": "1751",
      "place": "Haverhill, Massachusetts",
-     "what": "Born",
-     "year": "1751"
+     "what": "Born 14 September"
     },
     {
+     "year": "1770",
      "place": "Haverhill, Massachusetts",
-     "what": "Married Thomas Cogswell and lived here",
-     "year": "1770"
+     "what": "Married Thomas Cogswell, 26 February"
     },
     {
+     "year": "about 1775",
      "place": "Gilmanton, New Hampshire",
-     "what": "Moved to her father’s home during the war; the family later settled nearby",
-     "year": "about 1775"
+     "what": "Moved to her father’s home during the war; the family later settled nearby"
+    },
+    {
+     "year": "1839",
+     "what": "Died 16 October"
     }
    ],
    "sources": [
@@ -2740,28 +3008,28 @@
    "bio": "Born 19 January 1707 in Chebacco parish, Ipswich, he was about three when his father died. He went to work in a store in Haverhill as a boy and became a leading merchant there, joining the church in 1746. A 1742 bill of sale printed in the family history shows that he sold an enslaved boy named Cesar. In 1766 he retired to a farm in Atkinson, New Hampshire, where he gave land for the first meeting house. He lent large sums to supply soldiers in the Revolution, eight of his sons served in the army, and he died on 23 March 1783.",
    "journey": [
     {
+     "year": "1707",
      "place": "Chebacco (now Essex), Massachusetts",
-     "what": "Born",
-     "year": "1707"
+     "what": "Born 19 January"
     },
     {
      "place": "Haverhill, Massachusetts",
-     "what": "Went to work in a store as a boy, later a merchant"
+     "what": "Went to work in a store as a boy; later a leading merchant"
     },
     {
+     "year": "1740",
      "place": "Haverhill, Massachusetts",
-     "what": "Married Judith Badger (31 January)",
-     "year": "1740"
+     "what": "Married Judith Badger, 31 January"
     },
     {
+     "year": "1766",
      "place": "Atkinson, New Hampshire",
-     "what": "Retired to a farm",
-     "year": "1766"
+     "what": "Retired to a farm"
     },
     {
+     "year": "1783",
      "place": "Atkinson, New Hampshire",
-     "what": "Died",
-     "year": "1783"
+     "what": "Died 23 March"
     }
    ],
    "sources": [
@@ -2784,19 +3052,23 @@
    "bio": "Born 3 February 1724 in Haverhill, Massachusetts, the only surviving daughter of the merchant Joseph Badger. She married Nathaniel Cogswell (the family history says she was sixteen) and joined the church in 1744. The history describes her as a woman of commanding figure and cultured manners, with a fair complexion, brown hair and blue eyes. She had many children, moved with her husband to Atkinson, New Hampshire, and died on 7 May 1810.",
    "journey": [
     {
+     "year": "1724",
      "place": "Haverhill, Massachusetts",
-     "what": "Born",
-     "year": "1724"
+     "what": "Born 3 February"
     },
     {
+     "year": "1740",
      "place": "Haverhill, Massachusetts",
-     "what": "Married Nathaniel Cogswell",
-     "year": "1740"
+     "what": "Married Nathaniel Cogswell"
     },
     {
+     "year": "1766",
      "place": "Atkinson, New Hampshire",
-     "what": "Moved here",
-     "year": "1766"
+     "what": "Moved to Atkinson"
+    },
+    {
+     "year": "1810",
+     "what": "Died 7 May"
     }
    ],
    "sources": [
@@ -2822,7 +3094,7 @@
    "journey": [
     {
      "place": "Chebacco (now Essex), Massachusetts",
-     "what": "Born; later lived here with his wife",
+     "what": "Born 12 May",
      "year": "1665"
     },
     {
@@ -2857,8 +3129,12 @@
     },
     {
      "place": "Boxford, Massachusetts",
-     "what": "Married Lt. Thomas Perley and lived here",
+     "what": "Married Lt. Thomas Perley",
      "year": "1713"
+    },
+    {
+     "year": "1742",
+     "what": "Died"
     }
    ],
    "sources": [
@@ -2887,29 +3163,29 @@
    "bio": "Born in 1619 in Westbury Leigh, England, he came to New England with his parents at about sixteen and settled on the home farm at Chebacco. He led the effort to form Chebacco as its own parish with its own minister, and gave the land for its first meeting house. He was often chosen selectman and moderator of parish meetings. He married Susanna Hawkes in 1649 and died on 15 December 1700; a town meeting was adjourned so people could attend his funeral.",
    "journey": [
     {
+     "year": "1619",
      "place": "Westbury Leigh, England",
-     "what": "Born; baptised March",
-     "year": "1619"
+     "what": "Born"
     },
     {
+     "year": "1635",
      "place": "Pemaquid, Maine",
-     "what": "Shipwrecked on arrival",
-     "year": "1635"
+     "what": "Shipwrecked on arrival"
     },
     {
-     "place": "Ipswich (Chebacco), Massachusetts",
-     "what": "Settled with his family",
-     "year": "1635"
+     "year": "1635",
+     "place": "Chebacco (now Essex), Massachusetts",
+     "what": "Settled on the family farm"
     },
     {
-     "place": "Chebacco, Massachusetts",
-     "what": "Meeting house raised on land he gave",
-     "year": "1679"
+     "year": "1649",
+     "place": "Chebacco (now Essex), Massachusetts",
+     "what": "Married Susanna Hawkes; often a selectman"
     },
     {
-     "place": "Chebacco, Massachusetts",
-     "what": "Died",
-     "year": "1700"
+     "year": "1700",
+     "place": "Chebacco (now Essex), Massachusetts",
+     "what": "Died 15 December"
     }
    ],
    "sources": [
@@ -2938,7 +3214,7 @@
     },
     {
      "place": "Chebacco (now Essex), Massachusetts",
-     "what": "Married William Cogswell and lived here",
+     "what": "Married William Cogswell",
      "year": "1649"
     }
    ],
@@ -3096,6 +3372,7 @@
   {
    "id": "alice-cogswell",
    "name": "Alice Cogswell",
+   "maiden": "unknown",
    "sex": "f",
    "place": "Westbury Leigh, Wiltshire, England",
    "link": "record",
@@ -3132,39 +3409,39 @@
    "bio": "James Breck was born in Boston on 8 May 1780 and grew up on his father’s farm at Claremont, New Hampshire, with only the common school’s winter schooling. He was a merchant at Croydon from 1804 and at Newport from 1816, served as selectman and state representative from both towns, and was a trustee of Newport Academy. In Newport he built a brick store, co-built the Eagle Hotel with Josiah Forsaith and served on the committee that built the South Church. He married Martha Burr in 1811, moved to Rochester, New York, in 1840, and died there on 15 October 1871.",
    "journey": [
     {
+     "year": "1780",
      "place": "Boston, Massachusetts",
-     "what": "Born 8 May",
-     "year": "1780"
+     "what": "Born 8 May"
     },
     {
+     "year": "1792",
      "place": "Claremont, New Hampshire",
-     "what": "Family moved to a small farm (his own letter and Waite’s town history give 1792; the genealogy entry says 1794)",
-     "year": "1792"
+     "what": "Moved to a farm with his family; the common school"
     },
     {
+     "year": "1804",
      "place": "Croydon, New Hampshire",
-     "what": "Went into trade; later a selectman and representative",
-     "year": "1804"
+     "what": "Merchant, selectman and state representative"
     },
     {
+     "year": "1811",
      "place": "Croydon, New Hampshire",
-     "what": "Married Martha Burr (7 November)",
-     "year": "1811"
+     "what": "Married Martha Burr, 7 November"
     },
     {
+     "year": "1816",
      "place": "Newport, New Hampshire",
-     "what": "Moved here; merchant, selectman, representative (1822, 1836)",
-     "year": "1816"
+     "what": "Merchant, selectman and state representative"
     },
     {
+     "year": "1840",
      "place": "Rochester, New York",
-     "what": "Moved here; lived in comparative retirement for his last twenty years",
-     "year": "1840"
+     "what": "Moved to Rochester"
     },
     {
+     "year": "1871",
      "place": "Rochester, New York",
-     "what": "Died 15 October, aged 91",
-     "year": "1871"
+     "what": "Died 15 October, aged 91"
     }
    ],
    "sources": [
@@ -3210,12 +3487,12 @@
     },
     {
      "place": "Newport, New Hampshire",
-     "what": "Moved here with James",
+     "what": "Moved to Newport with James",
      "year": "1816"
     },
     {
      "place": "Rochester, New York",
-     "what": "Moved here",
+     "what": "Moved to Rochester",
      "year": "1840"
     },
     {
@@ -3249,19 +3526,24 @@
    "bio": "William Breck was born in Boston on 11 May 1745 and married Margaret Thomas on 11 July 1771. He was in the hardware business but, like many others, was much reduced in means during the Revolutionary years. In 1792 he settled on a small farm at Claremont, New Hampshire, where he held a number of town offices. He died there on 22 November 1819.",
    "journey": [
     {
+     "year": "1745",
      "place": "Boston, Massachusetts",
-     "what": "Born 11 May",
-     "year": "1745"
+     "what": "Born 11 May; later in the hardware business"
     },
     {
-     "place": "West Claremont, New Hampshire",
-     "what": "Bought and settled on a farm with Connecticut River meadow (the genealogy entry says 1794)",
-     "year": "1792"
+     "year": "1771",
+     "place": "Boston, Massachusetts",
+     "what": "Married Margaret Thomas, 11 July"
     },
     {
+     "year": "1792",
      "place": "Claremont, New Hampshire",
-     "what": "Died 22 November, aged 74",
-     "year": "1819"
+     "what": "Settled on a farm"
+    },
+    {
+     "year": "1819",
+     "place": "Claremont, New Hampshire",
+     "what": "Died 22 November"
     }
    ],
    "sources": [
@@ -3285,14 +3567,19 @@
    "bio": "Margaret Thomas was the daughter of Dr. William Thomas of Plymouth, Massachusetts. She married William Breck in 1771 and the family moved from Boston to a farm at Claremont, New Hampshire. The genealogy lists thirteen children, several of whom died in infancy. She died on 4 February 1820, a few months after her husband.",
    "journey": [
     {
-     "place": "Claremont, New Hampshire",
-     "what": "Moved to the farm (the genealogy entry says 1794)",
-     "year": "1792"
+     "year": "1771",
+     "place": "Boston, Massachusetts",
+     "what": "Married William Breck, 11 July; had thirteen children"
     },
     {
+     "year": "1792",
      "place": "Claremont, New Hampshire",
-     "what": "Died 4 February (place not stated; presumed at the farm)",
-     "year": "1820"
+     "what": "Moved to a farm"
+    },
+    {
+     "year": "1820",
+     "place": "Claremont, New Hampshire",
+     "what": "Died 4 February"
     }
    ],
    "sources": [
@@ -3317,24 +3604,24 @@
    "bio": "John Breck was born on 31 August 1705 and married Margaret Thomas, his stepfather’s daughter, on 18 January 1727. He was a Boston merchant with extensive business, largely in the Newfoundland fishery, and had a warehouse at Clark’s wharf in the North End. In 1758 he was in partnership with his brother Robert, and his mansion house was in Ship Street. He died in 1761, leaving an estate of over 2,767 pounds.",
    "journey": [
     {
+     "year": "1705",
      "place": "Boston, Massachusetts",
-     "what": "Born 31 August (the genealogy’s appendix says Boston was the birthplace of James Breck’s grandfather)",
-     "year": "1705"
+     "what": "Born 31 August"
     },
     {
+     "year": "1727",
      "place": "Boston, Massachusetts",
-     "what": "Married Margaret Thomas (place of the marriage itself not stated)",
-     "year": "1727"
+     "what": "Married Margaret Thomas, 18 January"
     },
     {
-     "place": "North End, Boston, Massachusetts",
-     "what": "Warehouse at Clark’s wharf (1734 to 1747)",
-     "year": "1734"
+     "year": "1734",
+     "place": "Boston, Massachusetts",
+     "what": "Merchant in the Newfoundland fishery, with a warehouse at Clark’s wharf"
     },
     {
+     "year": "1761",
      "place": "Boston, Massachusetts",
-     "what": "Died (place inferred from his residence)",
-     "year": "1761"
+     "what": "Died"
     }
    ],
    "sources": [
@@ -3356,14 +3643,19 @@
    "bio": "John Breck was born on 22 December 1680, the son of Capt. John and Susanna Breck of Dorchester. He lived in Boston near the old North Church and was a cooper and merchant. He married Ann Patteshall on 21 October 1703. He died on 16 February 1713.",
    "journey": [
     {
-     "place": "Boston, Massachusetts",
-     "what": "Married Ann Patteshall; lived near the old North Church; cooper and merchant",
-     "year": "1703"
+     "year": "1680",
+     "place": "Dorchester, Massachusetts",
+     "what": "Born 22 December"
     },
     {
+     "year": "1703",
      "place": "Boston, Massachusetts",
-     "what": "Died 16 February (place inferred from his residence)",
-     "year": "1713"
+     "what": "Married Ann Patteshall, 21 October; cooper and merchant"
+    },
+    {
+     "year": "1713",
+     "place": "Boston, Massachusetts",
+     "what": "Died 16 February"
     }
    ],
    "sources": [
@@ -3383,9 +3675,14 @@
    "bio": "Ann Patteshall was the daughter of Richard and Martha Patteshall. She married John Breck of Boston on 21 October 1703. After his death she married William Thomas on 21 October 1717, as his second wife, and had two more children, William and Ann.",
    "journey": [
     {
+     "year": "1703",
      "place": "Boston, Massachusetts",
-     "what": "Married John Breck and lived near the old North Church",
-     "year": "1703"
+     "what": "Married John Breck, 21 October"
+    },
+    {
+     "year": "1717",
+     "place": "Boston, Massachusetts",
+     "what": "Married William Thomas, 21 October"
     }
    ],
    "sources": [
@@ -3408,24 +3705,23 @@
    "bio": "Capt. John Breck was born in 1651, the son of Edward Breck and his second wife Isabel. He was a tanner in the Squantum part of Dorchester, engaged in various kinds of business, and held the rank of captain. He was on a town committee to lay out school land in 1683 and was a Dorchester selectman in 1685, 1686 and 1688. He died on 17 February 1691 (his gravestone reads 1690, in the old-style calendar), and the stone stands in the North Burying Place at Upham’s Corner.",
    "journey": [
     {
+     "year": "1651",
      "place": "Dorchester, Massachusetts",
-     "what": "Born",
-     "year": "1651"
+     "what": "Born"
     },
     {
      "place": "Dorchester, Massachusetts",
-     "what": "Town committee for school land; selectman 1685, 1686, 1688",
-     "year": "1683"
+     "what": "Tanner"
     },
     {
+     "year": "1685",
      "place": "Dorchester, Massachusetts",
-     "what": "Died 17 February",
-     "year": "1691"
+     "what": "Selectman, also in 1686 and 1688"
     },
     {
-     "place": "North Burying Place, Upham’s Corner, Dorchester, Massachusetts",
-     "what": "Gravestone stands here beside that of his son, Ensign Edward",
-     "year": "1691"
+     "year": "1691",
+     "place": "Dorchester, Massachusetts",
+     "what": "Died 17 February"
     }
    ],
    "sources": [
@@ -3451,34 +3747,34 @@
    "bio": "Edward Breck was born in Lancashire, probably about 1595, and came to Dorchester, Massachusetts, in 1635, probably with the Rev. Richard Mather. A yeoman, he joined the church in 1636, was a selectman in several years from 1642 to 1656, and built one of the town’s early mills. In the 1650s he was one of the first managers of the new town of Lancaster, Massachusetts, but soon returned to Dorchester. His first wife died about 1645, he married Isabel Rigby in 1647, and he died on 2 November 1662.",
    "journey": [
     {
+     "year": "about 1595",
      "place": "Lancashire, England",
-     "what": "Born (probably)",
-     "year": "about 1595"
+     "what": "Born (probably)"
     },
     {
+     "year": "1635",
      "place": "Dorchester, Massachusetts",
-     "what": "Arrived from England, probably on the ship James; lived on what became Adams Street",
-     "year": "1635"
+     "what": "Came from England"
     },
     {
+     "year": "1642",
      "place": "Dorchester, Massachusetts",
-     "what": "Selectman",
-     "year": "1642"
+     "what": "Selectman, off and on until 1656; built a mill about 1645"
     },
     {
+     "year": "1647",
      "place": "Dorchester, Massachusetts",
-     "what": "Given Smelt Brook Creek on condition he set up a mill there; built what became the tide mill",
-     "year": "1645"
+     "what": "Married Isabel Rigby"
     },
     {
+     "year": "1653",
      "place": "Lancaster, Massachusetts",
-     "what": "Petitioner and prudential manager of the new town; stayed only a short time",
-     "year": "1653"
+     "what": "Helped to manage the new town; stayed only a short time"
     },
     {
+     "year": "1662",
      "place": "Dorchester, Massachusetts",
-     "what": "Died 2 November; no gravestone found",
-     "year": "1662"
+     "what": "Died 2 November"
     }
    ],
    "sources": [
@@ -3503,13 +3799,18 @@
    "bio": "Morgan J. O’Brien’s father was a merchant who had come from southern Ireland about 30 years before his son was born in New York in 1852.",
    "journey": [
     {
+     "year": "1820",
      "place": "Southern Ireland",
-     "what": "Came from here"
+     "what": "Born"
     },
     {
+     "year": "by 1852",
      "place": "New York City, New York",
-     "what": "Son Morgan born here; the father is described as a merchant",
-     "year": "1852"
+     "what": "Merchant; son Morgan born"
+    },
+    {
+     "year": "1871",
+     "what": "Died"
     }
    ],
    "sources": [
@@ -3538,29 +3839,34 @@
    "bio": "Thomas Crimmins was born in the city of Limerick in 1812 and was bred to the gardener’s trade. He came to New York in 1837 and became head gardener at Mount Vernon, the East River country estate of Thomas Addis Emmet Jr., where the flowers and produce he raised won prizes. In 1849 he became a contractor on public and private works, building streets and other projects in the growing city and investing in lots. His son John D. Crimmins became his partner in the firm, and Thomas retired about 1872, when another son, Thomas E. Crimmins, took his place.",
    "journey": [
     {
+     "year": "1812",
      "place": "Limerick, Ireland",
-     "what": "Born",
-     "year": "1812"
+     "what": "Born"
     },
     {
+     "year": "1837",
      "place": "New York City, New York",
-     "what": "Arrived; became gardener in charge of Thomas Addis Emmet Jr.’s estate, Mount Vernon, on the East River",
-     "year": "1837"
+     "what": "Head gardener at Mount Vernon, an East River estate"
     },
     {
+     "year": "about 1837",
+     "place": "New York City, New York",
+     "what": "Married Johanna O’Keeffe"
+    },
+    {
+     "year": "by 1844",
      "place": "Near 59th Street and Second Avenue, Manhattan",
-     "what": "Lived in a house he built on the old Boston Post Road",
-     "year": "by 1844"
+     "what": "Lived in a house he built"
     },
     {
+     "year": "1849",
      "place": "New York City, New York",
-     "what": "Became a contractor",
-     "year": "1849"
+     "what": "Became a building contractor"
     },
     {
+     "year": "about 1872",
      "place": "New York City, New York",
-     "what": "Retired from the firm",
-     "year": "about 1872"
+     "what": "Retired"
     }
    ],
    "sources": [
@@ -3583,14 +3889,14 @@
    "bio": "Johanna O’Keeffe married Thomas Crimmins soon after he came to New York from Ireland in 1837. Their son John D. Crimmins was born in 1844 at the family’s house near what is now 59th Street and Second Avenue.",
    "journey": [
     {
-     "place": "New York",
-     "what": "Married Thomas Crimmins",
-     "year": "1837 or soon after"
+     "year": "about 1837",
+     "place": "New York City, New York",
+     "what": "Married Thomas Crimmins"
     },
     {
+     "year": "1844",
      "place": "Near 59th Street and Second Avenue, Manhattan",
-     "what": "Son John D. born at the family house here",
-     "year": "1844"
+     "what": "Son John born at the family’s house"
     }
    ],
    "sources": [
@@ -3617,16 +3923,29 @@
     {
      "year": "1872",
      "place": "Paris, Tennessee",
-     "what": "Born; later built a cottage on Dunlap Street"
+     "what": "Born"
+    },
+    {
+     "place": "Paris, Tennessee",
+     "what": "Conductor on the L&N railroad"
+    },
+    {
+     "place": "Paris, Tennessee",
+     "what": "Married May Irion; built a cottage next door to her parents"
     },
     {
      "place": "Bowling Green, Kentucky",
-     "what": "Lived here a while, and in Erwin, Tennessee"
+     "what": "Lived in Bowling Green, and in Erwin, Tennessee"
     },
     {
      "year": "about 1912",
      "place": "Memphis, Tennessee",
-     "what": "Moved to 1930 Peabody Avenue"
+     "what": "Moved to Memphis; partner in a jewelry store"
+    },
+    {
+     "year": "1926",
+     "place": "Memphis, Tennessee",
+     "what": "President of the Linden Motor Company"
     },
     {
      "year": "1943",
@@ -3659,19 +3978,27 @@
    "bio": "May Irion was a daughter of Dr. John T. Irion of Paris, Tennessee, and married Percy A. Aden, a railroad conductor. Their first child, Marguerite, was born at her parents’ house in 1897, and the couple built a cottage next door. Marguerite remembered her mother curling her waist-length hair, lock by lock, around a cedar stick. The family moved to Memphis about 1912. May died in 1957 at her daughter’s home on Avalon Street.",
    "journey": [
     {
+     "year": "1874",
+     "what": "Born"
+    },
+    {
+     "place": "Paris, Tennessee",
+     "what": "Married Percy Aden"
+    },
+    {
      "year": "1897",
      "place": "Paris, Tennessee",
-     "what": "Daughter Marguerite born at her parents’ house"
+     "what": "Daughter Marguerite born at her parents’ house; raised four children"
     },
     {
      "year": "about 1912",
      "place": "Memphis, Tennessee",
-     "what": "Moved to 1930 Peabody Avenue"
+     "what": "Moved to Memphis"
     },
     {
      "year": "1957",
      "place": "Memphis, Tennessee",
-     "what": "Died at her daughter’s home on Avalon Street"
+     "what": "Died at her daughter’s home"
     }
    ],
    "tagline": "Memphis, Tennessee",
@@ -3717,39 +4044,32 @@
    "bio": "Dr. John Thomas Irion (1837-1908) was a physician of Paris, Tennessee. In the Confederate army he served in the Fifth Tennessee Infantry: a lieutenant who was detailed to act as surgeon after Shiloh, then captain, wounded and captured at Perryville, resigning in 1863 and becoming inspector of Cheatham’s Division hospitals. His obituary in the Journal of the American Medical Association credits him with a University of Nashville medical degree in 1872, fifteen years as editor of the Paris Post-Intelligencer and four years as postmaster of Paris. He was Grand Master of Tennessee Freemasons in the early 1880s. He died at home in Paris on August 9, 1908, after several years of lung disease. His granddaughter Marguerite Aden was born at his house at Dunlap and Thompson streets in 1897; she remembered him as a doctor, editor, minister, Mason, soldier and postmaster, and wrote that her grandparents “were wonderful to us.”",
    "journey": [
     {
+     "year": "1837",
+     "what": "Born"
+    },
+    {
+     "year": "1861",
      "place": "Henry County, Tennessee",
-     "what": "Second lieutenant in Company G, Fifth Tennessee Infantry, C.S.A.; later its captain",
-     "year": "1861"
+     "what": "Officer in the Fifth Tennessee Infantry, Confederate army"
     },
     {
+     "year": "1862",
      "place": "Perryville, Kentucky",
-     "what": "Wounded and captured while captain",
-     "year": "1862"
+     "what": "Wounded and captured"
     },
     {
+     "year": "1872",
      "place": "Nashville, Tennessee",
-     "what": "Medical degree, University of Nashville",
-     "year": "1872"
+     "what": "Medical degree, University of Nashville"
     },
     {
      "place": "Paris, Tennessee",
-     "what": "Advertised as proprietor of the West Tennessee Nurseries",
-     "year": "1874"
+     "what": "Physician; editor of the Paris Post-Intelligencer for fifteen years; postmaster for four"
     },
     {
-     "place": "Nashville, Tennessee",
-     "what": "Grand Master of Tennessee Masons at the annual Grand Lodge meeting",
-     "year": "1882"
-    },
-    {
+     "year": "1908",
      "place": "Paris, Tennessee",
-     "what": "Signed a letter as editor of the Paris Post-Intelligencer",
-     "year": "1901"
-    },
-    {
-     "place": "Paris, Tennessee",
-     "what": "Died at home, August 9, aged 71",
-     "year": "1908"
+     "what": "Died at home, 9 August"
     }
    ],
    "sources": [
@@ -3808,8 +4128,12 @@
    "journey": [
     {
      "place": "Paris, Tennessee",
-     "what": "Son John Witt Irion born",
-     "year": "1870"
+     "what": "Married Dr. John Thomas Irion"
+    },
+    {
+     "year": "1870",
+     "place": "Paris, Tennessee",
+     "what": "Son John Witt born"
     }
    ],
    "sources": [
@@ -3848,14 +4172,18 @@
    "bio": "James Johnston married Margaret Craig in Orange County on 4 March 1788. A compiled family page calls him a son of George Johnston and Catherine McNeil and lists seven children born at New Hope: Elleanor, Mary, George, Catherine, Isabel, David and Margaret. A James Johnston, brother of Eleanor King and son of George Johnston Sr. of the Hawfields, swore he was present at her 1778 wedding; this is probably the same man, but no source seen says so.",
    "journey": [
     {
-     "place": "Orange County, North Carolina",
-     "what": "Married Margaret Craig on 4 March",
-     "year": "1788"
+     "year": "1765",
+     "what": "Born"
     },
     {
+     "year": "1788",
+     "place": "Orange County, North Carolina",
+     "what": "Married Margaret Craig, 4 March"
+    },
+    {
+     "year": "1789–1802",
      "place": "New Hope, North Carolina",
-     "what": "Children born here (compiled page)",
-     "year": "1789–1802"
+     "what": "Seven children born (from a compiled family page)"
     }
    ],
    "sources": [
@@ -3885,19 +4213,24 @@
    "bio": "Margaret Elizabeth Craig was born in Orange County on 15 August 1769, according to a compiled family page. She married James Johnston in 1788, and the page lists seven children. It says she died in 1816 at New Hope.",
    "journey": [
     {
+     "year": "1769",
      "place": "Orange County, North Carolina",
-     "what": "Born (compiled page)",
-     "year": "1769"
+     "what": "Born 15 August (from a compiled family page)"
     },
     {
+     "year": "1788",
      "place": "Orange County, North Carolina",
-     "what": "Married James Johnston",
-     "year": "1788"
+     "what": "Married James Johnston, 4 March"
     },
     {
+     "year": "1789–1802",
      "place": "New Hope, North Carolina",
-     "what": "Died (compiled page only)",
-     "year": "1816"
+     "what": "Seven children born"
+    },
+    {
+     "year": "1816",
+     "place": "New Hope, North Carolina",
+     "what": "Died"
     }
    ],
    "sources": [
@@ -3920,18 +4253,18 @@
    "bio": "David Craig was a son of William Craige, a Scotch-Irish settler who came from Pennsylvania to the Hawfields and then, about 1750, to New Hope Creek. David settled his own place on the north bank of the creek. He died on 2 November 1785, and the church historian D. I. Craig read a stone marked “D. C - N. 2 - 1785” in the old New Hope graveyard as his.",
    "journey": [
     {
+     "year": "1731",
      "place": "Scotland",
-     "what": "Born in November (compiled page only; the church history indicates the family came from Ireland)",
-     "year": "1731"
+     "what": "Born (from a compiled family page; the church history says the family came from Ireland)"
     },
     {
      "place": "New Hope Creek, Orange County, North Carolina",
-     "what": "Settled what was later called the Currie place"
+     "what": "Settled on the creek"
     },
     {
+     "year": "1785",
      "place": "New Hope, North Carolina",
-     "what": "Died 2 November; probably buried in the old New Hope graveyard",
-     "year": "1785"
+     "what": "Died 2 November"
     }
    ],
    "sources": [
@@ -3987,7 +4320,7 @@
    "journey": [
     {
      "place": "Hawfields, North Carolina",
-     "what": "Living here; daughter Eleanor married at his house",
+     "what": "Daughter Eleanor married at his house",
      "year": "1778"
     },
     {
@@ -4060,9 +4393,21 @@
    "bio": "Gerald Anthony “G. A.” Eidell married Margaret Mary “Mamie” Wessel in 1914. In 1915 the couple acquired part of the old Judge Edward East home in Donelson from her brother John F. Wessel, and the house became known as Wesdel, from Wessel and Eidell.",
    "journey": [
     {
+     "year": "1881",
+     "what": "Born"
+    },
+    {
+     "year": "1914",
+     "what": "Married Mamie Wessel"
+    },
+    {
+     "year": "1915",
      "place": "Donelson, Tennessee",
-     "what": "Made their home at Wesdel, the former East home",
-     "year": "1915"
+     "what": "Home at Wesdel, an old house named from Wessel and Eidell"
+    },
+    {
+     "year": "1950",
+     "what": "Died"
     }
    ],
    "sources": [
@@ -4088,9 +4433,21 @@
    "bio": "Margaret Mary “Mamie” Wessel was the sister of John Frederick Wessel. She married G. A. Eidell in 1914, and in 1915 they made their home at Wesdel in Donelson.",
    "journey": [
     {
+     "year": "1873",
+     "what": "Born"
+    },
+    {
+     "year": "1914",
+     "what": "Married G. A. Eidell"
+    },
+    {
+     "year": "1915",
      "place": "Donelson, Tennessee",
-     "what": "Made her home at Wesdel",
-     "year": "1915"
+     "what": "Home at Wesdel, an old house named from Wessel and Eidell"
+    },
+    {
+     "year": "1965",
+     "what": "Died"
     }
    ],
    "sources": [
@@ -4122,6 +4479,21 @@
    "sex": "f",
    "years": "about 1709–1765",
    "place": "Boston, Massachusetts",
+   "journey": [
+    {
+     "year": "about 1709",
+     "what": "Born"
+    },
+    {
+     "year": "1727",
+     "place": "Boston, Massachusetts",
+     "what": "Married John Breck, 18 January"
+    },
+    {
+     "year": "1765",
+     "what": "Died, aged 56"
+    }
+   ],
    "link": "record",
    "bio": "Margaret Thomas was the daughter of William Thomas. She married John Breck, a Boston merchant and her stepmother’s son, on 18 January 1727, and died in 1765, aged 56. Her son William later married another Margaret Thomas, the daughter of Dr. William Thomas of Plymouth.",
    "sources": [
@@ -4135,9 +4507,25 @@
   {
    "id": "susanna-breck",
    "name": "Susanna Breck",
+   "maiden": "unknown",
    "sex": "f",
    "years": "1648–1711",
    "place": "Dorchester, Massachusetts",
+   "journey": [
+    {
+     "year": "1648",
+     "what": "Born"
+    },
+    {
+     "year": "1680",
+     "place": "Dorchester, Massachusetts",
+     "what": "Son John born"
+    },
+    {
+     "year": "1711",
+     "what": "Died 8 February"
+    }
+   ],
    "link": "record",
    "bio": "Susanna was the wife of Capt. John Breck of Dorchester and the mother of John Breck, born in 1680. She died on 8 February 1711. The Breck genealogy does not give her maiden name.",
    "sources": [
@@ -4154,6 +4542,26 @@
    "sex": "f",
    "years": "about 1610–1673",
    "place": "Dorchester, Massachusetts",
+   "journey": [
+    {
+     "year": "about 1610",
+     "what": "Born"
+    },
+    {
+     "year": "1647",
+     "place": "Dorchester, Massachusetts",
+     "what": "Married Edward Breck"
+    },
+    {
+     "year": "1651",
+     "place": "Dorchester, Massachusetts",
+     "what": "Son John born"
+    },
+    {
+     "year": "1673",
+     "what": "Died 21 June"
+    }
+   ],
    "link": "record",
    "bio": "Isabel was the widow of John Rigby when she married Edward Breck in 1647, as his second wife. Their son John was born in 1651. She died on 21 June 1673.",
    "sources": [
@@ -4167,6 +4575,7 @@
   {
    "id": "mariia",
    "name": "Mariia Johnston",
+   "maiden": "Sliusarenko",
    "sex": "f",
    "years": "born 1994",
    "living": true,
@@ -4194,7 +4603,7 @@
     {
      "year": "1994",
      "place": "Kaniv, Ukraine",
-     "what": "Born here"
+     "what": "Born 2 October"
     },
     {
      "place": "Bulgaria",
@@ -4263,11 +4672,35 @@
    "living": true,
    "placedAt": 1952,
    "bio": "George Sim Johnston III, the eldest of the four brothers. His father was away in the service when he was born and first saw him at nine months. He studied English literature at Harvard and was an investment banker at Salomon Brothers in the 1970s and early 1980s.\n\nSince then he has been a writer, with pieces in The Wall Street Journal, Harper’s and Commentary, and a book, Did Darwin Get It Right? He and Lisa raised their four children in New York.",
+   "journey": [
+    {
+     "place": "New York, New York",
+     "what": "Grew up, the eldest of four brothers"
+    },
+    {
+     "place": "Cambridge, Massachusetts",
+     "what": "Harvard, English literature"
+    },
+    {
+     "year": "1970s",
+     "place": "New York, New York",
+     "what": "Investment banker at Salomon Brothers, until the early 1980s"
+    },
+    {
+     "year": "1979",
+     "what": "Married Lisa, 8 December"
+    },
+    {
+     "place": "New York, New York",
+     "what": "Home; a writer since the 1980s, and raised four children"
+    }
+   ],
    "relatives": [
     {
      "label": "Wife",
      "name": "Lisa Johnston",
-     "note": "Married 8 December 1979"
+     "note": "Married 8 December 1979",
+     "id": "lisa-johnston"
     }
    ],
    "children": [
@@ -4289,7 +4722,43 @@
      "url": "https://catholiceducation.org/en/author/george-sim-johnston"
     }
    ],
-   "tagline": "Writer, New York City"
+   "tagline": "Writer, New York City",
+   "partner": "lisa-johnston"
+  },
+  {
+   "id": "lisa-johnston",
+   "name": "Lisa Johnston",
+   "sex": "f",
+   "living": true,
+   "tagline": "New York City",
+   "bio": "She and Sim were married on 8 December 1979 and raised Andrew, Brendan, Peter and Christina in New York City. The two of them have spoken to couples preparing to marry in the Catholic Church, which Sim has written about.",
+   "relatives": [
+    {
+     "label": "Husband",
+     "name": "Sim Johnston",
+     "id": "sim-johnston",
+     "note": "Married 8 December 1979"
+    }
+   ],
+   "journey": [
+    {
+     "year": "1979",
+     "what": "Married Sim Johnston, 8 December"
+    },
+    {
+     "place": "New York, New York",
+     "what": "Home; raised four children"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Johnston family contact lists, 2007–2014 (Dad’s emails)"
+    },
+    {
+     "label": "George Sim Johnston’s articles, Crisis Magazine",
+     "url": "https://crisismagazine.com/author/johnston"
+    }
+   ]
   },
   {
    "id": "scott-johnston",
@@ -4302,7 +4771,8 @@
     {
      "label": "Wife",
      "name": "Kelley Johnston",
-     "note": "Née Lewis. Married 30 July 1994"
+     "note": "Née Lewis. Married 30 July 1994",
+     "id": "kelley-johnston"
     }
    ],
    "children": [
@@ -4342,12 +4812,16 @@
    "journey": [
     {
      "place": "New York, New York",
-     "what": "Grew up"
+     "what": "Grew up, the third of four brothers"
     },
     {
      "year": "1982",
      "place": "New Haven, Connecticut",
-     "what": "Graduated from Yale"
+     "what": "Graduated from Yale; later taught there"
+    },
+    {
+     "place": "New York, New York",
+     "what": "Salomon Brothers"
     },
     {
      "place": "Hong Kong",
@@ -4359,7 +4833,11 @@
     },
     {
      "place": "Bedford, New York",
-     "what": "Raised his family"
+     "what": "Raised three children"
+    },
+    {
+     "year": "2019",
+     "what": "First novel, Campusland"
     },
     {
      "place": "Charlottesville, Virginia",
@@ -4382,6 +4860,77 @@
      "credit": "Posted by the family, June 2025",
      "unconfirmed": "The order is worked out from the occasion and ages, not from a caption."
     }
+   ],
+   "partner": "kelley-johnston"
+  },
+  {
+   "id": "kelley-johnston",
+   "name": "Kelley Johnston",
+   "maiden": "Lewis",
+   "sex": "f",
+   "living": true,
+   "tagline": "Charlottesville, Virginia",
+   "bio": "She comes from McLean, Virginia, and went to the University of Virginia. She and Scott were married on 30 July 1994 and raised Tucker, Caroline and Brady in Bedford, New York. They now live in Charlottesville, back in her university town, where she keeps bees.",
+   "relatives": [
+    {
+     "label": "Husband",
+     "name": "Scott Johnston",
+     "id": "scott-johnston",
+     "note": "Married 30 July 1994"
+    }
+   ],
+   "journey": [
+    {
+     "place": "McLean, Virginia",
+     "what": "Hometown"
+    },
+    {
+     "place": "Charlottesville, Virginia",
+     "what": "University of Virginia"
+    },
+    {
+     "year": "1994",
+     "what": "Married Scott Johnston, 30 July"
+    },
+    {
+     "place": "Bedford, New York",
+     "what": "Raised three children"
+    },
+    {
+     "place": "Charlottesville, Virginia",
+     "what": "Home"
+    }
+   ],
+   "photos": [
+    {
+     "src": "photos/scott-kelley-1994.jpg",
+     "date": "30 July 1994",
+     "caption": "With Scott, leaving their wedding reception",
+     "credit": "Posted by the family on their 29th anniversary, July 2023"
+    },
+    {
+     "src": "photos/scott-johnston-family-2025.jpg",
+     "date": "May 2025",
+     "caption": "At Brady’s graduation. From the left: Caroline, Brady, Tucker, Kelley and Scott",
+     "credit": "Posted by the family, June 2025",
+     "unconfirmed": "The order is worked out from the occasion and ages, not from a caption."
+    },
+    {
+     "src": "photos/kelley-johnston-2026.jpg",
+     "date": "February 2026",
+     "caption": "In the snow, her Facebook portrait",
+     "credit": "Posted by Kelley, February 2026",
+     "cover": true
+    }
+   ],
+   "sources": [
+    {
+     "label": "Kelley Lewis Johnston’s Facebook page",
+     "url": "https://www.facebook.com/kelley.l.johnston"
+    },
+    {
+     "label": "Johnston family contact lists, 2007–2014 (Dad’s emails)"
+    }
    ]
   },
   {
@@ -4394,7 +4943,8 @@
    "relatives": [
     {
      "label": "Wife",
-     "name": "Claire Johnston"
+     "name": "Claire Johnston",
+     "id": "claire-johnston"
     }
    ],
    "children": [
@@ -4427,9 +4977,10 @@
    "journey": [
     {
      "place": "New York, New York",
-     "what": "Grew up"
+     "what": "Grew up, the youngest of four brothers"
     },
     {
+     "year": "early 1980s",
      "place": "Concord, Massachusetts",
      "what": "Middlesex School"
     },
@@ -4448,8 +4999,64 @@
      "what": "Columbia Business School"
     },
     {
+     "what": "Married Claire"
+    },
+    {
+     "year": "from 2004",
+     "place": "New York, New York",
+     "what": "Investment manager at Silvercrest"
+    },
+    {
      "place": "Bedford, New York",
-     "what": "Raised his family"
+     "what": "Home; raised four children"
+    }
+   ],
+   "partner": "claire-johnston"
+  },
+  {
+   "id": "claire-johnston",
+   "name": "Claire Johnston",
+   "sex": "f",
+   "living": true,
+   "tagline": "Bedford, New York",
+   "bio": "She and Bart raised Anna, George, Elise and Burnham in Bedford, New York. She produced corporate trade shows, and in 2011 she and Lara McLanahan founded LOOC Art, an online gallery for lesser-known artists. The name plays on their initials, L and C.\n\nIn April 2020 it was her idea to have a birthday serenade for Cynthia, who was turning ninety. The firemen came with a cake, and Cynthia went down to the street to meet them.",
+   "relatives": [
+    {
+     "label": "Husband",
+     "name": "Bart Johnston",
+     "id": "bart-johnston"
+    }
+   ],
+   "journey": [
+    {
+     "what": "Produced corporate trade shows"
+    },
+    {
+     "what": "Married Bart Johnston"
+    },
+    {
+     "year": "2011",
+     "what": "Founded LOOC Art, an online gallery, with Lara McLanahan"
+    },
+    {
+     "place": "Bedford, New York",
+     "what": "Home; raised four children"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Johnston family contact lists, 2007–2014 (Dad’s emails)"
+    },
+    {
+     "label": "Family emails, April 2020"
+    },
+    {
+     "label": "Gallery profile: LOOC Art, The Woven Tale Press (2017)",
+     "url": "https://www.thewoventalepress.net/2017/03/03/gallery-profile-looc-art/"
+    },
+    {
+     "label": "The Art Scene, The East Hampton Star (June 2012)",
+     "url": "https://www.easthamptonstar.com/Arts/2012626/Art-Scene-062812"
     }
    ]
   },
@@ -4488,6 +5095,10 @@
    ],
    "journey": [
     {
+     "year": "1982",
+     "what": "Born"
+    },
+    {
      "place": "New York, New York",
      "what": "Grew up"
     },
@@ -4497,12 +5108,21 @@
      "what": "Columbia University"
     },
     {
+     "year": "to 2009",
+     "place": "New York, New York",
+     "what": "BlackRock"
+    },
+    {
      "year": "2010–2016",
      "what": "Army National Guard, airborne infantry"
     },
     {
+     "year": "2015",
+     "what": "Married Robin Faulkner in June"
+    },
+    {
      "place": "New York, New York",
-     "what": "Home"
+     "what": "Home; software engineer"
     }
    ],
    "photos": [
@@ -4538,6 +5158,10 @@
     {
      "place": "Killen, Alabama",
      "what": "Grew up"
+    },
+    {
+     "year": "2015",
+     "what": "Married Andrew Johnston in June"
     },
     {
      "year": "to 2017",
@@ -4617,6 +5241,10 @@
    ],
    "journey": [
     {
+     "year": "1984",
+     "what": "Born"
+    },
+    {
      "place": "New York, New York",
      "what": "Grew up"
     },
@@ -4627,7 +5255,10 @@
     {
      "year": "2008–2013",
      "place": "New York, New York",
-     "what": "Studied at the Grand Central Atelier"
+     "what": "Grand Central Atelier, where he later taught"
+    },
+    {
+     "what": "Married Katie Whipple"
     },
     {
      "place": "Southampton, New York",
@@ -4659,6 +5290,16 @@
    "id": "peter-johnston",
    "name": "Peter Johnston",
    "living": true,
+   "journey": [
+    {
+     "place": "New York, New York",
+     "what": "Grew up"
+    },
+    {
+     "year": "2015",
+     "what": "Married Mary Baunach in May"
+    }
+   ],
    "sources": [
     {
      "label": "Johnston family contact lists, 2007–2014 (Dad’s emails)"
@@ -4696,6 +5337,17 @@
    "name": "Christina Johnston",
    "sex": "f",
    "living": true,
+   "journey": [
+    {
+     "place": "New York, New York",
+     "what": "Grew up; the Brearley School"
+    },
+    {
+     "year": "by 2010",
+     "place": "New York, New York",
+     "what": "Columbia University"
+    }
+   ],
    "sources": [
     {
      "label": "Johnston family contact lists, 2007–2014 (Dad’s emails)"
@@ -4707,6 +5359,26 @@
    "id": "tucker-johnston",
    "name": "Tucker Johnston",
    "living": true,
+   "journey": [
+    {
+     "year": "about 1997",
+     "what": "Born"
+    },
+    {
+     "place": "Bedford, New York",
+     "what": "Grew up"
+    },
+    {
+     "year": "to 2019",
+     "place": "Hartford, Connecticut",
+     "what": "Trinity College"
+    },
+    {
+     "year": "from 2025",
+     "place": "New York, New York",
+     "what": "Home; works at the investment firm Belstar"
+    }
+   ],
    "sources": [
     {
      "label": "Johnston family contact lists, 2007–2014 (Dad’s emails)"
@@ -4789,6 +5461,10 @@
    "tagline": "Navy submarine officer",
    "journey": [
     {
+     "year": "1999",
+     "what": "Born"
+    },
+    {
      "place": "Bedford, New York",
      "what": "Grew up"
     },
@@ -4854,6 +5530,10 @@
    "unconfirmed": "The year is worked out from his school years.",
    "journey": [
     {
+     "year": "about 2003",
+     "what": "Born"
+    },
+    {
      "place": "Bedford, New York",
      "what": "Grew up"
     },
@@ -4878,6 +5558,17 @@
    "id": "george-hw-johnston",
    "name": "George H.W. Johnston",
    "living": true,
+   "journey": [
+    {
+     "place": "Bedford, New York",
+     "what": "Grew up"
+    },
+    {
+     "year": "2014",
+     "place": "Watertown, Connecticut",
+     "what": "The Taft School"
+    }
+   ],
    "sources": [
     {
      "label": "Johnston family contact lists, 2007–2014 (Dad’s emails)"
@@ -4889,6 +5580,24 @@
    "id": "elise-johnston",
    "name": "Elise Johnston",
    "living": true,
+   "journey": [
+    {
+     "place": "Bedford, New York",
+     "what": "Grew up"
+    },
+    {
+     "place": "Sheffield, Massachusetts",
+     "what": "Berkshire School"
+    },
+    {
+     "place": "Charlottesville, Virginia",
+     "what": "University of Virginia"
+    },
+    {
+     "place": "New York, New York",
+     "what": "Home; financial planner"
+    }
+   ],
    "sources": [
     {
      "label": "Johnston family contact lists, 2007–2014 (Dad’s emails)"
@@ -4951,6 +5660,10 @@
      "what": "Berkshire School"
     },
     {
+     "place": "Dallas, Texas",
+     "what": "Southern Methodist University"
+    },
+    {
      "year": "2014–2016",
      "place": "New York, New York",
      "what": "New York University"
@@ -4967,7 +5680,7 @@
     },
     {
      "place": "New York, New York",
-     "what": "Home"
+     "what": "Home; art adviser"
     }
    ]
   },
@@ -4975,6 +5688,24 @@
    "id": "burnham-johnston",
    "name": "Burnham Johnston",
    "living": true,
+   "journey": [
+    {
+     "place": "Bedford, New York",
+     "what": "Grew up, here and in Southampton"
+    },
+    {
+     "place": "Sheffield, Massachusetts",
+     "what": "Berkshire School"
+    },
+    {
+     "place": "Hartford, Connecticut",
+     "what": "Trinity College"
+    },
+    {
+     "year": "from 2025",
+     "what": "GSE Worldwide, a sports agency"
+    }
+   ],
    "sources": [
     {
      "label": "Family emails"
@@ -5031,13 +5762,18 @@
     {
      "label": "Wife",
      "name": "Kathleen Eidell",
-     "note": "Married 2009"
+     "note": "Married 2009",
+     "id": "kathleen-eidell"
     }
    ],
    "journey": [
     {
+     "place": "Evanston, Illinois",
+     "what": "Adopted at four days old by Jack and Barbara Eidell"
+    },
+    {
      "place": "San Francisco, California",
-     "what": "Grew up"
+     "what": "Grew up with his sister, Vickie"
     },
     {
      "year": "1970–1996",
@@ -5052,6 +5788,10 @@
      "year": "from 2008",
      "place": "Oregon",
      "what": "Costco"
+    },
+    {
+     "year": "2009",
+     "what": "Married Kathleen"
     },
     {
      "place": "Gold Canyon, Arizona",
@@ -5088,6 +5828,40 @@
      "date": "2023",
      "caption": "A portrait from his Facebook page",
      "credit": "Posted by Gary, June 2023"
+    }
+   ],
+   "partner": "kathleen-eidell"
+  },
+  {
+   "id": "kathleen-eidell",
+   "name": "Kathleen Eidell",
+   "sex": "f",
+   "living": true,
+   "tagline": "Gold Canyon, Arizona",
+   "bio": "She and Gary were married in 2009. They live in Gold Canyon, Arizona.",
+   "unconfirmed": "Her name is taken from family posts on Gary’s page.",
+   "relatives": [
+    {
+     "label": "Husband",
+     "name": "Gary Eidell",
+     "id": "gary-eidell",
+     "note": "Married 2009"
+    }
+   ],
+   "journey": [
+    {
+     "year": "2009",
+     "what": "Married Gary Eidell"
+    },
+    {
+     "place": "Gold Canyon, Arizona",
+     "what": "Home"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Gary Eidell’s Facebook page",
+     "url": "https://www.facebook.com/jgeidell"
     }
    ]
   },
@@ -5127,6 +5901,10 @@
    "tagline": "Clearwater Beach, Florida",
    "journey": [
     {
+     "year": "1953",
+     "what": "Born"
+    },
+    {
      "place": "Medinah, Illinois",
      "what": "Grew up"
     },
@@ -5135,8 +5913,9 @@
      "what": "Georgia Tech"
     },
     {
+     "year": "by 2018",
      "place": "Clearwater, Florida",
-     "what": "Home"
+     "what": "Home; marine construction"
     }
    ],
    "photos": [
@@ -5152,10 +5931,11 @@
   {
    "id": "mary-bergin",
    "name": "Mary Bergin",
+   "maiden": "Templeman",
    "sex": "f",
    "living": true,
    "years": "born 1956",
-   "bio": "Born Mary Templeman, the only daughter Alyce and Bill Templeman raised. She grew up in Medinah, Illinois, and went to Stephens College in Missouri. She runs a medical billing company, AccumedD. Her birthday and Vickie’s are a day apart.\n\nShe wrote to Vickie for the first time on 19 October 2018, days after learning she had a sister. She and her husband John had by then moved to Bradenton, Florida.",
+   "bio": "She was the only daughter Alyce and Bill Templeman raised. She grew up in Medinah, Illinois, and went to Stephens College in Missouri. She runs a medical billing company, AccumedD. Her birthday and Vickie’s are a day apart.\n\nShe wrote to Vickie for the first time on 19 October 2018, days after learning she had a sister. She and her husband John had by then moved to Bradenton, Florida.",
    "relatives": [
     {
      "label": "Husband",
@@ -5192,9 +5972,12 @@
      "what": "Stephens College"
     },
     {
+     "what": "Runs a medical billing company, AccumedD"
+    },
+    {
      "year": "by 2018",
      "place": "Bradenton, Florida",
-     "what": "Home"
+     "what": "Home, with her husband, John"
     }
    ],
    "photos": [
@@ -5272,6 +6055,10 @@
    "years": "born 1958",
    "journey": [
     {
+     "year": "1958",
+     "what": "Born"
+    },
+    {
      "place": "Medinah, Illinois",
      "what": "Grew up"
     },
@@ -5281,9 +6068,16 @@
      "what": "Purdue University"
     },
     {
+     "year": "1981",
+     "what": "Married Eileen Yarbrough in October"
+    },
+    {
+     "what": "Worked for the Indiana power company"
+    },
+    {
      "year": "from 1985",
      "place": "Indianapolis, Indiana",
-     "what": "Premier Power Maintenance"
+     "what": "Ran Premier Power Maintenance with Eileen; raised three children"
     },
     {
      "place": "Punta Gorda, Florida",
@@ -5304,11 +6098,12 @@
   {
    "id": "eileen-templeman",
    "name": "Eileen Templeman",
+   "maiden": "Yarbrough",
    "sex": "f",
    "living": true,
    "years": "born 1958",
    "tagline": "Punta Gorda, Florida",
-   "bio": "Born Eileen Yarbrough. She and Andrew were married in October 1981 and raised Kevin, Brian and Megan. Together they ran Premier Power Maintenance, the electrical engineering company in Indianapolis where their children now work.",
+   "bio": "She and Andrew were married in October 1981 and raised Kevin, Brian and Megan. Together they ran Premier Power Maintenance, the electrical engineering company in Indianapolis where their children now work.",
    "relatives": [
     {
      "label": "Husband",
@@ -5323,8 +6118,16 @@
    ],
    "journey": [
     {
+     "year": "1958",
+     "what": "Born"
+    },
+    {
+     "year": "1981",
+     "what": "Married Andrew Templeman in October"
+    },
+    {
      "place": "Indianapolis, Indiana",
-     "what": "Premier Power Maintenance"
+     "what": "Ran Premier Power Maintenance with Andrew; raised three children"
     },
     {
      "place": "Punta Gorda, Florida",
@@ -5366,6 +6169,7 @@
   {
    "id": "lauren-templeman",
    "name": "Lauren Plain",
+   "maiden": "Templeman",
    "sex": "f",
    "living": true,
    "sources": [
@@ -5393,8 +6197,12 @@
      "what": "Universidad de Sevilla"
     },
     {
+     "year": "2007",
+     "what": "Married in May"
+    },
+    {
      "place": "Littleton, Colorado",
-     "what": "Home"
+     "what": "Home; runs a Chick-fil-A restaurant"
     }
    ]
   },
@@ -5408,13 +6216,22 @@
    "bio": "Bill’s son. He grew up in Alpharetta, Georgia, and went to Centennial High School there, then to Georgia Southern University, graduating in 2010. He took a master’s degree at Southern Polytechnic State University in 2015 and has worked in construction, first in Atlanta and now in Tampa, Florida.\n\nIn 2018 he was one of the 28 men on the fourteenth season of The Bachelorette, with Becca Kufrin. He made it to the second week.",
    "journey": [
     {
+     "year": "1986",
+     "what": "Born"
+    },
+    {
      "place": "Alpharetta, Georgia",
-     "what": "Grew up"
+     "what": "Grew up; Centennial High School"
     },
     {
      "year": "to 2010",
      "place": "Statesboro, Georgia",
      "what": "Georgia Southern University"
+    },
+    {
+     "year": "to 2015",
+     "place": "Marietta, Georgia",
+     "what": "Southern Polytechnic State University, master’s degree"
     },
     {
      "year": "by 2016",
@@ -5423,7 +6240,7 @@
     },
     {
      "place": "Tampa, Florida",
-     "what": "Home"
+     "what": "Home; works in construction"
     }
    ],
    "photos": [
@@ -5470,6 +6287,28 @@
    "sex": "f",
    "living": true,
    "years": "born 1984",
+   "journey": [
+    {
+     "year": "1984",
+     "what": "Born"
+    },
+    {
+     "place": "Grayslake, Illinois",
+     "what": "Grew up"
+    },
+    {
+     "place": "Milwaukee, Wisconsin",
+     "what": "University of Wisconsin–Milwaukee, nursing"
+    },
+    {
+     "year": "2008",
+     "what": "Married Jason Von Bargen in March"
+    },
+    {
+     "place": "Lake Villa, Illinois",
+     "what": "Home"
+    }
+   ],
    "sources": [
     {
      "label": "Templeman family emails, October 2018"
@@ -5505,6 +6344,16 @@
    "living": true,
    "years": "born about 1986",
    "unconfirmed": "The year comes from an age given in 2018.",
+   "journey": [
+    {
+     "year": "about 1986",
+     "what": "Born"
+    },
+    {
+     "place": "Chicago, Illinois",
+     "what": "Loyola University Chicago"
+    }
+   ],
    "sources": [
     {
      "label": "Templeman family emails, October 2018"
@@ -5541,6 +6390,21 @@
    "living": true,
    "years": "born about 1986",
    "unconfirmed": "The year comes from an age given in 2018.",
+   "journey": [
+    {
+     "year": "about 1986",
+     "what": "Born"
+    },
+    {
+     "place": "Indianapolis, Indiana",
+     "what": "Home; vice president of operations at Premier Power Maintenance"
+    },
+    {
+     "year": "2026",
+     "place": "Indianapolis, Indiana",
+     "what": "Married Kylie in October"
+    }
+   ],
    "sources": [
     {
      "label": "Templeman family emails, October 2018"
@@ -5580,6 +6444,20 @@
    "living": true,
    "years": "born about 1988",
    "unconfirmed": "The year comes from an age given in 2018.",
+   "journey": [
+    {
+     "year": "about 1988",
+     "what": "Born"
+    },
+    {
+     "place": "West Lafayette, Indiana",
+     "what": "Purdue University"
+    },
+    {
+     "place": "Indianapolis, Indiana",
+     "what": "Home; president of Premier Power Maintenance"
+    }
+   ],
    "sources": [
     {
      "label": "Templeman family emails, October 2018"
@@ -5605,6 +6483,19 @@
    "living": true,
    "years": "born 1990",
    "bio": "Andrew and Eileen’s youngest, born the same spring as Wells. She studied accounting, human resources and management at Indiana University, then joined her parents’ electrical engineering company and rose to vice president of finance. She likes boating and crafts. When she wrote to Vickie in 2018, she said she had always wanted a cousin her own age.",
+   "journey": [
+    {
+     "year": "1990",
+     "what": "Born"
+    },
+    {
+     "what": "Indiana University"
+    },
+    {
+     "place": "Indianapolis, Indiana",
+     "what": "Vice president of finance at Premier Power Maintenance"
+    }
+   ],
    "sources": [
     {
      "label": "Templeman family emails, October 2018"
@@ -5881,5 +6772,153 @@
     "sources/marguerite-memoir/p12.jpg"
    ]
   }
- ]
+ ],
+ "places": {
+  "Alabama": [32.8, -86.8],
+  "Alpharetta, Georgia": [34.08, -84.29],
+  "Annapolis, Maryland": [38.98, -76.49],
+  "Atkinson, New Hampshire": [42.84, -71.15],
+  "Atlanta, Georgia": [33.75, -84.39],
+  "Attica, New York": [42.86, -78.28],
+  "Bedford, New York": [41.2, -73.64],
+  "Boston, Massachusetts": [42.36, -71.06],
+  "Bowling Green, Kentucky": [36.99, -86.44],
+  "Boxford, Massachusetts": [42.66, -70.99],
+  "Bradenton, Florida": [27.5, -82.57],
+  "Brighton, New York": [43.15, -77.55],
+  "Bristol, England": [51.45, -2.59],
+  "Bronx, New York": [40.84, -73.87],
+  "Brownsville, Tennessee": [35.59, -89.26],
+  "Bryant Township, Saline County, Arkansas": [34.6, -92.49],
+  "Bulgaria": [42.7, 25.3],
+  "Burlington, Vermont": [44.48, -73.21],
+  "California": [36.8, -119.6],
+  "Cambridge, Massachusetts": [42.375, -71.11],
+  "Charlestown, Massachusetts": [42.378, -71.06],
+  "Charlottesville, Virginia": [38.03, -78.48],
+  "Chebacco (now Essex), Massachusetts": [42.632, -70.78],
+  "Chebacco, Massachusetts": [42.632, -70.78],
+  "Chicago, Illinois": [41.88, -87.63],
+  "Claremont, New Hampshire": [43.38, -72.35],
+  "Clearwater, Florida": [27.97, -82.8],
+  "Colorado": [39.0, -105.5],
+  "Columbia, Missouri": [38.95, -92.33],
+  "Concord, Massachusetts": [42.46, -71.35],
+  "Connecticut": [41.6, -72.7],
+  "Croydon, New Hampshire": [43.45, -72.16],
+  "Culleoka, Tennessee": [35.48, -86.98],
+  "Dallas, Texas": [32.78, -96.8],
+  "Davie, Florida": [26.08, -80.23],
+  "Delray Beach, Florida": [26.46, -80.07],
+  "Donelson, Tennessee": [36.17, -86.67],
+  "Dorchester, Massachusetts": [42.3, -71.07],
+  "Dyersburg, Tennessee": [36.03, -89.39],
+  "Evanston, Illinois": [42.05, -87.69],
+  "Florida": [28.1, -81.6],
+  "Fulton, Kentucky": [36.5, -88.87],
+  "Germany": [51.0, 10.0],
+  "Gibson County, Tennessee": [35.99, -88.93],
+  "Gilmanton, New Hampshire": [43.42, -71.41],
+  "Gold Canyon, Arizona": [33.37, -111.44],
+  "Greenwich, Connecticut": [41.03, -73.63],
+  "Groton, Massachusetts": [42.61, -71.57],
+  "Guilford, Connecticut": [41.28, -72.68],
+  "Hackensack, New Jersey": [40.89, -74.04],
+  "Hardeman County, Tennessee": [35.21, -88.99],
+  "Havana, Cuba": [23.11, -82.37],
+  "Haverhill, Massachusetts": [42.78, -71.08],
+  "Haw Creek, Orange County, North Carolina": [36.08, -79.25],
+  "Hawfields Presbyterian Church, near Mebane, North Carolina": [36.05, -79.3],
+  "Hawfields, North Carolina": [36.05, -79.3],
+  "Hawfields, Orange County, North Carolina": [36.05, -79.3],
+  "Henry County, Tennessee": [36.33, -88.3],
+  "Hickman, Kentucky": [36.57, -89.19],
+  "Hong Kong": [22.3, 114.17],
+  "Huntingdon, Tennessee": [36.0, -88.43],
+  "Illinois": [40.0, -89.2],
+  "Indianapolis, Indiana": [39.77, -86.16],
+  "Ipswich (Chebacco), Massachusetts": [42.632, -70.78],
+  "Ipswich, Massachusetts": [42.68, -70.84],
+  "Ireland": [53.3, -8.0],
+  "Jackson, Tennessee": [35.61, -88.81],
+  "Jones Presbyterian Church Cemetery, Isom, Tennessee": [35.56, -87.27],
+  "Kaniv, Ukraine": [49.75, 31.46],
+  "Killen, Alabama": [34.86, -87.54],
+  "Lancashire, England": [53.8, -2.6],
+  "Lancaster, Massachusetts": [42.46, -71.67],
+  "Lauderdale County, Tennessee": [35.76, -89.63],
+  "Lewis County, Tennessee": [35.53, -87.5],
+  "Lexington, Tennessee": [35.65, -88.39],
+  "Limerick, Ireland": [52.66, -8.63],
+  "Littleton, Colorado": [39.61, -105.02],
+  "Manhattan, New York": [40.76, -73.98],
+  "Manley Chapel (Old Campground) Cemetery, Henry County, Tennessee": [36.33, -88.3],
+  "Maury County, Tennessee": [35.62, -87.08],
+  "McKenzie, Tennessee": [36.13, -88.52],
+  "McLean, Virginia": [38.93, -77.18],
+  "Mecklenburg County, North Carolina": [35.25, -80.83],
+  "Medinah, Illinois": [41.97, -88.05],
+  "Memphis, Tennessee": [35.15, -90.05],
+  "Monterey, California": [36.6, -121.89],
+  "Montreal, Canada": [45.5, -73.57],
+  "Nashville, Tennessee": [36.16, -86.78],
+  "Near 59th Street and Second Avenue, Manhattan": [40.76, -73.98],
+  "New Haven, Connecticut": [41.31, -72.93],
+  "New Hope Creek, Orange County, North Carolina": [35.98, -79.05],
+  "New Hope, North Carolina": [35.98, -79.05],
+  "New Orleans, Louisiana": [29.95, -90.07],
+  "New York": [42.9, -75.5],
+  "New York City, New York": [40.76, -73.98],
+  "New York, New York": [40.76, -73.98],
+  "Newport, New Hampshire": [43.37, -72.17],
+  "North Burying Place, Upham’s Corner, Dorchester, Massachusetts": [42.3, -71.07],
+  "North End, Boston, Massachusetts": [42.36, -71.06],
+  "Orange (now Alamance) County, North Carolina": [36.05, -79.4],
+  "Orange County, North Carolina": [36.06, -79.12],
+  "Oregon": [44.0, -120.5],
+  "Paducah, Kentucky": [37.08, -88.6],
+  "Palm Beach, Florida": [26.71, -80.04],
+  "Paris, Tennessee": [36.3, -88.33],
+  "Pemaquid, Maine": [43.87, -69.52],
+  "Perinton, New York": [43.08, -77.44],
+  "Perryville, Kentucky": [37.65, -84.95],
+  "Pittsford, New York": [43.09, -77.52],
+  "Punta Gorda, Florida": [26.93, -82.05],
+  "Ripley, Tennessee": [35.74, -89.53],
+  "Rochester, New York": [43.16, -77.61],
+  "Roswell, Georgia": [34.02, -84.36],
+  "Saline County, Arkansas": [34.65, -92.68],
+  "San Francisco, California": [37.77, -122.42],
+  "Scotland": [56.5, -4.0],
+  "Seville, Spain": [37.39, -5.98],
+  "Shady Grove, Hickman County, Tennessee": [35.75, -87.28],
+  "Sheffield, Massachusetts": [42.11, -73.36],
+  "South Carolina or North Carolina": [35.0, -80.8],
+  "Southampton, New York": [40.88, -72.39],
+  "Southern Ireland": [52.0, -8.5],
+  "Stanford, California": [37.43, -122.17],
+  "Staten Island, New York": [40.58, -74.15],
+  "Statesboro, Georgia": [32.45, -81.78],
+  "Tampa, Florida": [27.95, -82.46],
+  "Tennessee": [35.8, -86.4],
+  "The Bronx, New York": [40.84, -73.87],
+  "Union City, Tennessee": [36.42, -89.06],
+  "Wallingford, Connecticut": [41.46, -72.82],
+  "Washington, District of Columbia": [38.91, -77.04],
+  "West Claremont, New Hampshire": [43.39, -72.37],
+  "West Lafayette, Indiana": [40.43, -86.91],
+  "West Palm Beach, Florida": [26.71, -80.06],
+  "Westbury Leigh, England": [51.25, -2.2],
+  "Westbury, England": [51.26, -2.19],
+  "York County, South Carolina": [34.97, -81.18],
+  "Ross, California": [37.962, -122.555],
+  "East Alton, Illinois": [38.88, -90.111],
+  "Menlo Park, California": [37.453, -122.182],
+  "Hartford, Connecticut": [41.766, -72.673],
+  "Watertown, Connecticut": [41.606, -73.118],
+  "Marietta, Georgia": [33.953, -84.55],
+  "Grayslake, Illinois": [42.345, -88.042],
+  "Lake Villa, Illinois": [42.417, -88.074],
+  "Milwaukee, Wisconsin": [43.039, -87.907]
+ }
 }

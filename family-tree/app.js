@@ -1,4 +1,4 @@
-// Renderer for family.json: a pannable, zoomable ancestor chart drawn three ways (fan, tree, timeline).
+// Renderer for family.json: a pannable, zoomable ancestor chart drawn as a fan, a tree or a timeline, with a map of where everyone lived (map.js).
 // Nothing about the family lives in this file.
 
 const $ = id => document.getElementById(id);
@@ -149,16 +149,15 @@ function buildModel(cfg, K, rootId, mode, maxDepth, only) {
   const descendants = side.filter(n => n.side === 'desc' && !n.isMate);
   return { root, nodes, partner, side, groups, descendants, ancestors: nodes.length - 1 - (partner ? 1 : 0) - side.length, depth: Math.max(...nodes.map(n => n.depth)), minYear: Math.min(...nodes.map(n => n.year)), earliest: known.length ? Math.min(...known.map(n => n.year)) : null };
 }
-// Where someone lived, in order. Uses the config's "journey" steps; without them, reads "Born X. Died Y." out of the place line.
-function journeyOf(n) {
-  const p = n.p; let steps = (p.journey || []).filter(s => s && s.place);
+// A life in order: homes, schools, work and the big events. Uses the config's "journey" steps; without them, reads "Born X. Died Y." out of the place line.
+// "places" says where each one is; a stop at a place it does not list, or an event with no place, stays in the list and off the map.
+function journeyOf(n, places = {}) {
+  const p = n.p; let steps = (p.journey || []).filter(s => s && (s.place || s.what));
   if (!steps.length && p.place) steps = p.place.split(/\.\s+|\.$/).filter(Boolean).map(t => {
     const m = t.match(/^(Born|Died|Buried)\s+(?:in\s+|near\s+)?(.+)$/i);
     return m ? { year: /born/i.test(m[1]) ? (n.est ? null : n.year) : /died/i.test(m[1]) ? n.death : null, place: m[2].replace(/^the\s/, 'The '), what: m[1][0].toUpperCase() + m[1].slice(1).toLowerCase() + (/near/i.test(t) ? ' nearby' : '') } : { place: t, what: 'Lived here' };
   });
-  const stops = [];
-  steps.forEach(s => { const last = stops[stops.length - 1], line = [s.year, s.what].filter(v => v != null && v !== '').join(' \u00b7 '); if (last && last.place === s.place) last.lines.push(line); else stops.push({ place: s.place, lines: [line] }); });
-  return stops;
+  return steps.map(s => ({ place: s.place, what: s.what, year: s.year, y: +(/\d{4}/.exec(s.year || '') || [])[0] || null, at: places[s.place], home: !!p.living && /^home\b/i.test(s.what || '') }));
 }
 // With nobody at the center, the child who carries the line on has no more weight than their brothers and sisters: all are named by the parents they share.
 function evenOut(m) {
@@ -386,10 +385,10 @@ async function main() {
   const res = await fetch('family.json', { cache: 'no-cache' });
   if (!res.ok) throw new Error('family.json did not load (' + res.status + ').');
   const cfg = await res.json();
-  const LAYOUTS = { fan: layoutFan, tree: layoutTree, timeline: layoutTimeline };
+  const LAYOUTS = { fan: layoutFan, tree: layoutTree, timeline: layoutTimeline, map: layoutFan }; // the map lies over a hidden fan
   const chartCfg = Object.assign({ layout: 'fan', layouts: [{ id: 'fan', label: 'Fan' }, { id: 'tree', label: 'Tree' }, { id: 'timeline', label: 'Timeline' }] }, cfg.chart || {});
   chartCfg.layouts = chartCfg.layouts.filter(o => LAYOUTS[o.id]);
-  const K = kinship(cfg); let rootFirst = '', rootLast = '';
+  const K = kinship(cfg), places = cfg.places || {}; let rootFirst = '', rootLast = '';
   document.title = cfg.title || document.title;
   $('title').textContent = cfg.title || 'Family tree';
   $('dedication').textContent = cfg.dedication || '';
@@ -471,7 +470,7 @@ async function main() {
   }
   let introTimer = 0;
   function render(home, intro) {
-    const m = state.model, kind = state.layout, geo = state.geo = LAYOUTS[kind](m);
+    showMap(); const m = state.model, kind = state.layout === 'map' ? 'fan' : state.layout, geo = state.geo = LAYOUTS[kind](m);
     chart.dataset.kind = kind;
     linksG.textContent = ''; nodesG.textContent = '';
     if (kind === 'fan') geo.rings.forEach(r => linksG.append(S('path', { d: `M${polar(r.ro, FAN_START)}A${f1(r.ro)} ${f1(r.ro)} 0 0 1 ${polar(r.ro, FAN_START + FAN_SPAN)}` }, 'ring')));
@@ -568,6 +567,7 @@ async function main() {
   }
   // The opening view: the whole fan, or the start of the tree and timeline at a size you can read.
   function homeView() {
+    if (state.layout === 'map') return fitView();
     const fit = fitView(), root = state.model.root, W = innerWidth, H = innerHeight, p = insets();
     if (fit.k >= 0.7) return fit;
     const k = W <= 820 ? 0.7 : 0.9, cy = p.top + (H - p.top - p.bottom) / 2;
@@ -597,6 +597,7 @@ async function main() {
     if (ms) glide(to, ms); else { animToken++; Object.assign(view, to); invalidate(); }
   }
   function reveal(n, force) {
+    if (state.layout === 'map') return;
     const W = innerWidth, H = innerHeight, p = insets(), panel = W > 820 ? 380 : 0, sx = n.cx * view.k + view.tx, sy = n.cy * view.k + view.ty;
     const lowest = W > 820 ? H - p.bottom : H * 0.5, readable = view.k >= 0.6;
     if (!force && readable && sx > 90 && sx < W - panel - 90 && sy > p.top + 20 && sy < lowest - 20) return;
@@ -606,7 +607,7 @@ async function main() {
 
   /* ---- draw: one transform for the whole chart; text drops out when it would be too small to read ---- */
   function draw() {
-    pending = false;
+    pending = false; if (state.layout === 'map') return;
     const { k, tx, ty } = view;
     world.setAttribute('transform', `translate(${tx.toFixed(2)} ${ty.toFixed(2)}) scale(${k.toFixed(5)})`);
     chart.classList.toggle('mid', k < 0.62 && k >= 0.44); chart.classList.toggle('far', k < 0.44);
@@ -671,7 +672,7 @@ async function main() {
     if (state.layout === 'fan') { path.forEach(n => nodesG.append(n.g)); if (state.sel) nodesG.append(state.sel.g); }
     invalidate();
   }
-  function select(n, quiet) { state.sel = n; paintSelection(); renderPerson(); if (n && !quiet) reveal(n, false); }
+  function select(n, quiet) { state.sel = n; paintSelection(); renderPerson(); if (mapView && state.layout === 'map') mapView.select(n && n.id, !!n); if (n && !quiet) reveal(n, false); }
   function chip(text, cls, color) { const c = el('span', 'chip' + (cls ? ' ' + cls : '')); if (color) { const i = el('i'); i.style.background = color; c.append(i); } c.append(text); return c; }
   function closer(label, fn) { const x = el('button', 'x'); x.type = 'button'; x.setAttribute('aria-label', label); x.append(icon('close')); x.onclick = fn; return x; }
   // One photo enlarged over everything, with its date, caption and credit; arrows step through the person's photos.
@@ -696,13 +697,45 @@ async function main() {
     }
     show(i); lb.hidden = false; lb.focus();
   }
+  // A woman is on the chart under one name; the card gives the other. Ancestors go by the name they were born with, living people by the one they use.
+  const husbands = new Map(); cfg.people.forEach(p => { (p.parentSets || [p]).forEach(s => { if (s.mother && s.father) husbands.set(s.mother, s.father); }); if (p.partner && p.sex === 'm') husbands.set(p.partner, p.id); });
+  function otherName(p) {
+    if (p.sex !== 'f') return ''; const h = K.byId.get(husbands.get(p.id)), own = surname(p.name), wed = p.married || (!p.living && h ? surname(h.name) : '');
+    if (p.maiden === 'unknown') return 'Married name' + (p.married ? 's ' + p.married : '') + '. Maiden name not known';
+    return p.maiden ? 'Born ' + firstName(p) + ' ' + p.maiden : wed && wed !== own ? 'Married name ' + wed : '';
+  }
+
+  /* ---- the map: its code and coastlines load the first time a card or the map needs them ---- */
+  let mapCode = null, pinned = null, mapView = null, mapWait = null;
+  const maps = () => mapCode || (mapCode = import('./map.js').catch(e => { console.warn('The map did not load', e); mapCode = null; throw e; }));
+  const MAP_HUES = ['#79b4f2', '#f58e63', '#6fd3a6'];
+  function mapData() {
+    // an aunt, uncle or cousin with no line of their own takes the line of the parent they are related through, and of that parent's father
+    const lineOf = n => { let t = n; if (n.side && n.side !== 'desc') while (!branchOf(t) && t.via) t = t.via; if (n.side && n.side !== 'desc' && t.depth === 1 && !branchOf(t)) t = t.parents.find(q => q.role === 'father') || t; return branchOf(t); };
+    const seen = new Set(), hue = b => MAP_HUES[HUES.indexOf(b.color)] || '#ffc94d';
+    return { people: full.nodes.filter(n => !seen.has(n.id) && seen.add(n.id)).map(n => { const b = lineOf(n), y = parseYears(n.p.years); return { id: n.id, name: n.p.name, living: n.p.living, birth: y.year, death: y.death, group: b ? b.key : '', color: b ? hue(b) : '#f3eee1', stops: journeyOf(n, places) }; }),
+      groups: [{ key: '', label: full.whole ? rootLast : 'Closest family', color: '#f3eee1' }, ...branches.map(b => ({ key: b.key, label: b.label, color: hue(b) }))] };
+  }
+  function pick(id) { // the map shows every generation, so someone may be on it whom the chart is not showing
+    if (!state.model.nodes.some(n => n.id === id)) { state.gens = state.maxGens; rebuild(true); }
+    select(state.model.nodes.find(n => n.id === id) || null);
+  }
+  function showMap() {
+    const host = $('map'), on = state.layout === 'map'; document.body.dataset.view = state.layout; host.hidden = !on; $('btn-key').parentElement.hidden = on;
+    if (!on) { if (mapView) mapView.halt(); return; }
+    toggle('key', false); if (mapView) { if (mapView.root !== full) { mapView.root = full; mapView.show(mapData()); } mapView.select(state.sel && state.sel.id, !!state.sel); return; }
+    if (mapWait) return; host.textContent = ''; host.append(mapWait = el('p', 'wait', 'Drawing the globe\u2026'));
+    maps().then(m => { host.textContent = ''; mapView = m.familyMap(host, { pick, clear: () => select(null) }); if (state.layout === 'map') showMap(); }, () => { mapWait.textContent = 'The map did not load. It needs an internet connection.'; }).finally(() => { mapWait = null; });
+  }
   function renderPerson() {
     const box = $('person'), n = state.sel; box.classList.toggle('open', !!n); if (!n) return;
+    if (pinned) { pinned.destroy(); pinned = null; }
     box.textContent = ''; const p = n.p;
-    const who = el('div', 'who'), head = el('div'), stops = journeyOf(n);
+    const who = el('div', 'who'), head = el('div'), stops = journeyOf(n, places);
     const shots = photosOf(p), cover = coverOf(p);
     if (cover) { const im = el('img'); im.src = cover; im.alt = 'Photo of ' + p.name; who.append(im); }
     head.append(el('p', 'rel', relation(n, rootFirst, state.model.whole)), el('h2', '', p.name)); if (p.years || p.tagline) { const y = el('p', 'yrs', p.years || ''); if (p.tagline) y.append(el('span', '', (p.years ? ' \u00b7 ' : '') + p.tagline)); head.append(y); }
+    const other = otherName(p); if (other) head.append(el('p', 'aka', other));
     who.append(head); box.append(closer('Close', () => select(null)), who);
     if (shots.length > 1 || (shots[0] && shots[0].face)) {
       const strip = el('div', 'gallery'); strip.setAttribute('role', 'list'); strip.setAttribute('aria-label', 'Photos of ' + p.name);
@@ -729,8 +762,18 @@ async function main() {
       box.append(ul);
     }
     if (stops.length > 1 || (stops.length && p.journey)) {
-      box.append(el('h3', '', 'Where ' + (p.living ? (p.sex === 'm' ? 'he has' : 'she has') : p.sex === 'm' ? 'he' : 'she') + ' lived'));
-      const ol = el('ol', 'life'); stops.forEach((s, i) => { const li = el('li', i === stops.length - 1 && /died|buried/i.test(s.lines.join(' ')) ? 'end' : ''); li.append(el('b', '', s.place)); s.lines.filter(Boolean).forEach(t => li.append(el('span', '', t))); ol.append(li); }); box.append(ol);
+      box.append(el('h3', '', p.sex === 'm' ? 'His life' : p.sex === 'f' ? 'Her life' : 'Life'));
+      const ol = el('ol', 'life'), onMap = stops.filter(s => s.at), go = i => { ol.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-current', String(k === i))); if (pinned) pinned.go(i, 1300); };
+      stops.forEach((s, i) => {
+        const li = el('li', i === stops.length - 1 && /died|buried/i.test(s.what || '') ? 'end' : ''), at = onMap.indexOf(s), b = at < 0 ? li : el('button'); if (b !== li) { b.type = 'button'; b.onclick = () => go(at); li.append(b); }
+        b.append(el('b', '', s.what || s.place)); const sub = [s.year, s.what && s.place].filter(Boolean).join(' \u00b7 '); if (sub) b.append(el('span', '', sub)); ol.append(li);
+      });
+      if (onMap.length) {
+        const pin = el('div', 'pin'), globe = el('div', 'globe'); pin.append(globe); box.append(pin);
+        if (stops.length > 2 || new Set(onMap.map(s => s.at.join())).size > 1) { const full = el('button', 'full'); full.type = 'button'; full.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5v15l12-7.5z"/></svg>View Life Story'; full.onclick = () => { const shots = photosOf(p); maps().then(m => m.journey({ person: p, stops: stops.filter(s => s.at || !s.place), shots, yearOf: photoYear, enlarge: i => lightbox(p, shots, i), closer })); }; pin.append(full); }
+        maps().then(m => { if (pin.isConnected && state.sel === n) pinned = m.cardGlobe(globe, onMap, i => { go(i); ol.querySelectorAll('button')[i].scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); }); }).catch(() => pin.remove());
+      }
+      box.append(ol);
     } else if (p.place) box.append(el('p', 'body', p.place));
     if (p.sources && p.sources.length) { const s = el('p', 'srcs', 'Sources: '); p.sources.forEach((x, i) => { if (i) s.append(', '); s.append(srcLink(x)); }); box.append(s); }
     const chips = el('div', 'chips');
@@ -816,8 +859,8 @@ async function main() {
     else if (e.key === '0') glide(fitView(), 420);
     else if (e.key === 'Escape') select(null);
   });
-  $('z-in').onclick = () => zoomAt(innerWidth / 2, innerHeight / 2, 1.5, 240);
-  $('z-out').onclick = () => zoomAt(innerWidth / 2, innerHeight / 2, 1 / 1.5, 240);
+  $('z-in').onclick = () => state.layout === 'map' ? mapView && mapView.zoom(1.5) : zoomAt(innerWidth / 2, innerHeight / 2, 1.5, 240);
+  $('z-out').onclick = () => state.layout === 'map' ? mapView && mapView.zoom(1 / 1.5) : zoomAt(innerWidth / 2, innerHeight / 2, 1 / 1.5, 240);
   // Back to the whole picture: the fan with every generation, nothing selected or open, everyone in view, with the main family at the center.
   $('z-fit').onclick = () => {
     PANELS.forEach(id => toggle(id, false)); state.sel = null;
@@ -960,7 +1003,7 @@ async function main() {
   // Text is measured to size every mark, so the chart stays hidden until the real fonts are in, then opens ring by ring.
   let shown = false; const show = () => { if (shown) return; shown = true; render(true, true); chart.classList.add('ready'); };
   if (document.fonts && document.fonts.load) Promise.all(Object.values(FONT).map(f => document.fonts.load(f))).then(show, show); setTimeout(show, 1500);
-  window.familyChart = { state, view, centreOn, select: who => select(typeof who === 'string' ? state.model.nodes.find(n => n.id === who) || null : who), fit: () => glide(fitView(), 0) };
+  window.familyChart = { get map() { return mapView; }, get pinned() { return pinned; }, state, view, centreOn, select: who => select(typeof who === 'string' ? state.model.nodes.find(n => n.id === who) || null : who), fit: () => glide(fitView(), 0) };
 
   /* ---- backdrop: a still image named in the config ---- */
   const bd = cfg.backdrop || {};

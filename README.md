@@ -1,9 +1,10 @@
 # Family tree
 
-An interactive family chart: a fan, a left-to-right tree and a timeline, all drawn from one config file.
+An interactive family chart: a fan, a left-to-right tree, a timeline and a map, all drawn from one config file.
 
 - `family-tree/family.json` holds everything about the family: people, parents, dates, places, biographies, life journeys, photos, relatives and sources. **Almost every change is an edit to this file.**
 - `family-tree/app.js` draws it. It contains no family data.
+- `family-tree/map.js` is the map: the small globe on a card, one life at full screen ("View Life Story", which plays by itself), and the whole family year by year. `family-tree/globe.js` is the globe itself. Coastlines load from jsdelivr.net, so the map needs an internet connection; the rest works without it.
 - `family-tree/index.html` holds the page and its styles.
 - `family-tree/photos/` holds the pictures named in the config.
 - `family-tree/sources/` holds family papers that can be read in the page (for example a memoir as text).
@@ -32,7 +33,7 @@ Common requests and where they go:
 | Mark something as a guess | Add `"unconfirmed": "what is unsure and why"` to the photo or the person. |
 | Add a photo | Put the file in `photos/`, strip its metadata, then add an entry to the person's `photos`. Ten show per person, oldest first. |
 | Add a brother, sister, spouse or child to a card | Add an entry to the person's `relatives`. |
-| Add a fact | Edit `bio` (plain sentences), and add a `journey` step if it is a place they lived. Add where the fact came from to `sources`. |
+| Add a fact | Edit `bio` (plain sentences), and add a `journey` step if it is a home, a school, a job or a big event. Add where the fact came from to `sources`. |
 | Add an aunt, uncle or cousin | Add a new person, then list their id in the parent's `siblings` (aunt, uncle) or in that aunt's or uncle's `children` (cousin). |
 | Add an ancestor | Add a new person and point to them with `father` or `mother` on their child. |
 | Add a link to the Sources page | Add to `about.sources`. |
@@ -76,8 +77,11 @@ Rules of thumb: never name people in a photo from their faces, only from caption
 
 - `years`: `"1900–1980"`, `"born 1950"` or `"died 1946"`. The first four-digit number in a photo's `date` sets its order.
 - `face` is a square crop used as the small portrait. `cover: true` picks which photo is the portrait; otherwise the oldest is used.
+- `name` follows one rule: people who have died go by the name they were born with, so a wife is listed under her own family’s name; living people go by the name they use. The other name shows under it on the card. A late wife’s married name is worked out from her husband; `"married": "Johnston, later Eaton"` overrides it. `"maiden": "Lewis"` gives a living woman’s birth name, and `"maiden": "unknown"` says a listed name is a married one because the other has not been found. Leave `maiden` out when it is not known to you or not for showing.
 - `link` is `record` when the tie to the next generation comes from a record, book or family account, and `lead` when it still needs checking.
 - `parentSets` replaces `father`/`mother` when someone has two sets of parents (birth and adoptive): `[{ "family": "birth", "label": "Birth", "father": "...", "mother": "..." }, ...]`. The `families` block at the top of the file names the choices for the toggle. With `"toggle": false` there, as now, the choices are hidden and both sets are always drawn; set it to `true` to bring them back.
+- `journey` is the person’s life in order. It holds four kinds of thing: where they lived, their schools, their jobs, and big events such as births, marriages and deaths. Leave small stories for `bio`. Each step needs `what`; leave out `year` or `place` when it is not known, and never guess one.
+- A `journey` step shows on the map when its `place` is listed in the top-level `places` block. A new place needs a line there: `"Town, State": [latitude, longitude]`, north and east positive. The whole-family map also needs a `year`; a living person’s undated step starting with "Home" counts as where they are now.
 - A source with `"doc": "key"` instead of `url` opens a paper from the top-level `documents` block inside the page.
 
 ## The top of the config
@@ -87,4 +91,4 @@ Rules of thumb: never name people in a photo from their faces, only from caption
 - `"siblings": ["id"]` on a person records brothers and sisters who share their parents, so the parents need not be repeated on each one; each sibling's own `"children": ["id"]` gives the cousins. For a parent with `parentSets`, put `siblings` inside the set they belong to, so they follow the birth/adoptive toggle. They are not counted as ancestors.
 - `"placedAt": 1960` puts one of them near that year on the timeline when the birth year is not known (drawn faintly, never shown as a date). Leave `sex` out if no source says; the marker is then a diamond.
 - `about.sources`: links for the Sources page. `{ "label", "url", "note", "group" }`; `group` gives the heading they are listed under and `note` is a line of explanation. The other entries under `about` (`stillToFind`, `gentleJohnstons`, `openQuestions`) are notes for whoever edits the file and are not shown on the page.
-- `title`, `dedication`, `chart.layout` (`fan`, `tree` or `timeline`) set the heading and the opening view.
+- `title`, `dedication`, `chart.layout` (`fan`, `tree`, `timeline` or `map`) set the heading and the opening view.
