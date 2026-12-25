@@ -44,18 +44,43 @@ function parseYears(y) {
   if (/^died/i.test(y)) return { death: nums[0] };
   return nums.length >= 2 ? { year: nums[0], death: nums[1] } : { year: nums[0] };
 }
-function buildModel(cfg, mode, maxDepth) {
-  const byId = new Map(cfg.people.map(p => [p.id, p])), nodes = [];
+// Who is whose parent, child, partner, brother or sister, read once from the config, so the chart can start from anyone in it.
+// "siblings" and "children" lists are shorthand: a listed sibling shares those parents, a listed child belongs to that person and their partner.
+function kinship(cfg) {
+  const byId = new Map(cfg.people.map(p => [p.id, p])), sets = new Map(), kidMap = new Map(), mateMap = new Map(), has = id => id && byId.has(id);
+  const add = (map, k, v) => { const l = map.get(k) || map.set(k, []).get(k); if (!l.includes(v)) l.push(v); };
+  const pair = (a, b) => { if (has(a) && has(b)) { add(mateMap, a, b); add(mateMap, b, a); } };
+  const year = id => { const p = byId.get(id), y = parseYears(p.years).year; return y != null ? y : p.placedAt != null ? p.placedAt : null; };
+  const byAge = ids => ids.slice().sort((a, b) => (year(a) == null ? 9999 : year(a)) - (year(b) == null ? 9999 : year(b)));
+  const give = (id, father, mother) => { if (has(id) && !sets.has(id)) sets.set(id, [{ father, mother }]); };
+  cfg.people.forEach(p => { pair(p.id, p.partner); if (p.parentSets) sets.set(p.id, p.parentSets); else if (p.father || p.mother) sets.set(p.id, [{ father: p.father, mother: p.mother }]); });
+  cfg.people.forEach(p => (sets.get(p.id) || []).forEach(s => (s.siblings || p.siblings || []).forEach(id => give(id, s.father, s.mother))));
+  cfg.people.forEach(p => (p.children || []).forEach(id => { const m = (mateMap.get(p.id) || [])[0]; if (p.sex === 'f') give(id, m, p.id); else give(id, p.id, m); }));
+  sets.forEach((list, id) => list.forEach(s => { pair(s.father, s.mother); [s.father, s.mother].filter(has).forEach(q => add(kidMap, q, id)); }));
+  const kids = id => byAge(kidMap.get(id) || []);
+  // a year to place someone at when none is recorded: a generation of 28 years from the nearest child or parent who has one
+  const about = id => {
+    if (year(id) != null) return year(id);
+    for (const [next, step] of [[kids, -28], [i => (sets.get(i) || []).flatMap(s => [s.father, s.mother]).filter(has), 28]])
+      for (let ids = next(id), g = 1; ids.length && g < 20; ids = ids.flatMap(next), g++) { const ys = ids.map(year).filter(v => v != null); if (ys.length) return (step < 0 ? Math.min(...ys) : Math.max(...ys)) + step * g; }
+    const m = (mateMap.get(id) || []).map(year).find(v => v != null); return m == null ? null : m;
+  };
+  return { byId, about, kids, sets: id => sets.get(id) || [], mates: id => mateMap.get(id) || [], siblings: (id, s) => byAge([...new Set([s.father, s.mother].filter(has).flatMap(kids))].filter(k => k !== id)) };
+}
+const firstName = p => p.name.replace(/^(Rev|Dr|Capt|Lt|Hon|Col)\.\s+/, '').split(' ')[0];
+const greats = (l, word) => l < 2 ? word : l === 2 ? 'grand' + word : l === 3 ? 'great-grand' + word : ord(l - 2) + ' great-grand' + word;
+function buildModel(cfg, K, rootId, mode, maxDepth) {
+  const byId = K.byId, nodes = [];
   const famLabel = f => (((cfg.families && cfg.families.options) || []).find(o => o.id === f) || {}).label || f;
+  const shown = s => !(s.family && mode !== 'both' && s.family !== mode);
   function visit(id, depth, child, role, family, setLabel, trunk, branch, branchLabel) {
     const p = byId.get(id);
     if (!p || depth > 60) return null;
     if (depth === 2) { branch = family ? 'fam:' + family : 'line:' + id; branchLabel = family ? famLabel(family) : surname(p.name) + ' line'; }
     const n = Object.assign({ id, p, depth, child, role, family, setLabel, trunk, branch, branchLabel, parents: [], hidden: 0 }, parseYears(p.years));
     nodes.push(n);
-    const sets = p.parentSets || (p.father || p.mother ? [{ father: p.father, mother: p.mother }] : []);
-    sets.forEach((s, si) => {
-      if (s.family && mode !== 'both' && s.family !== mode) return;
+    K.sets(id).forEach((s, si) => {
+      if (!shown(s)) return;
       for (const [r, pid] of [['father', s.father], ['mother', s.mother]]) {
         if (!pid || !byId.has(pid)) continue;
         if (depth + 1 > maxDepth) { n.hidden++; continue; }
@@ -65,36 +90,45 @@ function buildModel(cfg, mode, maxDepth) {
     });
     return n;
   }
-  const root = visit(cfg.root, 0, null, null, null, null, true, null, null);
-  if (!root) throw new Error('family.json has no person with the id in "root".');
+  const root = visit(rootId, 0, null, null, null, null, true, null, null);
+  if (!root) throw new Error('family.json has no person with the id "' + rootId + '".');
   (function count(n) { n.leaves = n.parents.length ? n.parents.reduce((s, q) => s + count(q), 0) : 1; return n.leaves; })(root);
   // timeline positions: people with no birth year are placed by generation and flagged
   (function post(n) { n.parents.forEach(post); if (n.year == null) { const ys = n.parents.map(q => q.year).filter(v => v != null); if (ys.length) { n.year = Math.max(...ys) + 28; n.est = true; } } })(root);
-  if (root.year == null) { root.year = new Date().getFullYear() - 40; root.est = true; }
+  if (root.year == null) { const y = K.about(rootId); root.year = y == null ? new Date().getFullYear() - 40 : y; root.est = true; }
   (function pre(n) { n.parents.forEach(q => { if (q.year == null) { q.year = n.year - 30; q.est = true; } pre(q); }); })(root);
-  // The starting person's own household: a partner beside them, and their children. They are not ancestors, so each layout places them by hand.
-  const first = t => t.split(' ')[0], rp = root.p, pp = byId.get(rp.partner), kin = [];
-  const addKin = (id, kind, rel) => { const n = Object.assign({ id, p: byId.get(id), depth: 0, kin: kind, kinRel: rel, child: null, parents: [], hidden: 0 }, parseYears(byId.get(id).years)); nodes.push(n); kin.push(n); return n; };
-  const partner = pp ? addKin(rp.partner, 'partner', poss(first(rp.name)) + ' ' + (pp.sex === 'f' ? 'wife' : pp.sex === 'm' ? 'husband' : 'partner')) : null;
-  const kids = (rp.children || []).filter(id => byId.has(id)).map(id => { const c = byId.get(id); return addKin(id, 'child', poss(first(rp.name) + (pp ? ' and ' + first(pp.name) : '')) + ' ' + (c.sex === 'f' ? 'daughter' : c.sex === 'm' ? 'son' : 'child')); });
-  kin.forEach(n => { if (n.year == null) { n.year = n.kin === 'partner' ? root.year : new Date().getFullYear(); n.est = true; } });
-  // Aunts, uncles and cousins: the brothers and sisters of the starting person's parents, and their children. Drawn beside the chart, never counted as ancestors.
-  const side = [], addSide = (id, kind, via, set, label, what) => {
-    const p = byId.get(id), n = Object.assign({ id, p, depth: 0, side: kind, via, set, kinRel: poss(first(rp.name)) + ' ' + label, rowRel: poss(kind === 'cousin' ? via.p.name : first(via.p.name)) + ' ' + what, child: null, parents: [], hidden: 0, sideKids: [] }, parseYears(p.years));
-    if (n.year == null) { n.year = p.placedAt || via.year + (kind === 'cousin' ? 30 : 2); n.est = true; }
-    nodes.push(n); side.push(n); return n;
+  // Everyone beside the direct line: a partner, descendants, brothers and sisters, and the parents' brothers and sisters, each with their own partner and descendants.
+  // They are not ancestors, so they are never counted as such. Groups run from the centre outward; "host" is the person whose family the group belongs to.
+  const taken = new Set(nodes.map(n => n.id)), side = [], groups = [], me = poss(firstName(root.p));
+  const word = (id, m, f, x) => { const s = byId.get(id).sex; return s === 'm' ? m : s === 'f' ? f : x; };
+  const make = (id, more) => {
+    const p = byId.get(id), n = Object.assign({ id, p, depth: 0, child: null, parents: [], hidden: 0, sideKids: [], mate: null }, more, parseYears(p.years)); taken.add(id);
+    if (n.year == null) { const y = K.about(id); n.year = y == null ? n.via.year : y; n.est = true; }
+    nodes.push(n); return n;
   };
-  root.parents.forEach(par => (par.p.parentSets || [{ siblings: par.p.siblings }]).forEach((s, si) => {
-    if (s.family && mode !== 'both' && s.family !== mode) return;
-    (s.siblings || []).filter(id => byId.has(id)).forEach(id => {
-      const x = byId.get(id).sex, a = addSide(id, 'sibling', par, si, x === 'm' ? 'uncle' : x === 'f' ? 'aunt' : 'parent\u2019s sibling', x === 'm' ? 'brother' : x === 'f' ? 'sister' : 'sibling');
-      if (s.family) { a.branch = 'fam:' + s.family; a.branchLabel = famLabel(s.family); }
-      (a.p.children || []).filter(k => byId.has(k)).forEach(k => { const y = byId.get(k).sex, c = addSide(k, 'cousin', a, si, 'cousin', y === 'm' ? 'son' : y === 'f' ? 'daughter' : 'child'); c.branch = a.branch; c.branchLabel = a.branchLabel; a.sideKids.push(c); });
-    });
-  }));
+  const spouse = id => word(id, 'husband', 'wife', 'partner'), mateOf = id => K.mates(id).find(m => !taken.has(m));
+  const pm = mateOf(rootId), partner = pm ? make(pm, { kin: 'partner', via: root, kinRel: me + ' ' + spouse(pm) }) : null;
+  const LABEL = {
+    desc: (l, id) => greats(l + 1, word(id, 'son', 'daughter', 'child')),
+    sib: (l, id) => l === 0 ? word(id, 'brother', 'sister', 'sibling') : l === 1 ? word(id, 'nephew', 'niece', 'niece or nephew') : greats(l, word(id, 'nephew', 'niece', 'niece or nephew')),
+    aunt: (l, id) => l === 0 ? word(id, 'uncle', 'aunt', 'parent\u2019s sibling') : l === 1 ? 'cousin' : l === 2 ? 'cousin\u2019s child' : 'cousin\u2019s descendant'
+  };
+  function grow(id, group, via, level, set, family, what) {
+    const label = LABEL[group](level, id), of = via === root || via.depth === 1 ? firstName(via.p) : via.p.name;
+    const n = make(id, { side: group, level, via, set, kinRel: me + ' ' + label, rowRel: poss(of) + ' ' + what, branch: family ? 'fam:' + family : null, branchLabel: family ? famLabel(family) : null }); side.push(n);
+    const m = mateOf(id); if (m) { n.mate = make(m, { side: group, level, isMate: true, via: n, set, kinRel: me + ' ' + (level === 0 && group !== 'aunt' && byId.get(m).sex ? group === 'desc' ? word(m, 'son-in-law', 'daughter-in-law') : word(m, 'brother-in-law', 'sister-in-law') : poss(label) + ' ' + spouse(m)), rowRel: poss(n.p.name) + ' ' + spouse(m) }); side.push(n.mate); }
+    K.kids(id).forEach(k => { if (!taken.has(k)) n.sideKids.push(grow(k, group, n, level + 1, set, family, word(k, 'son', 'daughter', 'child'))); });
+    return n;
+  }
+  const collect = (group, host, up, family, set, ids, what) => { const items = []; ids.forEach(id => { if (!taken.has(id)) items.push(grow(id, group, host, 0, set, family, what(id))); }); if (items.length) groups.push({ group, host, up, family, set, items }); };
+  const sibling = id => word(id, 'brother', 'sister', 'sibling');
+  collect('desc', root, false, null, 0, K.kids(rootId), id => word(id, 'son', 'daughter', 'child'));
+  K.sets(rootId).forEach((s, si) => { if (shown(s)) collect('sib', root, true, s.family, si, K.siblings(rootId, s), sibling); });
+  root.parents.forEach((par, i) => K.sets(par.id).forEach((s, si) => { if (shown(s)) collect('aunt', par, i === 0 && root.parents.length > 1, s.family, si, K.siblings(par.id, s), sibling); }));
   const known = nodes.filter(n => !n.est);
   nodes.forEach(n => { n.sub = [n.p.years, n.setLabel ? n.setLabel.toLowerCase() + ' ' + n.role : null, n.hidden ? '+' + n.hidden + ' more' : null, n.rowRel || n.kinRel || null].filter(Boolean).join(' \u00b7 '); });
-  return { root, nodes, partner, kids, kin, side, sibs: n => side.filter(a => a.side === 'sibling' && a.via === n), depth: Math.max(...nodes.map(n => n.depth)), minYear: Math.min(...nodes.map(n => n.year)), earliest: known.length ? Math.min(...known.map(n => n.year)) : null };
+  const descendants = side.filter(n => n.side === 'desc' && !n.isMate);
+  return { root, nodes, partner, side, groups, descendants, ancestors: nodes.length - 1 - (partner ? 1 : 0) - side.length, depth: Math.max(...nodes.map(n => n.depth)), minYear: Math.min(...nodes.map(n => n.year)), earliest: known.length ? Math.min(...known.map(n => n.year)) : null };
 }
 // Where someone lived, in order. Uses the config's "journey" steps; without them, reads "Born X. Died Y." out of the place line.
 function journeyOf(n) {
@@ -125,8 +159,6 @@ function elbow(x0, y0, bx, x1, y1) {
   const s = Math.sign(dy), a = Math.sign(bx - x0) || 1, b = Math.sign(x1 - bx) || 1, r = Math.min(12, Math.abs(dy) / 2, Math.abs(bx - x0), Math.abs(x1 - bx));
   return `M${f1(x0)} ${f1(y0)}H${f1(bx - a * r)}Q${f1(bx)} ${f1(y0)} ${f1(bx)} ${f1(y0 + s * r)}V${f1(y1 - s * r)}Q${f1(bx)} ${f1(y1)} ${f1(bx + b * r)} ${f1(y1)}H${f1(x1)}`;
 }
-// The starting person's parents, and which way their brothers and sisters run: the first parent's upward, the last one's downward.
-const root0Parents = model => model.root.parents.map((par, i, all) => ({ par, up: i === 0 && all.length > 1 }));
 // Brothers and sisters share one trunk at x = bx that ends at (ex, ey), or on the trunk itself when ex is null. Each draws only its own stretch, so the trunk
 // keeps an even weight; the whole way back to the parent is a second, unseen line that lights up when that person is chosen.
 const stub = (x, y, bx, y1) => { const s = Math.sign(y1 - y), t = Math.sign(bx - x) || 1, r = Math.min(8, Math.abs(y1 - y), Math.abs(bx - x)); return `M${f1(x)} ${f1(y)}H${f1(bx - t * r)}Q${f1(bx)} ${f1(y)} ${f1(bx)} ${f1(y + s * r)}V${f1(y1)}`; };
@@ -157,54 +189,63 @@ function layoutTree(model) {
   model.root.y = 0;
   (function place(n) { n.x = n.depth * PITCH; n.w = W; n.h = CARD_H; n.cx = n.x + W / 2; n.cy = n.y; n.parents.forEach(q => { q.y = n.y + q.rel; place(q); }); })(model.root);
   const links = model.nodes.filter(n => n.child).map(n => ({ n, d: elbow(n.child.x + W, n.child.y, n.child.x + W + 36, n.x, n.y) }));
-  // the household: partner under the starting person, children one column to the left, joined to both parents
-  const r0 = model.root, q = model.partner, put = (n, x, y) => { n.x = x; n.y = y; n.w = W; n.h = CARD_H; n.cx = x + W / 2; n.cy = y; };
-  if (q) { put(q, r0.x, r0.y + CARD_H + 14); links.push({ n: q, d: `M${f1(r0.x + 31)} ${f1(r0.y + CARD_H / 2)}V${f1(q.y - CARD_H / 2)}` }); }
-  model.kids.forEach((k, i) => {
-    put(k, r0.x - PITCH, (q ? (r0.y + q.y) / 2 : r0.y) + (i - (model.kids.length - 1) / 2) * (CARD_H + 12));
-    links.push({ n: k, d: elbow(k.x + W, k.y, k.x + W + 36, r0.x, r0.y) }); if (q) links.push({ n: q, d: elbow(k.x + W, k.y, k.x + W + 36, q.x, q.y) });
-  });
-  // aunts and uncles continue the parents' column, away from the starting person; each one's children sit beside them in the first column
-  root0Parents(model).forEach(({ par, up }) => {
-    const sibs = model.sibs(par), G = 8, GAP = 18, tall = a => Math.max(1, a.sideKids.length) * (SIDE_H + G) - G;
-    let y = up ? par.y - CARD_H / 2 - 26 - sibs.reduce((t, a) => t + tall(a) + GAP, -GAP) : Math.max(par.y, q ? q.y : par.y) + CARD_H / 2 + 26;
-    sibs.forEach(a => {
-      const h = tall(a); put(a, par.x, y + h / 2); a.h = SIDE_H;
-      a.sideKids.forEach((c, i) => { put(c, r0.x, y + SIDE_H / 2 + i * (SIDE_H + G)); c.h = SIDE_H; });
-      links.push(...trunk(a.sideKids.map(c => ({ n: c, x: c.x + W, y: c.y })), r0.x + W + 36, a.x, a.y)); y += h + GAP;
-    });
-    links.push(...trunk(sibs.map(a => ({ n: a, x: a.x + W, y: a.y })), par.x + W + 36, par.x + W, par.y));
+  // Everyone else: partner under the starting person, descendants in columns to the left, brothers and sisters above. The parents' brothers and sisters continue
+  // the parents' column away from the starting person. In every group a person's children sit one column to their left.
+  const r0 = model.root, q = model.partner, G = 8, GAP = 18, put = (n, x, y, h) => { n.x = x; n.y = y; n.w = W; n.h = h; n.cx = x + W / 2; n.cy = y; };
+  if (q) { put(q, r0.x, r0.y + CARD_H + 14, CARD_H); links.push({ n: q, d: `M${f1(r0.x + 31)} ${f1(r0.y + CARD_H / 2)}V${f1(q.y - CARD_H / 2)}` }); }
+  const cardOf = n => n.side === 'desc' ? CARD_H : SIDE_H, own = n => cardOf(n) * (n.mate ? 2 : 1) + (n.mate ? 6 : 0), stack = (ns, gap) => ns.reduce((t, n) => t + tall(n) + gap, -gap), tall = n => Math.max(own(n), n.sideKids.length ? stack(n.sideKids, G) : 0);
+  let left = 0;
+  function grove(n, x, top) {
+    const h = cardOf(n), t = tall(n), y0 = top + (t - own(n)) / 2; left = Math.min(left, x); put(n, x, y0 + h / 2, h);
+    if (n.mate) { put(n.mate, x, n.y + h + 6, h); links.push({ n: n.mate, d: `M${f1(x + 26)} ${f1(n.y + h / 2)}V${f1(n.mate.y - h / 2)}` }); }
+    if (!n.sideKids.length) return;
+    let y = top + (t - stack(n.sideKids, G)) / 2; n.sideKids.forEach(k => { grove(k, x - PITCH, y); y += tall(k) + G; });
+    links.push(...trunk(n.sideKids.map(k => ({ n: k, x: k.x + W, y: k.y })), x - 36, n.x, n.y));
+  }
+  let upper = r0.y - CARD_H / 2, lower = (q || r0).y + CARD_H / 2;
+  model.groups.forEach(({ group, host, up, set, items }) => {
+    const H = stack(items, GAP), col = group === 'desc' ? -1 : host === r0 ? 0 : 1; let y;
+    if (group === 'desc') { y = items.length > 1 ? (upper + lower) / 2 - H / 2 : r0.y - cardOf(items[0]) / 2 - (H - own(items[0])) / 2; upper = Math.min(upper, y); lower = Math.max(lower, y + H); }
+    else if (host === r0) { y = upper - 26 - H; upper = y; }
+    else if (up) { y = Math.min(upper, host.y - CARD_H / 2) - 26 - H; upper = y; }
+    else { y = Math.max(lower, host.y + CARD_H / 2) + 26; lower = y + H; }
+    items.forEach(a => { grove(a, col * PITCH, y); y += tall(a) + GAP; });
+    const to = group === 'desc' ? r0 : host === r0 ? r0.parents.find(p => p.set === set) : null, bx = col * PITCH + W + 36;
+    links.push(...trunk(items.map(a => ({ n: a, x: a.x + W, y: a.y })), bx, to ? to.x : host.x + W, to ? to.y : host.y));
   });
   const ys = model.nodes.map(n => n.y), y0 = Math.min(...ys) - CARD_H / 2, y1 = Math.max(...ys) + CARD_H / 2;
-  return { links, spans: [], W, PITCH, bounds: { x0: model.kids.length ? -PITCH : 0, y0: y0 - 46, x1: model.depth * PITCH + W, y1 } };
+  return { links, spans: [], W, PITCH, bounds: { x0: left, y0: y0 - 46, x1: model.depth * PITCH + W, y1 } };
 }
 // One row per person, placed by birth year, with a line for the lifespan. Each person sits between their father's and mother's rows.
 function layoutTimeline(model) {
-  let row = 0;
-  (function inorder(n) { const h = Math.ceil(n.parents.length / 2); n.parents.slice(0, h).forEach(inorder); const up = model.root.parents.length > 1 && n === model.root.parents[0], beside = () => model.sibs(n).forEach(a => { a.row = row++; a.sideKids.forEach(c => { c.row = row++; }); }); if (up) beside(); n.row = row++; if (!up) beside(); if (n === model.root) { if (model.partner && !model.partner.est) model.partner.row = row++; model.kids.forEach(k => { k.row = row++; }); } n.parents.slice(h).forEach(inorder); })(model.root);
-  if (model.partner && model.partner.est) model.partner.row = model.root.row;
+  let row = 0; const r0 = model.root, q = model.partner;
+  const family = n => { n.row = row++; if (n.mate) n.mate.row = row++; n.sideKids.forEach(family); }, beside = n => model.groups.filter(g => g.host === n).forEach(g => g.items.forEach(family));
+  (function inorder(n) {
+    const h = Math.ceil(n.parents.length / 2), up = r0.parents.length > 1 && n === r0.parents[0];
+    n.parents.slice(0, h).forEach(inorder); if (up) beside(n); n.row = row++; if (n === r0 && q) q.row = row++; if (!up) beside(n); n.parents.slice(h).forEach(inorder);
+  })(r0);
   const spans = [];
   model.nodes.forEach(n => {
     n.nameW = width(n.p.name, FONT.pill); n.yrs = n.est ? '' : (n.p.years || '');
     n.x = (n.year - model.minYear) * PXY; n.y = n.row * ROW; n.h = PILL_H; n.w = 30 + n.nameW + (n.yrs ? 9 + width(n.yrs, FONT.sub) : 0) + 13; n.cx = n.x + n.w / 2; n.cy = n.y;
     if (!n.est && n.death) spans.push({ n, x: (n.death - model.minYear) * PXY, y: n.y, d: `M${f1(n.x + n.w)} ${f1(n.y)}H${f1((n.death - model.minYear) * PXY)}`, short: (n.death - model.minYear) * PXY <= n.x + n.w + 4 });
   });
-  // the household: a partner with a known birth year sits on the line below the starting person, at that year; one without sits just after them on the same line. Children go on the lines below, hung from the join.
-  const r0 = model.root, q = model.partner, own = q && !q.est, jx = own ? q.x + 14 : r0.x + r0.w + (q ? 9 : -14), kinLinks = [];
-  if (own) kinLinks.push({ n: q, d: `M${f1(q.x + 14)} ${f1(r0.y)}V${f1(q.y)}` });
-  else if (q) { q.x = r0.x + r0.w + 18; q.cx = q.x + q.w / 2; kinLinks.push({ n: q, d: `M${f1(r0.x + r0.w)} ${f1(r0.y)}H${f1(q.x)}` }); }
-  model.kids.forEach(k => { k.x = jx - 14; k.cx = k.x + k.w / 2; kinLinks.push({ n: k, d: `M${f1(jx)} ${f1(r0.y)}V${f1(k.y)}` }); });
+  // partners sit on the next line, tied where the two overlap; children hang from their parent's left end
+  const sideLinks = [], trunks = new Map(), hung = (ns, n) => trunk(ns.map(k => ({ n: k, x: k.x, y: k.y })), n.x + 14, null, n.y + PILL_H / 2);
+  const wed = (n, m) => { const x = Math.min(Math.max(n.x, m.x) + 22, n.x + n.w - 10); sideLinks.push({ n: m, d: x >= m.x + 6 ? `M${f1(x)} ${f1(n.y + PILL_H / 2)}V${f1(m.y - PILL_H / 2)}` : `M${f1(x)} ${f1(n.y + PILL_H / 2)}V${f1(m.y)}H${f1(m.x)}` }); };
+  if (q) wed(r0, q);
+  model.side.forEach(n => { if (n.mate) wed(n, n.mate); if (n.sideKids.length) sideLinks.push(...hung(n.sideKids, n)); });
   // brothers and sisters hang from one trunk to their left, joined to the parents they share; two sets of parents get two trunks
-  const sideLinks = [], trunks = new Map();
-  model.root.parents.forEach(par => {
-    const sibs = model.sibs(par); [...new Set(sibs.map(a => a.set))].forEach((set, i) => {
-      const own = sibs.filter(a => a.set === set), vx = Math.min(par.x, ...sibs.map(a => a.x)) - 12 - 12 * i; trunks.set(par.id + set, vx);
-      sideLinks.push(...trunk(own.map(a => ({ n: a, x: a.x, y: a.y })), vx, null, par.y));
-    });
-    sibs.forEach(a => sideLinks.push(...trunk(a.sideKids.map(c => ({ n: c, x: c.x, y: c.y })), a.x + 14, null, a.y + PILL_H / 2)));
+  model.groups.forEach(({ group, host, set, items }) => {
+    if (group === 'desc') { sideLinks.push(...hung(items, r0)); return; }
+    const nth = [...trunks.keys()].filter(k => k.startsWith(host.id + '|')).length, vx = Math.min(host.x, ...items.map(a => a.x)) - 12 - 12 * nth; trunks.set(host.id + '|' + set, vx);
+    sideLinks.push(...trunk(items.map(a => ({ n: a, x: a.x, y: a.y })), vx, null, host.y));
   });
-  const joined = (n, c, vx, from) => from < vx - 14 ? elbow(from, n.y, vx, c.x, c.y) : stub(c.x, c.y, vx, n.y);
-  const links = model.nodes.filter(n => n.child).map(n => { const c = n.child, tv = trunks.get(c.id + n.set), vx = c.x + 14, from = n.x + n.w - 4; if (tv != null) return { n, d: joined(n, c, tv, from) }; return { n, d: from < vx ? elbow(from, n.y, vx, vx, c.y).replace(/H[\d.-]+$/, '') : `M${f1(vx)} ${f1(n.y)}V${f1(c.y)}` }; }).concat(kinLinks, sideLinks);
+  const links = model.nodes.filter(n => n.child).map(n => {
+    const c = n.child, tv = trunks.get(c.id + '|' + n.set), vx = c.x + 14, from = n.x + n.w - 4;
+    if (tv != null) return { n, d: from < tv - 14 ? elbow(from, n.y, tv, c.x, c.y) : stub(c.x, c.y, tv, n.y) };
+    return { n, d: from < vx ? elbow(from, n.y, vx, vx, c.y).replace(/H[\d.-]+$/, '') : `M${f1(vx)} ${f1(n.y)}V${f1(c.y)}` };
+  }).concat(sideLinks);
   return { links, spans, bounds: { x0: 0, y0: -PILL_H, x1: Math.max(...model.nodes.map(n => n.x + n.w)), y1: (row - 1) * ROW + PILL_H } };
 }
 // Fan: the starting person in the middle, one ring per generation. A wedge's share of the circle follows how many ancestors sit behind it.
@@ -251,31 +292,33 @@ function layoutFan(model) {
     ring.forEach(n => { n.ri = r; n.ro = r + w; n.rm = r + w / 2; n.am = (n.a0 + n.a1) / 2; n.cx = Math.cos(n.am) * n.rm; n.cy = Math.sin(n.am) * n.rm; });
     rings.push({ d, ri: r, ro: r + w }); r += w;
   }
-  const b = { x0: -R0, y0: -R0, x1: R0, y1: R0 };
-  // the household sits in the open side of the fan: partner touching the centre, a child tucked against them both
-  const q = model.partner, RP = 62, RK = 46, GAP = 5;
-  if (q) { q.r = RP; q.cx = -(R0 + RP + GAP); q.cy = 0; }
-  model.kids.forEach((k, i) => {
-    k.r = RK; const d1 = R0 + RK + GAP, D = R0 + RP + GAP, d2 = RP + RK + GAP, x = q ? (d2 * d2 - d1 * d1 - D * D) / (2 * D) : -d1, y = q ? Math.sqrt(d1 * d1 - x * x) : 0;
-    k.cx = x - (i >> 1) * (2 * RK + GAP); k.cy = i % 2 ? -y : y;
-  });
-  model.kin.forEach(n => { b.x0 = Math.min(b.x0, n.cx - n.r); b.x1 = Math.max(b.x1, n.cx + n.r); b.y0 = Math.min(b.y0, n.cy - n.r); b.y1 = Math.max(b.y1, n.cy + n.r); });
-  // aunts, uncles and cousins: two lists on the open side, level names all reading left to right, each list tied to its parent's wedge
-  b.home = b.x0; const links = [];
-  root0Parents(model).forEach(({ par, up }) => {
-    const sibs = model.sibs(par), dir = up ? -1 : 1, X = -(R0 + 2 * RP + GAP + 30), H = 22, STEP = 25, GAPY = 9; if (!sibs.length) return;
-    let y = up ? -(16 + sibs.reduce((t, a) => t + (1 + a.sideKids.length) * STEP + GAPY, -GAPY)) : 16;
-    const put = (n, right) => { n.w = 36 + n.nameW; n.h = H; n.x = right - n.w; n.y = y + STEP / 2; n.cx = n.x + n.w / 2; n.cy = n.y; y += STEP; b.x0 = Math.min(b.x0, n.x); b.y0 = Math.min(b.y0, n.y - H); b.y1 = Math.max(b.y1, n.y + H); };
-    const ay = dir * 92, edge = Math.cos(up ? par.a0 : par.a1) * 92;
-    sibs.forEach(a => {
-      put(a, X);
-      a.sideKids.forEach(c => put(c, X - 24)); y += GAPY;
-      links.push(...trunk(a.sideKids.map(c => ({ n: c, x: c.x + c.w, y: c.y })), X - 12, null, a.y + H / 2));
-    });
-    links.push(...trunk(sibs.map(a => ({ n: a, x: X, y: a.y })), X + 14, edge, ay));
+  const b = { x0: -R0, y0: -R0, x1: R0, y1: R0 }, q = model.partner, RP = 62, GAP = 5;
+  if (q) { q.r = RP; q.cx = -(R0 + RP + GAP); q.cy = 0; b.x0 = q.cx - RP; }
+  // Everyone beside the direct line goes in lists on the open side, level names all reading left to right: descendants level with the centre, brothers and sisters
+  // above them, then the first parent's brothers and sisters; the other parent's go below. Each list is tied back to the person it belongs to by its own lane.
+  b.home = b.x0; const links = [], heads = [], H = 22, STEP = 25, GAPY = 9, HEAD = 22, lone = model.groups.every(g => g.group === 'aunt');
+  const kinds = ['desc', 'sib', 'aunt'].filter(k => model.groups.some(g => g.group === k)), X = b.x0 - 16 - 14 - 10 * Math.max(0, kinds.length - 1), edge = b.x0;
+  const count = n => 1 + n.sideKids.reduce((t, k) => t + count(k), 0), tall = items => items.reduce((t, a) => t + count(a) * STEP + GAPY, -GAPY) + (lone ? 0 : HEAD);
+  const TITLE = { desc: g => g.items.some(a => a.sideKids.length) ? 'Descendants' : g.items.length > 1 ? 'Children' : ({ m: 'Son', f: 'Daughter' })[g.items[0].p.sex] || 'Child', sib: g => (g.items.every(a => a.p.sex === 'm') ? 'Brother' : g.items.every(a => a.p.sex === 'f') ? 'Sister' : 'Brothers and sister') + (g.items.length > 1 || !g.items.every(a => a.p.sex === g.items[0].p.sex) ? 's' : ''), aunt: g => poss(firstName(g.host.p)) + ' family' };
+  let upper = -16, lower = 16;
+  model.groups.forEach(g => {
+    const T = tall(g.items), lane = X + 14 + 10 * kinds.indexOf(g.group), par = g.host; let y;
+    if (g.group === 'desc') { y = -T / 2; upper = y - 14; lower = y + T + 14; }
+    else if (g.group === 'sib' || g.up) { if (g.group === 'aunt' && !lone) upper = Math.min(upper, -98); y = upper - T; upper = y - 14; }
+    else { if (!lone) lower = Math.max(lower, 98 - HEAD); y = lower; lower = y + T + 14; }
+    if (!lone) { heads.push({ x: X, y: y + 13, text: TITLE[g.group](g) + (g.family && g.group === 'sib' ? ' \u00b7 ' + g.items[0].branchLabel : '') }); b.y0 = Math.min(b.y0, y); y += HEAD; }
+    const put = (n, right, at) => { n.w = 36 + n.nameW; n.h = H; n.x = right - n.w; n.y = at; n.cx = n.x + n.w / 2; n.cy = at; b.x0 = Math.min(b.x0, n.x); b.y0 = Math.min(b.y0, at - H); b.y1 = Math.max(b.y1, at + H); };
+    const list = (n, lvl) => {
+      const right = X - 24 * lvl; put(n, right, y + STEP / 2); y += STEP;
+      if (n.mate) { put(n.mate, n.x - 12, n.y); links.push({ n: n.mate, d: `M${f1(n.x)} ${f1(n.y)}H${f1(n.x - 12)}` }); }
+      n.sideKids.forEach(k => list(k, lvl + 1)); links.push(...trunk(n.sideKids.map(k => ({ n: k, x: k.x + k.w, y: k.y })), right - 12, null, n.y + H / 2));
+    };
+    g.items.forEach(a => { list(a, 0); y += GAPY; });
+    const ty = g.group === 'desc' ? 0 : g.group === 'sib' ? -70 : (g.up ? -92 : 92), ex = g.group === 'desc' ? edge : g.group === 'sib' ? -Math.sqrt(R0 * R0 - 4900) : Math.cos(g.up ? par.a0 : par.a1) * 92;
+    links.push(...trunk(g.items.map(a => ({ n: a, x: X, y: a.y })), lane, ex, ty));
   });
   model.nodes.forEach(n => { if (!n.depth) return; for (let i = 0; i <= 8; i++) { const a = n.a0 + (n.a1 - n.a0) * i / 8, x = Math.cos(a) * n.ro, y = Math.sin(a) * n.ro; b.x0 = Math.min(b.x0, x); b.x1 = Math.max(b.x1, x); b.y0 = Math.min(b.y0, y); b.y1 = Math.max(b.y1, y); } });
-  return { links, spans: [], rings, bounds: b };
+  return { links, spans: [], rings, heads, listRight: X, bounds: b };
 }
 const polar = (r, a) => `${f1(Math.cos(a) * r)} ${f1(Math.sin(a) * r)}`;
 function wedgePath(n) {
@@ -291,23 +334,28 @@ async function main() {
   const LAYOUTS = { fan: layoutFan, tree: layoutTree, timeline: layoutTimeline };
   const chartCfg = Object.assign({ layout: 'fan', layouts: [{ id: 'fan', label: 'Fan' }, { id: 'tree', label: 'Tree' }, { id: 'timeline', label: 'Timeline' }] }, cfg.chart || {});
   chartCfg.layouts = chartCfg.layouts.filter(o => LAYOUTS[o.id]);
-  const rootPerson = cfg.people.find(p => p.id === cfg.root), rootFirst = rootPerson ? rootPerson.name.split(' ')[0] : 'Root', rootLast = rootPerson ? surname(rootPerson.name) : '';
+  const K = kinship(cfg); let rootFirst = '', rootLast = '';
   document.title = cfg.title || document.title;
   $('title').textContent = cfg.title || 'Family tree';
   $('dedication').textContent = cfg.dedication || '';
   $('gen-less').append(icon('minus')); $('gen-more').append(icon('plus')); $('z-out').append(icon('minus')); $('z-in').append(icon('plus'));
 
-  const famOpts = cfg.families && cfg.families.options ? cfg.families.options : null;
-  const full = buildModel(cfg, 'both', 99);
-  const branches = []; full.nodes.forEach(n => { if (n.branch && !branches.some(b => b.key === n.branch)) branches.push({ key: n.branch, label: n.branchLabel }); });
-  branches.forEach((b, i) => { b.color = HUES[i] || NEUTRAL; b.strength = HUES[i] ? 0.5 : 0.36; b.tint = mix(b.color, b.strength * 0.8); b.soft = mix(b.color, 0.6); });
+  const famOpts = cfg.families && cfg.families.options && cfg.families.toggle !== false ? cfg.families.options : null; // with "toggle": false, both sets always show
+  let full, branches;
+  // Everything that depends on who the chart starts from: the branches and their colours, how many generations there are, and whether the family toggle has anything to do.
+  function start(id) {
+    full = buildModel(cfg, K, id, 'both', 99); rootFirst = firstName(full.root.p); rootLast = surname(full.root.p.name);
+    branches = []; full.nodes.forEach(n => { if (n.branch && !branches.some(b => b.key === n.branch)) branches.push({ key: n.branch, label: n.branchLabel }); });
+    branches.forEach((b, i) => { b.color = HUES[i] || NEUTRAL; b.strength = HUES[i] ? 0.5 : 0.36; b.tint = mix(b.color, b.strength * 0.8); b.soft = mix(b.color, 0.6); });
+  }
+  start(cfg.root); const home = full, homeBranches = branches;
   const branchOf = n => branches.find(b => b.key === n.branch);
   const colorOf = n => (branchOf(n) || {}).color || ROOT_INK, softOf = n => (branchOf(n) || {}).soft || '#cfc8b5';
   // A branch is strongest next to the centre and fades to paper with each generation back, like ink thinning with age.
   const tintOf = n => { const b = branchOf(n); if (!b) return PAPER; const u = state.maxGens > 2 ? (n.depth - 2) / (state.maxGens - 2) : 0; return mix(b.color, b.strength * (1 - 0.64 * Math.pow(u, 0.8))); };
   const genYears = (m, d) => { const ys = m.nodes.filter(n => n.depth === d && !n.est && n.year).map(n => n.year); if (!ys.length) return ''; const a = Math.min(...ys), z = Math.max(...ys); return a === z ? 'born ' + a : 'born ' + a + '\u2013' + z; };
 
-  const state = { mode: 'both', layout: LAYOUTS[chartCfg.layout] ? chartCfg.layout : chartCfg.layouts[0].id, gens: full.depth, maxGens: full.depth, model: null, geo: null, sel: null };
+  const state = { mode: 'both', layout: LAYOUTS[chartCfg.layout] ? chartCfg.layout : chartCfg.layouts[0].id, root: cfg.root, gens: full.depth, maxGens: full.depth, model: null, geo: null, sel: null };
   if (famOpts) { state.mode = cfg.families.default || famOpts[0].id; const s = store.get('tree-family'); if (s && famOpts.some(o => o.id === s)) state.mode = s; }
   { const s = store.get('tree-view'); if (s && chartCfg.layouts.some(o => o.id === s)) state.layout = s; }
 
@@ -318,13 +366,30 @@ async function main() {
   const invalidate = () => { if (!pending) { pending = true; requestAnimationFrame(draw); } };
 
   /* ---- model, then marks ---- */
-  function rebuild(home) {
+  function rebuild(home, intro) {
     const keep = state.sel && state.sel.id;
-    const model = state.model = buildModel(cfg, state.mode, state.gens);
-    $('stats').textContent = (model.nodes.length - 1 - model.kin.length - model.side.length) + ' ancestors \u00b7 ' + (model.depth + 1) + ' generations' + (model.earliest ? ' \u00b7 earliest ' + model.earliest : '');
+    const model = state.model = buildModel(cfg, K, state.root, state.mode, state.gens);
+    const many = (n, one, more) => n + ' ' + (n === 1 ? one : more);
+    $('stats').textContent = [model.ancestors || model.root.p.id === cfg.root ? many(model.ancestors, 'ancestor', 'ancestors') : null, state.root !== cfg.root && model.descendants.length ? many(model.descendants.length, 'descendant', 'descendants') : null, model.depth && (state.root === cfg.root || !model.descendants.length) ? (model.depth + 1) + ' generations' : null, model.earliest && model.depth ? 'earliest ' + model.earliest : null].filter(Boolean).join(' \u00b7 ') || 'No parents recorded yet';
     $('gen-val').textContent = state.gens; $('gen-less').disabled = state.gens <= 1; $('gen-more').disabled = state.gens >= state.maxGens;
     state.sel = keep ? model.nodes.find(n => n.id === keep) || null : null;
-    render(home); buildPeople(); renderPerson();
+    render(home, intro); buildPeople(); renderPerson();
+  }
+  // Redraw the whole chart as someone else's: their ancestors in the fan, with their own partner, descendants, brothers and sisters, aunts, uncles and cousins beside it.
+  function centreOn(id, keepHash) {
+    if (!K.byId.has(id)) return;
+    if (id !== state.root) {
+      state.root = id; start(id); state.maxGens = Math.max(1, full.depth); state.gens = state.maxGens; state.sel = null; tip.hidden = true;
+      if (!keepHash) try { history.pushState(null, '', id === cfg.root ? location.pathname + location.search : '#' + encodeURIComponent(id)); } catch (e) { /* the link is a convenience */ }
+      rebuild(true, true);
+    } else { select(null); glide(homeView(), 420); }
+    centreUi();
+  }
+  function centreUi() {
+    const away = state.root !== cfg.root; $('centre-name').textContent = full.root.p.name;
+    if (!famOpts) return;
+    const both = full.nodes.find(n => n.setLabel); $('families').hidden = !both && !full.groups.some(g => g.family);
+    $('families-label').textContent = !away || !both ? cfg.families.label || 'Family' : poss(firstName(both.child.p)) + ' parents'; $('families').setAttribute('aria-label', $('families-label').textContent);
   }
   function marker(n, cx, cy, size, color) {
     const c = color || colorOf(n), h = size / 2;
@@ -359,14 +424,16 @@ async function main() {
     geo.links.forEach(l => { l.el = S('path', { d: l.d }, 'link' + (l.n.trunk && kind === 'tree' ? ' trunk' : '') + (l.n.p.link === 'lead' ? ' lead' : '') + (l.ghost ? ' ghost' : '')); linksG.append(l.el); });
     if (kind === 'tree') for (let d = 0; d <= m.depth; d++) {
       const g = S('g', { transform: `translate(${f1(d * geo.PITCH)} ${f1(geo.bounds.y0)})` }, 'colhead'), yrs = d ? genYears(m, d) : '';
-      g.append(S('text', { x: 1, y: 11 }, 'axis', !m.side.length || d > 1 ? genShort(d) : d ? 'PARENTS, AUNTS, UNCLES' : m.side.some(n => n.side === 'cousin') ? rootFirst.toUpperCase() + ' AND COUSINS' : genShort(d)), S('line', { x1: 0, y1: 20, x2: f1(geo.W), y2: 20 }, 'rule'));
+      g.append(S('text', { x: 1, y: 11 }, 'axis', d > 1 ? genShort(d) : d ? (m.groups.some(g => g.group === 'aunt') ? 'PARENTS, AUNTS, UNCLES' : genShort(d)) : [rootFirst, m.groups.some(g => g.group === 'sib') ? 'siblings' : null, m.side.some(n => n.side === 'aunt' && n.level === 1) ? 'cousins' : null].filter(Boolean).join(', ').toUpperCase()), S('line', { x1: 0, y1: 20, x2: f1(geo.W), y2: 20 }, 'rule'));
       if (yrs) g.append(S('text', { x: f1(geo.W - 1), y: 11, 'text-anchor': 'end' }, 'axis dim', yrs));
       nodesG.append(g);
     }
-    if (kind === 'tree' && m.kids.length) {
-      const g = S('g', { transform: `translate(${f1(-geo.PITCH)} ${f1(geo.bounds.y0)})` }, 'colhead');
-      g.append(S('text', { x: 1, y: 11 }, 'axis', m.kids.length > 1 ? 'CHILDREN' : 'CHILD'), S('line', { x1: 0, y1: 20, x2: f1(geo.W), y2: 20 }, 'rule')); nodesG.append(g);
+    if (kind === 'tree') for (let d = 1; -d * geo.PITCH >= geo.bounds.x0 - 1; d++) {
+      const own = m.side.some(n => n.side === 'desc' && n.level === d - 1), other = m.side.some(n => (n.side === 'sib' && n.level === d) || (n.side === 'aunt' && n.level === d + 1));
+      const text = own ? greats(d, 'children') + (other && d === 1 ? ', nieces, nephews' : '') : d === 1 ? 'nieces, nephews' : 'later generations';
+      const g = S('g', { transform: `translate(${f1(-d * geo.PITCH)} ${f1(geo.bounds.y0)})` }, 'colhead'); g.append(S('text', { x: 1, y: 11 }, 'axis', text.toUpperCase()), S('line', { x1: 0, y1: 20, x2: f1(geo.W), y2: 20 }, 'rule')); nodesG.append(g);
     }
+    (geo.heads || []).forEach(h => nodesG.append(S('text', { x: f1(h.x - 4), y: f1(h.y), 'text-anchor': 'end' }, 'axis listhead', h.text.toUpperCase())));
     const defs = S('defs'), hatch = S('pattern', { id: 'hatch', width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' });
     hatch.append(S('line', { x1: 0, y1: 0, x2: 0, y2: 6, stroke: ROOT_INK, 'stroke-opacity': 0.2, 'stroke-width': 1.3 })); defs.append(hatch); nodesG.append(defs);
     m.nodes.forEach((n, i) => {
@@ -375,11 +442,11 @@ async function main() {
         g = S('g', null, n.side ? 'n card' : 'n');
         if (n.side) {
           n.shape = S('rect', { x: f1(n.x), y: f1(n.y - n.h / 2), width: f1(n.w), height: n.h, rx: n.h / 2 }, 'bg');
-          g.append(n.shape, marker(n, n.x + 14, n.y, 8), S('text', { x: f1(n.x + 25), y: f1(n.y + 4.5) }, n.side === 'sibling' ? 'wl aunt' : 'wl', n.p.name));
+          g.append(n.shape, marker(n, n.x + 14, n.y, 8), S('text', { x: f1(n.x + 25), y: f1(n.y + 4.5) }, n.level === 0 && !n.isMate ? 'wl aunt' : 'wl', n.p.name));
         } else if (n.kin) {
-          const lines = width(n.p.name, FONT.root) > 2 * n.r - 30 ? n.split : [n.p.name], rows = n.kin === 'child' && n.p.tagline ? lines.concat(n.p.tagline) : lines, T = rows.length;
-          n.shape = S('circle', { cx: f1(n.cx), cy: f1(n.cy), r: n.r - 0.7, fill: PAPER }, 'wedge'); g.append(n.shape, S('circle', { cx: f1(n.cx), cy: f1(n.cy), r: n.r - 6 }, 'core' + (n.p.expected ? ' soon' : '')));
-          rows.forEach((t, j) => g.append(S('text', { 'text-anchor': 'middle', x: f1(n.cx), y: f1(n.cy + 5 + (j - (T - 1) / 2) * 16) }, j >= lines.length ? 'wl sm' : n.kin === 'partner' ? 'wl kin' : 'wl', t)));
+          const lines = width(n.p.name, FONT.root) > 2 * n.r - 30 ? n.split : [n.p.name], T = lines.length;
+          n.shape = S('circle', { cx: f1(n.cx), cy: f1(n.cy), r: n.r - 0.7, fill: PAPER }, 'wedge'); g.append(n.shape, S('circle', { cx: f1(n.cx), cy: f1(n.cy), r: n.r - 6 }, 'core'));
+          lines.forEach((t, j) => g.append(S('text', { 'text-anchor': 'middle', x: f1(n.cx), y: f1(n.cy + 5 + (j - (T - 1) / 2) * 16) }, 'wl kin', t)));
         } else if (n.mode === 'centre') {
           const lines = width(n.p.name, FONT.root) > 2 * R0 - 30 ? n.split : [n.p.name];
           n.shape = S('circle', { r: R0 - 0.7, fill: PAPER }, 'wedge'); g.append(n.shape, S('circle', { r: R0 - 7 }, 'core'));
@@ -405,10 +472,10 @@ async function main() {
         g = S('g', { transform: `translate(${f1(n.x)} ${f1(n.y - n.h / 2)})` }, 'n card');
         n.shape = S('rect', { width: f1(n.w), height: n.h, rx: 12 }, 'bg'); g.append(n.shape);
         if (lead) g.append(S('rect', { x: 3.5, y: 3.5, width: f1(n.w - 7), height: n.h - 7, rx: 9 }, 'dash'));
-        const small = (n.side ? [n.sub] : [n.p.tagline, n.sub]).filter(Boolean), y0 = (n.h - 12 - small.length * 15) / 2 + 12;
-        const fs = n.side ? 30 : 40, tx = n.side ? 52 : 62;
+        const slim = n.h < CARD_H, small = (slim ? [n.sub] : [n.p.tagline, n.sub]).filter(Boolean), y0 = (n.h - 12 - small.length * 15) / 2 + 12;
+        const fs = slim ? 30 : 40, tx = slim ? 52 : 62;
         g.append(face(n, defs, i, 11, (n.h - fs) / 2, fs), S('text', { x: tx, y: f1(y0) }, 'nm', n.p.name));
-        small.forEach((t, j) => g.append(S('text', { x: tx, y: f1(y0 + 16 + j * 15) }, j || !n.p.tagline || n.side ? 'sb' : 'sb tag', t)));
+        small.forEach((t, j) => g.append(S('text', { x: tx, y: f1(y0 + 16 + j * 15) }, j || !n.p.tagline || slim ? 'sb' : 'sb tag', t)));
       } else {
         g = S('g', { transform: `translate(${f1(n.x)} ${f1(n.y - n.h / 2)})` }, 'n card' + (n.est && !n.kin ? ' est' : ''));
         n.shape = S('rect', { width: f1(n.w), height: n.h, rx: n.h / 2 }, 'bg'); g.append(n.shape);
@@ -439,8 +506,14 @@ async function main() {
     const fit = fitView(), root = state.model.root, W = innerWidth, H = innerHeight, p = insets();
     if (fit.k >= 0.7) return fit;
     const k = W <= 820 ? 0.7 : 0.9, cy = p.top + (H - p.top - p.bottom) / 2;
-    if (state.layout === 'fan') { const k = W <= 820 ? 0.62 : 0.8; return { k, tx: Math.max(-(W <= 820 ? state.geo.bounds.home : state.geo.bounds.x0) * k + 24, W * 0.14), ty: p.top + (H - p.top - p.bottom) / 2 }; }
-    return state.layout === 'tree' ? { k, tx: p.side + 8 - (W <= 820 ? root.x : state.geo.bounds.x0) * k, ty: cy - root.y * k } : { k, tx: W - p.side - 20 - state.geo.bounds.x1 * k, ty: cy - root.y * k };
+    if (state.layout === 'fan') {
+      // on a wide screen the lists beside the centre are sized to fit between the title and the bottom controls
+      const list = state.model.side, lo = Math.min(0, ...list.map(n => n.y - 40)), hi = Math.max(0, ...list.map(n => n.y + 14)), room = H - p.top - p.bottom;
+      const k = W <= 820 ? 0.62 : clamp(room / (hi - lo || 1), 0.6, 0.8), mid = p.top + room / 2, ty = W <= 820 ? mid : room >= (hi - lo) * k - 1 ? clamp(mid, p.top - lo * k, H - p.bottom - hi * k) : p.top - lo * k;
+      return { k, tx: Math.max(Math.min(-(W <= 820 ? state.geo.bounds.home : state.geo.bounds.x0) * k + 24, W * (W <= 820 ? 1 : 0.5)), W * 0.14), ty };
+    }
+    if (state.layout === 'tree') return { k, tx: p.side + 8 - (W <= 820 ? root.x : Math.max(state.geo.bounds.x0, -state.geo.PITCH)) * k, ty: cy - root.y * k };
+    const tx = W - p.side - 20 - state.geo.bounds.x1 * k; return { k, tx: root.x * k + tx < p.side + 20 ? W * 0.3 - root.x * k : tx, ty: cy - root.y * k };
   }
   function glide(to, ms) {
     const token = ++animToken;
@@ -485,17 +558,18 @@ async function main() {
       // generations named along the fan's upper edge, like the scale on an instrument
       const c = Math.cos(FAN_START), s = Math.sin(FAN_START);
       // zoomed out, the lists of aunts, uncles and cousins move in under these labels, so the ones that would touch step aside
-      const sideTop = Math.min(0, ...m.side.map(n => n.y - n.h)), crowded = m.side.length && 235 * k < 165;
+      const sideTop = Math.min(0, ...m.side.map(n => n.y - n.h)), crowded = m.side.length && -state.geo.listRight * k < 165, box = document.querySelector('header').getBoundingClientRect();
       state.geo.rings.forEach(r => {
         const h = (r.ro - r.ri) * k; if (h < 13) return;
         const rm = (r.ri + r.ro) / 2, x = tx + c * rm * k, y = ty + s * rm * k; if (crowded && y > ty + sideTop * k - 18) return;
-        const yrs = h >= 27 ? genYears(m, r.d) : '';
+        const yrs = h >= 27 ? genYears(m, r.d) : '', wide = Math.max(width(genShort(r.d), FONT.g) * 1.12, yrs ? width(yrs, FONT.g) * 1.05 : 0);
+        if (y - 14 < box.bottom && x - 19 - wide < box.right + 4) return; // it would be cut off behind the title
         guidesG.append(S('line', { x1: f1(x - 5), y1: f1(y), x2: f1(x - 13), y2: f1(y) }, 'tick'), S('text', { x: f1(x - 19), y: f1(y + (yrs ? -1.5 : 3.5)), 'text-anchor': 'end' }, 'axis', genShort(r.d)));
         if (yrs) guidesG.append(S('text', { x: f1(x - 19), y: f1(y + 11), 'text-anchor': 'end' }, 'axis dim', yrs));
       });
     }
     if (state.layout === 'fan' && k < 0.44 && m.side.length) {
-      const text = m.side.some(n => n.side === 'cousin') ? 'Aunts, uncles and cousins' : 'Aunts and uncles', w = width(text, FONT.g) + 22, right = Math.max(...m.side.map(n => n.x + n.w)), low = Math.max(...m.side.map(n => n.y + n.h / 2));
+      const ks = new Set(m.groups.map(g => g.group)), text = ks.size > 1 ? 'Close family' : ks.has('desc') ? 'Descendants' : ks.has('sib') ? 'Brothers and sisters' : 'Aunts, uncles and cousins', w = width(text, FONT.g) + 22, right = Math.max(...m.side.map(n => n.x + n.w)), low = Math.max(...m.side.map(n => n.y + n.h / 2));
       const g = S('g', { transform: `translate(${f1(clamp(tx + right * k - w, 6, W - w - 6))} ${f1(ty + low * k + 10)})` }); g.append(S('rect', { width: f1(w), height: 24, rx: 12 }, 'band'), S('text', { x: 11, y: 16 }, 'gtext', text)); guidesG.append(g);
     }
     if (state.layout === 'fan' && k < 0.62) {
@@ -565,6 +639,7 @@ async function main() {
       });
       box.append(strip);
     } else if (shots[0]) { const t = [[shots[0].caption, shots[0].date].filter(Boolean).join(', '), shots[0].credit].filter(Boolean).join(' \u00b7 '); if (t) box.append(el('p', 'credit', 'Photo: ' + t)); }
+    if (n.id !== state.root) { const b = el('button', 'centre', 'See ' + poss(firstName(p)) + ' whole tree'); b.type = 'button'; b.onclick = () => centreOn(n.id); box.append(b); }
     (p.bio || '').split(/\n\s*\n/).filter(Boolean).forEach(t => box.append(el('p', 'body', t)));
     if (p.note) box.append(el('p', '', p.note));
     if (p.unconfirmed) box.append(el('p', 'unsure', 'Not yet confirmed. ' + p.unconfirmed));
@@ -591,8 +666,11 @@ async function main() {
     const nav = el('div', 'nav'), go = (m, role) => { const b = el('button'); b.type = 'button'; b.append(el('span', '', m.p.name), el('small', '', role)); b.onclick = () => select(m); nav.append(b); };
     n.parents.forEach(m => go(m, (m.setLabel ? m.setLabel + ' ' : '') + m.role));
     if (n.child) go(n.child, n.child.depth === 0 ? 'child' : 'child, toward ' + rootFirst);
-    if (n.via) go(n.via, n.side === 'cousin' ? 'parent' : n.via.p.sex === 'm' ? 'brother' : 'sister');
-    (n.sideKids || []).forEach(k => go(k, k.p.sex === 'm' ? 'son' : k.p.sex === 'f' ? 'daughter' : 'child'));
+    const as = (k, m, f, x) => k.p.sex === 'm' ? m : k.p.sex === 'f' ? f : x;
+    if (n.via) go(n.via, n.isMate || n.kin ? as(n.via, 'husband', 'wife', 'partner') : n.level === 0 && n.side !== 'desc' ? as(n.via, 'brother', 'sister', 'sibling') : as(n.via, 'father', 'mother', 'parent'));
+    if (n.mate) go(n.mate, as(n.mate, 'husband', 'wife', 'partner'));
+    if (n.depth === 0 && !n.side && !n.kin) { if (state.model.partner) go(state.model.partner, as(state.model.partner, 'husband', 'wife', 'partner')); state.model.groups.filter(g => g.group === 'desc').forEach(g => g.items.forEach(k => go(k, as(k, 'son', 'daughter', 'child')))); }
+    (n.sideKids || []).forEach(k => go(k, as(k, 'son', 'daughter', 'child')));
     if (nav.children.length) box.append(nav);
     box.scrollTop = 0;
   }
@@ -680,7 +758,7 @@ async function main() {
   }
   $('gen-less').onclick = () => { if (state.gens > 1) { state.gens--; rebuild(true); } };
   $('gen-more').onclick = () => { if (state.gens < state.maxGens) { state.gens++; rebuild(true); } };
-  const PANELS = ['people', 'sources', 'about', 'key'];
+  const PANELS = ['people', 'sources', 'key'];
   function toggle(id, open) {
     const box = $(id), on = open == null ? !box.classList.contains('open') : open; box.classList.toggle('open', on);
     $('btn-' + id).setAttribute('aria-expanded', String(on));
@@ -688,22 +766,22 @@ async function main() {
   }
   PANELS.forEach(id => { $('btn-' + id).onclick = () => toggle(id); });
 
+  // The directory: everyone in the family by last name. Choosing someone redraws the chart as theirs.
+  let dirTerm = '';
   function buildPeople() {
-    const list = $('people'), m = state.model; list.textContent = '';
-    const q = el('input'); q.type = 'search'; q.placeholder = 'Find a person'; q.setAttribute('aria-label', 'Find a person');
-    const body = el('div'); list.append(closer('Close people list', () => toggle('people', false)), q, body);
+    const list = $('people'), top = list.scrollTop; list.textContent = '';
+    const q = el('input'); q.type = 'search'; q.placeholder = 'Find a person'; q.value = dirTerm; q.setAttribute('aria-label', 'Find a person');
+    const body = el('div'); list.append(closer('Close the list', () => toggle('people', false)), q, el('p', 'dirhint', 'Whose tree do you want to see? Choose anyone to put them at the center.'), body);
+    const near = [home.root, home.partner, ...home.root.parents].filter(Boolean).map(n => n.p), last = p => surname(p.name).replace(/^[^\p{L}]+/u, '');
+    const born = p => parseYears(p.years).year || 9999, all = cfg.people.slice().sort((a, b) => last(a).localeCompare(last(b)) || born(b) % 9999 - born(a) % 9999 || a.name.localeCompare(b.name));
+    const row = p => { const li = el('li'), b = el('button'); b.type = 'button'; b.append(el('b', '', p.name), el('span', '', p.years || '')); b.firstChild.style.fontWeight = 400; if (p.id === state.root) { b.classList.add('here'); b.setAttribute('aria-current', 'true'); } b.onclick = () => { toggle('people', false); centreOn(p.id); }; li.append(b); return li; };
     const fill = () => {
-      body.textContent = ''; const term = q.value.trim().toLowerCase();
-      const groups = []; for (let d = 0; d <= m.depth; d++) { groups.push([genName(d), n => n.depth === d && !n.kin && !n.side]); if (d === 1) groups.push(['Aunts and uncles', n => n.side === 'sibling'], ['Cousins', n => n.side === 'cousin']); if (!d) groups.push([poss(rootFirst) + ' family', n => n.kin]); }
-      for (const [title, pick] of groups) {
-        const row = m.nodes.filter(n => pick(n) && (!term || n.p.name.toLowerCase().includes(term))); if (!row.length) continue;
-        body.append(el('h3', '', title)); const ul = el('ul');
-        row.forEach(n => { const li = el('li'), b = el('button'); b.type = 'button'; b.append(el('b', '', n.p.name)); b.firstChild.style.fontWeight = n.trunk ? 600 : 400; b.append(el('span', '', n.p.years || '')); b.onclick = () => { select(n, true); reveal(n, true); if (innerWidth <= 820) toggle('people', false); }; li.append(b); ul.append(li); });
-        body.append(ul);
-      }
-      if (!body.children.length) body.append(el('p', '', 'No one by that name on the chart.'));
+      body.textContent = ''; const term = dirTerm = q.value.trim().toLowerCase(), hits = all.filter(p => !term || p.name.toLowerCase().includes(term)), put = (title, ps) => { if (!ps.length) return; const ul = el('ul'); ps.forEach(p => ul.append(row(p))); body.append(el('h3', '', title), ul); };
+      if (!term) put('Closest family', near);
+      const letters = new Map(); hits.forEach(p => { const k = last(p)[0].toUpperCase(); (letters.get(k) || letters.set(k, []).get(k)).push(p); }); letters.forEach((ps, k) => put(k, ps));
+      if (!hits.length) body.append(el('p', '', 'No one by that name in the family.'));
     };
-    q.oninput = fill; fill();
+    q.oninput = fill; fill(); list.scrollTop = top;
   }
   function buildKey() {
     const box = $('key'), kind = state.layout; box.textContent = '';
@@ -716,15 +794,6 @@ async function main() {
     if (kind === 'fan') item('<rect x="2" y="1" width="7" height="14" rx="2" fill="#8fb0dc"/><rect x="10" y="1" width="7" height="14" rx="2" fill="#bccfe3"/><rect x="18" y="1" width="6" height="14" rx="2" fill="#dde2e0"/>', 'Paler: further back in time');
     if (kind === 'tree') item('<path d="M1 8H25" stroke="#1c2018" stroke-width="3"/>', 'Thick line: the ' + rootLast + ' name');
     if (kind === 'timeline') { item('<path d="M2 8H21" stroke="#7fa6dc" stroke-width="3" stroke-linecap="round"/><circle cx="22" cy="8" r="3" fill="#7fa6dc"/>', 'Line: lifespan, ending at the year of death'); item('<rect x="2.5" y="2.5" width="21" height="11" rx="5.5" fill="#b9b4a6" stroke="#6f7465" stroke-dasharray="3 3"/>', 'Faint: birth year unknown, placed by generation'); }
-  }
-  { // about
-    const a = cfg.about || {}, box = $('about');
-    box.append(closer('Close', () => toggle('about', false)), el('h2', '', 'About this chart'));
-    if (a.howToRead) box.append(el('p', 'body', a.howToRead));
-    if (a.gentleJohnstons) box.append(el('h3', '', 'The Gentle Johnstons'), el('p', '', a.gentleJohnstons));
-    if (a.stillToFind) { box.append(el('h3', '', 'Still to find')); const ul = el('ul'); a.stillToFind.forEach(t => ul.append(el('li', '', t))); box.append(ul); }
-    if (a.openQuestions && a.openQuestions.url) { const q = el('p', 'body'), k = el('a', '', a.openQuestions.label || 'Open questions'); k.href = a.openQuestions.url; k.target = '_blank'; k.rel = 'noopener'; q.append('Know an answer? Add it here: ', k, '.'); box.append(q); }
-    { const b = el('button', 'more', 'See every source'); b.type = 'button'; b.onclick = () => toggle('sources', true); box.append(el('h3', '', 'Where this comes from'), b); }
   }
 
   /* ---- sources: every record behind the chart, and the family papers that can be read here ---- */
@@ -770,16 +839,16 @@ async function main() {
   }
   {
     const box = $('sources'), groups = new Map(), PAPERS = 'Family papers', GENERAL = 'General';
-    const near = full.nodes.filter(n => n.depth < 2 && !n.side).map(n => n.p.name.split(' ')[0]), nearLabel = near.length > 1 ? near.slice(0, -1).join(', ') + ' and ' + near[near.length - 1] : near[0] || 'Start of the chart';
+    const near = home.nodes.filter(n => n.depth < 2 && !n.side).map(n => n.p.name.split(' ')[0]), nearLabel = near.length > 1 ? near.slice(0, -1).join(', ') + ' and ' + near[near.length - 1] : near[0] || 'Start of the chart';
     const put = (g, x, n) => { const m = groups.get(g) || groups.set(g, new Map()).get(g), key = (x.doc || '') + '|' + (x.url || '') + '|' + x.label; if (!m.has(key)) m.set(key, { key, x, who: [] }); if (n && !m.get(key).who.some(k => k.id === n.id)) m.get(key).who.push(n); };
-    [PAPERS, nearLabel, ...branches.map(b => b.label)].forEach(g => groups.set(g, new Map()));
-    full.nodes.forEach(n => (n.p.sources || []).forEach(x => put(x.url ? (n.branchLabel || nearLabel) : PAPERS, x, n)));
+    [PAPERS, nearLabel, ...homeBranches.map(b => b.label)].forEach(g => groups.set(g, new Map()));
+    home.nodes.forEach(n => (n.p.sources || []).forEach(x => put(x.url ? (n.branchLabel || nearLabel) : PAPERS, x, n)));
     const cited = new Set(); groups.forEach(m => m.forEach(e => { if (e.x.url) cited.add(e.x.url); }));
     ((cfg.about || {}).sources || []).forEach(x => { if (x.group) put(x.group, x, null); else if (!x.url) put(PAPERS, x, null); else if (!cited.has(x.url)) put(GENERAL, x, null); });
     const all = new Set(); groups.forEach(m => m.forEach(e => all.add(e.key)));
     const q = el('input'), body = el('div'); q.type = 'search'; q.placeholder = 'Find a source or a person'; q.setAttribute('aria-label', 'Find a source or a person');
     box.append(closer('Close sources', () => toggle('sources', false)), el('h2', '', 'Sources'), el('p', 'body', all.size + ' records, books and family papers stand behind this chart, listed by family line. Linked ones open where they are kept. Family papers can be read here.'), q, body);
-    const go = n => { const k = state.model.nodes.find(m => m.id === n.id); if (!k) return; toggle('sources', false); select(k, true); reveal(k, true); };
+    const go = n => { const k = state.model.nodes.find(m => m.id === n.id); toggle('sources', false); if (k) { select(k, true); reveal(k, true); return; } centreOn(cfg.root); const h = state.model.nodes.find(m => m.id === n.id); if (h) { select(h, true); reveal(h, true); } };
     const fill = () => {
       body.textContent = ''; const term = q.value.trim().toLowerCase();
       groups.forEach((m, g) => {
@@ -800,12 +869,14 @@ async function main() {
     q.oninput = fill; fill();
   }
 
-  rebuild(true);
+  const linked = () => { let id = ''; try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { /* not one of ours */ } return K.byId.has(id) ? id : cfg.root; };
+  rebuild(true); centreUi(); if (linked() !== cfg.root) centreOn(linked(), true);
+  const follow = () => { if (linked() !== state.root) centreOn(linked(), true); }; addEventListener('popstate', follow); addEventListener('hashchange', follow);
   addEventListener('resize', () => glide(homeView(), 0));
   // Text is measured to size every mark, so the chart stays hidden until the real fonts are in, then opens ring by ring.
   let shown = false; const show = () => { if (shown) return; shown = true; render(true, true); chart.classList.add('ready'); };
   if (document.fonts && document.fonts.load) Promise.all(Object.values(FONT).map(f => document.fonts.load(f))).then(show, show); setTimeout(show, 1500);
-  window.familyChart = { state, view, select: who => select(typeof who === 'string' ? state.model.nodes.find(n => n.id === who) || null : who), fit: () => glide(fitView(), 0) };
+  window.familyChart = { state, view, centreOn, select: who => select(typeof who === 'string' ? state.model.nodes.find(n => n.id === who) || null : who), fit: () => glide(fitView(), 0) };
 
   /* ---- backdrop: a still image named in the config ---- */
   const bd = cfg.backdrop || {};

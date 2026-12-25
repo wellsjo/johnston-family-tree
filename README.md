@@ -77,14 +77,14 @@ Rules of thumb: never name people in a photo from their faces, only from caption
 - `years`: `"1900–1980"`, `"born 1950"` or `"died 1946"`. The first four-digit number in a photo's `date` sets its order.
 - `face` is a square crop used as the small portrait. `cover: true` picks which photo is the portrait; otherwise the oldest is used.
 - `link` is `record` when the tie to the next generation comes from a record, book or family account, and `lead` when it still needs checking.
-- `parentSets` replaces `father`/`mother` when someone has two sets of parents (birth and adoptive): `[{ "family": "birth", "label": "Birth", "father": "...", "mother": "..." }, ...]`. The `families` block at the top of the file names the choices for the toggle.
+- `parentSets` replaces `father`/`mother` when someone has two sets of parents (birth and adoptive): `[{ "family": "birth", "label": "Birth", "father": "...", "mother": "..." }, ...]`. The `families` block at the top of the file names the choices for the toggle. With `"toggle": false` there, as now, the choices are hidden and both sets are always drawn; set it to `true` to bring them back.
 - A source with `"doc": "key"` instead of `url` opens a paper from the top-level `documents` block inside the page.
 
 ## The top of the config
 
-- `root`: the id of the person the chart starts from.
-- On the root person, `"partner": "id"` and `"children": ["id"]` draw a spouse and children beside them in all three views. They are people in the list like anyone else.
-- `"siblings": ["id"]` on either of the root person's parents draws that parent's brothers and sisters, oldest first, in all three views; each sibling's own `"children": ["id"]` draws the cousins. For a parent with `parentSets`, put `siblings` inside the set they belong to, so they follow the birth/adoptive toggle. They are not counted as ancestors.
+- `root`: the id of the person the chart opens on. Anyone can be put at the centre from the name at the top left, from the button on their card, or by adding their id to the address, as in `#bill`. Everything around them (partner, descendants, brothers and sisters, aunts, uncles, cousins) is worked out from the links between people.
+- `"partner": "id"` and `"children": ["id"]` on a person record a spouse and children. Parents named in `father` and `mother` are linked to their children already. They are people in the list like anyone else.
+- `"siblings": ["id"]` on a person records brothers and sisters who share their parents, so the parents need not be repeated on each one; each sibling's own `"children": ["id"]` gives the cousins. For a parent with `parentSets`, put `siblings` inside the set they belong to, so they follow the birth/adoptive toggle. They are not counted as ancestors.
 - `"placedAt": 1960` puts one of them near that year on the timeline when the birth year is not known (drawn faintly, never shown as a date). Leave `sex` out if no source says; the marker is then a diamond.
-- `about.sources`: links for the Sources page. `{ "label", "url", "note", "group" }`; `group` gives the heading they are listed under and `note` is a line of explanation.
+- `about.sources`: links for the Sources page. `{ "label", "url", "note", "group" }`; `group` gives the heading they are listed under and `note` is a line of explanation. The other entries under `about` (`stillToFind`, `gentleJohnstons`, `openQuestions`) are notes for whoever edits the file and are not shown on the page.
 - `title`, `dedication`, `chart.layout` (`fan`, `tree` or `timeline`) set the heading and the opening view.

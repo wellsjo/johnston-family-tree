@@ -4,6 +4,7 @@
  "root": "wells",
  "families": {
   "label": "Mom’s parents",
+  "toggle": false,
   "default": "both",
   "options": [
    {
@@ -4523,7 +4524,6 @@
   }
  ],
  "about": {
-  "howToRead": "Wells is at the centre of the fan, and each ring out is one generation older. Colour shows the branch of the family, and it pales with each generation back. A plain card or wedge means the link comes from family emails, an obituary, a record or a published genealogy. A dashed or hatched one comes from a volunteer-compiled tree or an indirect match and still needs checking. Squares are men and circles are women, and in the tree the heavier line follows the Johnston name. Bill’s and Vickie’s brothers and sisters, with their children, sit beside them: aunts, uncles and cousins, not ancestors, so they are not in the count. Living people are shown with only a few details. On the timeline, people with no known birth year are placed by generation and drawn faintly.",
   "gentleJohnstons": "Three books share this title. Yours is Henry Poellnitz Johnston’s “The Gentle Johnstons and Their Kin” (1966): its index lists George Sim Johnston and Marguerite Aden on page 337, and it carries the line back to George Johnston, who died at Hawfields, North Carolina, in 1762. This was checked from the index and short excerpts only, so page 337 itself is still worth reading.",
   "stillToFind": [
    "Alyce Templeman’s maiden name and parents. Her children would know.",
