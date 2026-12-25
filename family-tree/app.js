@@ -143,17 +143,18 @@ function layoutTree(model) {
 // One row per person, placed by birth year, with a line for the lifespan. Each person sits between their father's and mother's rows.
 function layoutTimeline(model) {
   let row = 0;
-  (function inorder(n) { const h = Math.ceil(n.parents.length / 2); n.parents.slice(0, h).forEach(inorder); n.row = row++; if (n === model.root) model.kids.forEach(k => { k.row = row++; }); n.parents.slice(h).forEach(inorder); })(model.root);
-  if (model.partner) model.partner.row = model.root.row;
+  (function inorder(n) { const h = Math.ceil(n.parents.length / 2); n.parents.slice(0, h).forEach(inorder); n.row = row++; if (n === model.root) { if (model.partner && !model.partner.est) model.partner.row = row++; model.kids.forEach(k => { k.row = row++; }); } n.parents.slice(h).forEach(inorder); })(model.root);
+  if (model.partner && model.partner.est) model.partner.row = model.root.row;
   const spans = [];
   model.nodes.forEach(n => {
     n.nameW = width(n.p.name, FONT.pill); n.yrs = n.est ? '' : (n.p.years || '');
     n.x = (n.year - model.minYear) * PXY; n.y = n.row * ROW; n.h = PILL_H; n.w = 30 + n.nameW + (n.yrs ? 9 + width(n.yrs, FONT.sub) : 0) + 13; n.cx = n.x + n.w / 2; n.cy = n.y;
     if (!n.est && n.death) spans.push({ n, x: (n.death - model.minYear) * PXY, y: n.y, d: `M${f1(n.x + n.w)} ${f1(n.y)}H${f1((n.death - model.minYear) * PXY)}`, short: (n.death - model.minYear) * PXY <= n.x + n.w + 4 });
   });
-  // the household: partner on the same line just after the starting person, children on the lines below, hung from the join between the two
-  const r0 = model.root, q = model.partner, jx = r0.x + r0.w + (q ? 9 : -14), kinLinks = [];
-  if (q) { q.x = r0.x + r0.w + 18; q.cx = q.x + q.w / 2; kinLinks.push({ n: q, d: `M${f1(r0.x + r0.w)} ${f1(r0.y)}H${f1(q.x)}` }); }
+  // the household: a partner with a known birth year sits on the line below the starting person, at that year; one without sits just after them on the same line. Children go on the lines below, hung from the join.
+  const r0 = model.root, q = model.partner, own = q && !q.est, jx = own ? q.x + 14 : r0.x + r0.w + (q ? 9 : -14), kinLinks = [];
+  if (own) kinLinks.push({ n: q, d: `M${f1(q.x + 14)} ${f1(r0.y)}V${f1(q.y)}` });
+  else if (q) { q.x = r0.x + r0.w + 18; q.cx = q.x + q.w / 2; kinLinks.push({ n: q, d: `M${f1(r0.x + r0.w)} ${f1(r0.y)}H${f1(q.x)}` }); }
   model.kids.forEach(k => { k.x = jx - 14; k.cx = k.x + k.w / 2; kinLinks.push({ n: k, d: `M${f1(jx)} ${f1(r0.y)}V${f1(k.y)}` }); });
   const links = model.nodes.filter(n => n.child).map(n => { const c = n.child, vx = c.x + 14, from = n.x + n.w - 4; return { n, d: from < vx - 14 ? elbow(from, n.y, vx, vx, c.y).replace(/H[\d.-]+$/, '') : `M${f1(vx)} ${f1(n.y)}V${f1(c.y)}` }; }).concat(kinLinks);
   return { links, spans, bounds: { x0: 0, y0: -PILL_H, x1: Math.max(...model.nodes.map(n => n.x + n.w)), y1: (row - 1) * ROW + PILL_H } };

@@ -3976,8 +3976,9 @@
    "id": "mariia",
    "name": "Mariia Johnston",
    "sex": "f",
+   "years": "born 1994",
    "living": true,
-   "bio": "Mariia Johnston, born Mariia Sliusarenko, comes from Kaniv, a town on the Dnipro river in central Ukraine. Her birthday is 2 October. She went to college in Bulgaria and moved to Florida in the 2010s.\n\nShe and Wells had their wedding at the Living Sculpture Sanctuary in Davie, Florida, on 18 May 2025, with a welcome party in Fort Lauderdale the evening before; her parents and her brother were there, and so was the dog, Mello, who was in the photographs. Mariia and Wells live in Delray Beach.",
+   "bio": "Mariia Johnston, née Sliusarenko, was born on 2 October 1994 in Kaniv, a town on the Dnipro river in central Ukraine. She went to college in Bulgaria and moved to Florida in the 2010s.\n\nShe and Wells had their wedding at the Living Sculpture Sanctuary in Davie, Florida, on 18 May 2025, with a welcome party in Fort Lauderdale the evening before; her parents and her brother were there, and so was the dog, Mello, who was in the photographs. Mariia and Wells live in Delray Beach.",
    "relatives": [
     {
      "label": "Husband",
@@ -3999,6 +4000,7 @@
    "unconfirmed": "Her profile lists Cardiff Metropolitan University; whether that was her college in Bulgaria, what she studied and the year she moved to Florida are still to be asked.",
    "journey": [
     {
+     "year": "1994",
      "place": "Kaniv, Ukraine",
      "what": "Born here"
     },
