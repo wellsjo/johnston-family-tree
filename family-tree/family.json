@@ -1,6 +1,10 @@
 {
  "title": "Johnston family tree",
  "dedication": "For Mom and Dad, Christmas 2026",
+ "edits": {
+  "mailbox": "wellsjohnston",
+  "at": "gmail.com"
+ },
  "root": "wells",
  "families": {
   "label": "Mom’s parents",
@@ -74,7 +78,8 @@
     },
     {
      "place": "Ross, California",
-     "what": "The Branson School"
+     "what": "The Branson School",
+     "visit": true
     },
     {
      "year": "2008–2012",
@@ -89,7 +94,8 @@
     {
      "year": "2025",
      "place": "Davie, Florida",
-     "what": "Married Mariia Sliusarenko, 18 May"
+     "what": "Married Mariia Sliusarenko, 18 May",
+     "visit": true
     },
     {
      "year": "2026",
@@ -192,20 +198,24 @@
     },
     {
      "place": "New York, New York",
-     "what": "Grew up, the second of four brothers"
+     "what": "Grew up, the second of four brothers",
+     "placedAt": 1953
     },
     {
      "year": "1971",
      "place": "Wallingford, Connecticut",
-     "what": "Graduated from Choate"
+     "what": "Graduated from Choate",
+     "placedAt": 1967
     },
     {
      "place": "Cambridge, Massachusetts",
-     "what": "Harvard"
+     "what": "Harvard",
+     "placedAt": 1971
     },
     {
      "place": "Stanford, California",
-     "what": "Stanford Graduate School of Business"
+     "what": "Stanford Graduate School of Business",
+     "placedAt": 1979
     },
     {
      "what": "Married Vickie Eidell"
@@ -235,7 +245,8 @@
     },
     {
      "place": "Southampton, New York",
-     "what": "Summers"
+     "what": "Summers",
+     "visit": true
     }
    ],
    "sources": [
@@ -381,19 +392,23 @@
     },
     {
      "place": "Monterey, California",
-     "what": "Santa Catalina School, for high school"
+     "what": "Santa Catalina School, for high school",
+     "placedAt": 1966
     },
     {
      "place": "Stanford, California",
-     "what": "Stanford University"
+     "what": "Stanford University",
+     "placedAt": 1970
     },
     {
      "place": "Boston, Massachusetts",
-     "what": "Harvard Business School"
+     "what": "Harvard Business School",
+     "placedAt": 1977
     },
     {
      "place": "New York, New York",
-     "what": "Worked on Wall Street for ten years"
+     "what": "Worked on Wall Street for ten years",
+     "placedAt": 1980
     },
     {
      "what": "Married Bill Johnston"
@@ -419,7 +434,8 @@
     },
     {
      "place": "West Palm Beach, Florida",
-     "what": "Ran the pro shop at the National Croquet Center"
+     "what": "Ran the pro shop at the National Croquet Center",
+     "visit": true
     },
     {
      "year": "2018",
@@ -427,7 +443,8 @@
     },
     {
      "place": "Southampton, New York",
-     "what": "Summers"
+     "what": "Summers",
+     "visit": true
     }
    ],
    "sources": [
@@ -597,7 +614,8 @@
     },
     {
      "place": "New York, New York",
-     "what": "Joined the investment firm Scudder, Stevens & Clark"
+     "what": "Joined the investment firm Scudder, Stevens & Clark",
+     "placedAt": 1950
     },
     {
      "year": "1951",
@@ -611,12 +629,14 @@
     },
     {
      "place": "New York, New York",
-     "what": "Raised four sons"
+     "what": "Raised four sons",
+     "placedAt": 1953
     },
     {
      "year": "1955",
      "place": "Southampton, New York",
-     "what": "Joined the National Golf Links; its president from 1978"
+     "what": "Joined the National Golf Links; its president from 1978",
+     "visit": true
     },
     {
      "year": "by 1989",
@@ -764,12 +784,14 @@
     },
     {
      "place": "New York, New York",
-     "what": "Raised four sons"
+     "what": "Raised four sons",
+     "placedAt": 1953
     },
     {
      "year": "1958",
      "place": "Southampton, New York",
-     "what": "Summer house, Sandpiper"
+     "what": "Summer house, Sandpiper",
+     "visit": true
     },
     {
      "year": "1970s",
@@ -949,7 +971,8 @@
     },
     {
      "place": "Memphis, Tennessee",
-     "what": "Home at 458 Avalon Street"
+     "what": "Home at 458 Avalon Street",
+     "placedAt": 1940
     },
     {
      "year": "1971",
@@ -999,7 +1022,8 @@
     },
     {
      "place": "Bowling Green, Kentucky",
-     "what": "Lived in Bowling Green as a child, and in Erwin, Tennessee"
+     "what": "Lived in Bowling Green as a child, and in Erwin, Tennessee",
+     "placedAt": 1903
     },
     {
      "year": "about 1912",
@@ -1013,7 +1037,8 @@
     },
     {
      "place": "Memphis, Tennessee",
-     "what": "Raised three children; later home at 458 Avalon Street"
+     "what": "Raised three children; later home at 458 Avalon Street",
+     "placedAt": 1928
     },
     {
      "year": "1988",
@@ -1059,15 +1084,18 @@
     },
     {
      "place": "McKenzie, Tennessee",
-     "what": "McTyeire Institute"
+     "what": "McTyeire Institute",
+     "placedAt": 1876
     },
     {
      "place": "Culleoka, Tennessee",
-     "what": "The Webb school"
+     "what": "The Webb school",
+     "placedAt": 1879
     },
     {
      "place": "Nashville, Tennessee",
-     "what": "Vanderbilt University"
+     "what": "Vanderbilt University",
+     "placedAt": 1882
     },
     {
      "year": "1884",
@@ -1150,7 +1178,8 @@
     {
      "year": "1922",
      "place": "Ripley, Tennessee",
-     "what": "Buried in Ripley Cemetery"
+     "what": "Buried in Ripley Cemetery",
+     "visit": true
     }
    ],
    "sources": [
@@ -1216,7 +1245,8 @@
     {
      "year": "1925",
      "place": "Ripley, Tennessee",
-     "what": "Buried"
+     "what": "Buried",
+     "visit": true
     }
    ],
    "sources": [
@@ -1805,7 +1835,8 @@
     },
     {
      "place": "Hackensack, New Jersey",
-     "what": "The Newman School"
+     "what": "The Newman School",
+     "placedAt": 1905
     },
     {
      "year": "1909–1916",
@@ -1829,7 +1860,8 @@
     },
     {
      "place": "Southampton, New York",
-     "what": "Summers"
+     "what": "Summers",
+     "visit": true
     },
     {
      "year": "1963",
@@ -1900,7 +1932,8 @@
     },
     {
      "place": "Southampton, New York",
-     "what": "Summers"
+     "what": "Summers",
+     "visit": true
     },
     {
      "year": "1972",
@@ -2072,7 +2105,8 @@
     {
      "year": "1928",
      "place": "Havana, Cuba",
-     "what": "United States delegate at the Pan-American Conference"
+     "what": "United States delegate at the Pan-American Conference",
+     "visit": true
     },
     {
      "year": "1937",
@@ -2193,12 +2227,14 @@
     {
      "year": "1951",
      "place": "East Alton, Illinois",
-     "what": "Married Alyce, 21 July"
+     "what": "Married Alyce, 21 July",
+     "visit": true
     },
     {
      "year": "by 1963",
      "place": "Medinah, Illinois",
-     "what": "Lived in Medinah; raised five children"
+     "what": "Lived in Medinah; raised five children",
+     "placedAt": 1953
     }
    ],
    "sources": [
@@ -2276,7 +2312,8 @@
     },
     {
      "place": "Medinah, Illinois",
-     "what": "Raised five children; worked as a bookkeeper"
+     "what": "Raised five children; worked as a bookkeeper",
+     "placedAt": 1953
     }
    ],
    "link": "record",
@@ -2447,12 +2484,14 @@
     {
      "year": "1938",
      "place": "Washington, District of Columbia",
-     "what": "Graduated from Georgetown"
+     "what": "Graduated from Georgetown",
+     "placedAt": 1934
     },
     {
      "year": "1947",
      "place": "Boston, Massachusetts",
-     "what": "Harvard Business School"
+     "what": "Harvard Business School",
+     "placedAt": 1946
     },
     {
      "year": "1950",
@@ -2483,7 +2522,8 @@
     },
     {
      "place": "Menlo Park, California",
-     "what": "Later home"
+     "what": "Later home",
+     "placedAt": 1980
     },
     {
      "year": "1993",
@@ -2729,7 +2769,8 @@
     },
     {
      "place": "Brighton, New York",
-     "what": "Studied law"
+     "what": "Studied law",
+     "placedAt": 1844
     },
     {
      "year": "1846",
@@ -3014,7 +3055,8 @@
     },
     {
      "place": "Haverhill, Massachusetts",
-     "what": "Went to work in a store as a boy; later a leading merchant"
+     "what": "Went to work in a store as a boy; later a leading merchant",
+     "placedAt": 1720
     },
     {
      "year": "1740",
@@ -3170,7 +3212,8 @@
     {
      "year": "1635",
      "place": "Pemaquid, Maine",
-     "what": "Shipwrecked on arrival"
+     "what": "Shipwrecked on arrival",
+     "visit": true
     },
     {
      "year": "1635",
@@ -3256,12 +3299,14 @@
     {
      "place": "Bristol, England",
      "what": "Sailed on the Angel Gabriel",
-     "year": "1635"
+     "year": "1635",
+     "visit": true
     },
     {
      "place": "Pemaquid, Maine",
      "what": "Shipwrecked",
-     "year": "1635"
+     "year": "1635",
+     "visit": true
     },
     {
      "place": "Ipswich, Massachusetts",
@@ -3311,7 +3356,8 @@
     {
      "place": "Pemaquid, Maine",
      "what": "Shipwrecked on arrival",
-     "year": "1635"
+     "year": "1635",
+     "visit": true
     },
     {
      "place": "Ipswich, Massachusetts",
@@ -3769,7 +3815,8 @@
     {
      "year": "1653",
      "place": "Lancaster, Massachusetts",
-     "what": "Helped to manage the new town; stayed only a short time"
+     "what": "Helped to manage the new town; stayed only a short time",
+     "visit": true
     },
     {
      "year": "1662",
@@ -3927,15 +3974,18 @@
     },
     {
      "place": "Paris, Tennessee",
-     "what": "Conductor on the L&N railroad"
+     "what": "Conductor on the L&N railroad",
+     "placedAt": 1892
     },
     {
      "place": "Paris, Tennessee",
-     "what": "Married May Irion; built a cottage next door to her parents"
+     "what": "Married May Irion; built a cottage next door to her parents",
+     "placedAt": 1896
     },
     {
      "place": "Bowling Green, Kentucky",
-     "what": "Lived in Bowling Green, and in Erwin, Tennessee"
+     "what": "Lived in Bowling Green, and in Erwin, Tennessee",
+     "placedAt": 1903
     },
     {
      "year": "about 1912",
@@ -3983,7 +4033,8 @@
     },
     {
      "place": "Paris, Tennessee",
-     "what": "Married Percy Aden"
+     "what": "Married Percy Aden",
+     "placedAt": 1896
     },
     {
      "year": "1897",
@@ -4055,7 +4106,8 @@
     {
      "year": "1862",
      "place": "Perryville, Kentucky",
-     "what": "Wounded and captured"
+     "what": "Wounded and captured",
+     "visit": true
     },
     {
      "year": "1872",
@@ -4064,7 +4116,8 @@
     },
     {
      "place": "Paris, Tennessee",
-     "what": "Physician; editor of the Paris Post-Intelligencer for fifteen years; postmaster for four"
+     "what": "Physician; editor of the Paris Post-Intelligencer for fifteen years; postmaster for four",
+     "placedAt": 1873
     },
     {
      "year": "1908",
@@ -4128,7 +4181,8 @@
    "journey": [
     {
      "place": "Paris, Tennessee",
-     "what": "Married Dr. John Thomas Irion"
+     "what": "Married Dr. John Thomas Irion",
+     "placedAt": 1865
     },
     {
      "year": "1870",
@@ -4259,7 +4313,8 @@
     },
     {
      "place": "New Hope Creek, Orange County, North Carolina",
-     "what": "Settled on the creek"
+     "what": "Settled on the creek",
+     "placedAt": 1755
     },
     {
      "year": "1785",
@@ -4464,6 +4519,19 @@
    "sex": "m",
    "years": "1847–1925",
    "place": "Born Germany. Died the Bronx, New York.",
+   "journey": [
+    {
+     "year": "1847",
+     "place": "Germany",
+     "what": "Born",
+     "until": 1867
+    },
+    {
+     "year": "1925",
+     "place": "Bronx, New York",
+     "what": "Died"
+    }
+   ],
    "link": "lead",
    "tagline": "Born in Germany · the Bronx"
   },
@@ -4607,17 +4675,20 @@
     },
     {
      "place": "Bulgaria",
-     "what": "College"
+     "what": "College",
+     "placedAt": 2012
     },
     {
      "year": "2010s",
      "place": "Florida",
-     "what": "Moved to the United States"
+     "what": "Moved to the United States",
+     "placedAt": 2016
     },
     {
      "year": "2025",
      "place": "Davie, Florida",
-     "what": "Wedding at the Living Sculpture Sanctuary, 18 May"
+     "what": "Wedding at the Living Sculpture Sanctuary, 18 May",
+     "visit": true
     },
     {
      "year": "2026",
@@ -4679,12 +4750,14 @@
     },
     {
      "place": "Cambridge, Massachusetts",
-     "what": "Harvard, English literature"
+     "what": "Harvard, English literature",
+     "placedAt": 1970
     },
     {
      "year": "1970s",
      "place": "New York, New York",
-     "what": "Investment banker at Salomon Brothers, until the early 1980s"
+     "what": "Investment banker at Salomon Brothers, until the early 1980s",
+     "placedAt": 1975
     },
     {
      "year": "1979",
@@ -4692,7 +4765,8 @@
     },
     {
      "place": "New York, New York",
-     "what": "Home; a writer since the 1980s, and raised four children"
+     "what": "Home; a writer since the 1980s, and raised four children",
+     "placedAt": 1984
     }
    ],
    "relatives": [
@@ -4747,7 +4821,8 @@
     },
     {
      "place": "New York, New York",
-     "what": "Home; raised four children"
+     "what": "Home; raised four children",
+     "placedAt": 1980
     }
    ],
    "sources": [
@@ -4817,15 +4892,18 @@
     {
      "year": "1982",
      "place": "New Haven, Connecticut",
-     "what": "Graduated from Yale; later taught there"
+     "what": "Graduated from Yale; later taught there",
+     "placedAt": 1978
     },
     {
      "place": "New York, New York",
-     "what": "Salomon Brothers"
+     "what": "Salomon Brothers",
+     "placedAt": 1984
     },
     {
      "place": "Hong Kong",
-     "what": "Work"
+     "what": "Work",
+     "placedAt": 1990
     },
     {
      "year": "1994",
@@ -4833,7 +4911,8 @@
     },
     {
      "place": "Bedford, New York",
-     "what": "Raised three children"
+     "what": "Raised three children",
+     "placedAt": 1995
     },
     {
      "year": "2019",
@@ -4841,7 +4920,8 @@
     },
     {
      "place": "Charlottesville, Virginia",
-     "what": "Home"
+     "what": "Home",
+     "placedAt": 2021
     }
    ],
    "photos": [
@@ -4886,7 +4966,8 @@
     },
     {
      "place": "Charlottesville, Virginia",
-     "what": "University of Virginia"
+     "what": "University of Virginia",
+     "placedAt": 1978
     },
     {
      "year": "1994",
@@ -4894,11 +4975,13 @@
     },
     {
      "place": "Bedford, New York",
-     "what": "Raised three children"
+     "what": "Raised three children",
+     "placedAt": 1995
     },
     {
      "place": "Charlottesville, Virginia",
-     "what": "Home"
+     "what": "Home",
+     "placedAt": 2021
     }
    ],
    "photos": [
@@ -5004,11 +5087,13 @@
     {
      "year": "from 2004",
      "place": "New York, New York",
-     "what": "Investment manager at Silvercrest"
+     "what": "Investment manager at Silvercrest",
+     "visit": true
     },
     {
      "place": "Bedford, New York",
-     "what": "Home; raised four children"
+     "what": "Home; raised four children",
+     "placedAt": 1994
     }
    ],
    "partner": "claire-johnston"
@@ -5040,7 +5125,8 @@
     },
     {
      "place": "Bedford, New York",
-     "what": "Home; raised four children"
+     "what": "Home; raised four children",
+     "placedAt": 1994
     }
    ],
    "sources": [
@@ -5110,7 +5196,8 @@
     {
      "year": "to 2009",
      "place": "New York, New York",
-     "what": "BlackRock"
+     "what": "BlackRock",
+     "placedAt": 2004
     },
     {
      "year": "2010–2016",
@@ -5122,7 +5209,8 @@
     },
     {
      "place": "New York, New York",
-     "what": "Home; software engineer"
+     "what": "Home; software engineer",
+     "placedAt": 2010
     }
    ],
    "photos": [
@@ -5166,11 +5254,13 @@
     {
      "year": "to 2017",
      "place": "New York, New York",
-     "what": "Hunter College, social work"
+     "what": "Hunter College, social work",
+     "placedAt": 2015
     },
     {
      "place": "New York, New York",
-     "what": "Home"
+     "what": "Home",
+     "placedAt": 2017
     }
    ],
    "sources": [
@@ -5250,7 +5340,8 @@
     },
     {
      "place": "Montreal, Canada",
-     "what": "McGill University"
+     "what": "McGill University",
+     "placedAt": 2002
     },
     {
      "year": "2008–2013",
@@ -5262,7 +5353,8 @@
     },
     {
      "place": "Southampton, New York",
-     "what": "Home and studio"
+     "what": "Home and studio",
+     "placedAt": 2018
     }
    ],
    "children": [
@@ -5345,7 +5437,9 @@
     {
      "year": "by 2010",
      "place": "New York, New York",
-     "what": "Columbia University"
+     "what": "Columbia University",
+     "placedAt": 2006,
+     "until": 2010
     }
    ],
    "sources": [
@@ -5371,7 +5465,8 @@
     {
      "year": "to 2019",
      "place": "Hartford, Connecticut",
-     "what": "Trinity College"
+     "what": "Trinity College",
+     "placedAt": 2015
     },
     {
      "year": "from 2025",
@@ -5540,7 +5635,8 @@
     {
      "year": "2008–2021",
      "place": "Greenwich, Connecticut",
-     "what": "Brunswick School"
+     "what": "Brunswick School",
+     "visit": true
     },
     {
      "year": "2021–2025",
@@ -5566,7 +5662,9 @@
     {
      "year": "2014",
      "place": "Watertown, Connecticut",
-     "what": "The Taft School"
+     "what": "The Taft School",
+     "placedAt": 2011,
+     "until": 2015
     }
    ],
    "sources": [
@@ -5587,15 +5685,18 @@
     },
     {
      "place": "Sheffield, Massachusetts",
-     "what": "Berkshire School"
+     "what": "Berkshire School",
+     "placedAt": 2012
     },
     {
      "place": "Charlottesville, Virginia",
-     "what": "University of Virginia"
+     "what": "University of Virginia",
+     "placedAt": 2015
     },
     {
      "place": "New York, New York",
-     "what": "Home; financial planner"
+     "what": "Home; financial planner",
+     "placedAt": 2019
     }
    ],
    "sources": [
@@ -5661,7 +5762,8 @@
     },
     {
      "place": "Dallas, Texas",
-     "what": "Southern Methodist University"
+     "what": "Southern Methodist University",
+     "placedAt": 2012
     },
     {
      "year": "2014–2016",
@@ -5676,11 +5778,13 @@
     {
      "year": "2020",
      "place": "Southampton, New York",
-     "what": "Married Ben Rogers, 15 August"
+     "what": "Married Ben Rogers, 15 August",
+     "visit": true
     },
     {
      "place": "New York, New York",
-     "what": "Home; art adviser"
+     "what": "Home; art adviser",
+     "placedAt": 2019
     }
    ]
   },
@@ -5695,11 +5799,14 @@
     },
     {
      "place": "Sheffield, Massachusetts",
-     "what": "Berkshire School"
+     "what": "Berkshire School",
+     "placedAt": 2014
     },
     {
      "place": "Hartford, Connecticut",
-     "what": "Trinity College"
+     "what": "Trinity College",
+     "placedAt": 2017,
+     "until": 2021
     },
     {
      "year": "from 2025",
@@ -5773,7 +5880,8 @@
     },
     {
      "place": "San Francisco, California",
-     "what": "Grew up with his sister, Vickie"
+     "what": "Grew up with his sister, Vickie",
+     "placedAt": 1955
     },
     {
      "year": "1970–1996",
@@ -5795,7 +5903,8 @@
     },
     {
      "place": "Gold Canyon, Arizona",
-     "what": "Home in retirement"
+     "what": "Home in retirement",
+     "placedAt": 2018
     }
    ],
    "photos": [
@@ -5855,7 +5964,8 @@
     },
     {
      "place": "Gold Canyon, Arizona",
-     "what": "Home"
+     "what": "Home",
+     "placedAt": 2018
     }
    ],
    "sources": [
@@ -5910,12 +6020,15 @@
     },
     {
      "place": "Atlanta, Georgia",
-     "what": "Georgia Tech"
+     "what": "Georgia Tech",
+     "placedAt": 1971,
+     "until": 1975
     },
     {
      "year": "by 2018",
      "place": "Clearwater, Florida",
-     "what": "Home; marine construction"
+     "what": "Home; marine construction",
+     "placedAt": 2012
     }
    ],
    "photos": [
@@ -5969,7 +6082,9 @@
     },
     {
      "place": "Columbia, Missouri",
-     "what": "Stephens College"
+     "what": "Stephens College",
+     "placedAt": 1974,
+     "until": 1978
     },
     {
      "what": "Runs a medical billing company, AccumedD"
@@ -5977,7 +6092,8 @@
     {
      "year": "by 2018",
      "place": "Bradenton, Florida",
-     "what": "Home, with her husband, John"
+     "what": "Home, with her husband, John",
+     "placedAt": 2010
     }
    ],
    "photos": [
@@ -6081,7 +6197,8 @@
     },
     {
      "place": "Punta Gorda, Florida",
-     "what": "Home in retirement"
+     "what": "Home in retirement",
+     "placedAt": 2018
     }
    ],
    "photos": [
@@ -6127,11 +6244,13 @@
     },
     {
      "place": "Indianapolis, Indiana",
-     "what": "Ran Premier Power Maintenance with Andrew; raised three children"
+     "what": "Ran Premier Power Maintenance with Andrew; raised three children",
+     "placedAt": 1985
     },
     {
      "place": "Punta Gorda, Florida",
-     "what": "Home in retirement"
+     "what": "Home in retirement",
+     "placedAt": 2018
     }
    ],
    "photos": [
@@ -6194,7 +6313,8 @@
     },
     {
      "place": "Seville, Spain",
-     "what": "Universidad de Sevilla"
+     "what": "Universidad de Sevilla",
+     "placedAt": 2000
     },
     {
      "year": "2007",
@@ -6202,7 +6322,8 @@
     },
     {
      "place": "Littleton, Colorado",
-     "what": "Home; runs a Chick-fil-A restaurant"
+     "what": "Home; runs a Chick-fil-A restaurant",
+     "placedAt": 2010
     }
    ]
   },
@@ -6226,21 +6347,25 @@
     {
      "year": "to 2010",
      "place": "Statesboro, Georgia",
-     "what": "Georgia Southern University"
+     "what": "Georgia Southern University",
+     "placedAt": 2005
     },
     {
      "year": "to 2015",
      "place": "Marietta, Georgia",
-     "what": "Southern Polytechnic State University, master’s degree"
+     "what": "Southern Polytechnic State University, master’s degree",
+     "placedAt": 2013
     },
     {
      "year": "by 2016",
      "place": "Atlanta, Georgia",
-     "what": "Construction project manager"
+     "what": "Construction project manager",
+     "placedAt": 2015
     },
     {
      "place": "Tampa, Florida",
-     "what": "Home; works in construction"
+     "what": "Home; works in construction",
+     "placedAt": 2022
     }
    ],
    "photos": [
@@ -6298,7 +6423,8 @@
     },
     {
      "place": "Milwaukee, Wisconsin",
-     "what": "University of Wisconsin–Milwaukee, nursing"
+     "what": "University of Wisconsin–Milwaukee, nursing",
+     "placedAt": 2002
     },
     {
      "year": "2008",
@@ -6306,7 +6432,8 @@
     },
     {
      "place": "Lake Villa, Illinois",
-     "what": "Home"
+     "what": "Home",
+     "placedAt": 2010
     }
    ],
    "sources": [
@@ -6351,7 +6478,9 @@
     },
     {
      "place": "Chicago, Illinois",
-     "what": "Loyola University Chicago"
+     "what": "Loyola University Chicago",
+     "placedAt": 2004,
+     "until": 2008
     }
    ],
    "sources": [
@@ -6397,7 +6526,8 @@
     },
     {
      "place": "Indianapolis, Indiana",
-     "what": "Home; vice president of operations at Premier Power Maintenance"
+     "what": "Home; vice president of operations at Premier Power Maintenance",
+     "placedAt": 2008
     },
     {
      "year": "2026",
@@ -6451,11 +6581,13 @@
     },
     {
      "place": "West Lafayette, Indiana",
-     "what": "Purdue University"
+     "what": "Purdue University",
+     "placedAt": 2006
     },
     {
      "place": "Indianapolis, Indiana",
-     "what": "Home; president of Premier Power Maintenance"
+     "what": "Home; president of Premier Power Maintenance",
+     "placedAt": 2010
     }
    ],
    "sources": [
@@ -6493,7 +6625,8 @@
     },
     {
      "place": "Indianapolis, Indiana",
-     "what": "Vice president of finance at Premier Power Maintenance"
+     "what": "Vice president of finance at Premier Power Maintenance",
+     "placedAt": 2012
     }
    ],
    "sources": [
@@ -6773,6 +6906,28 @@
    ]
   }
  ],
+ "counties": {
+  "Palm Beach County": ["Delray Beach, Florida", "Palm Beach, Florida", "West Palm Beach, Florida"],
+  "Tampa Bay": ["Tampa, Florida", "Clearwater, Florida", "Bradenton, Florida"],
+  "Ireland": ["Ireland", "Southern Ireland", "Limerick, Ireland"],
+  "New York City": ["New York, New York", "New York City, New York", "Manhattan, New York", "Near 59th Street and Second Avenue, Manhattan", "Staten Island, New York", "Bronx, New York", "The Bronx, New York"],
+  "Monroe County": ["Rochester, New York", "Perinton, New York", "Pittsford, New York", "Brighton, New York"],
+  "Boston": ["Boston, Massachusetts", "North End, Boston, Massachusetts", "Dorchester, Massachusetts", "North Burying Place, Upham’s Corner, Dorchester, Massachusetts"],
+  "Essex County": ["Chebacco (now Essex), Massachusetts", "Chebacco, Massachusetts", "Ipswich (Chebacco), Massachusetts", "Ipswich, Massachusetts", "Haverhill, Massachusetts", "Boxford, Massachusetts"],
+  "Middlesex County": ["Cambridge, Massachusetts", "Charlestown, Massachusetts", "Concord, Massachusetts", "Groton, Massachusetts"],
+  "Sullivan County": ["Claremont, New Hampshire", "West Claremont, New Hampshire", "Croydon, New Hampshire", "Newport, New Hampshire"],
+  "Cook County": ["Chicago, Illinois", "Evanston, Illinois"],
+  "Lake County": ["Grayslake, Illinois", "Lake Villa, Illinois"],
+  "Fulton County": ["Atlanta, Georgia", "Roswell, Georgia", "Alpharetta, Georgia"],
+  "Henry County": ["Paris, Tennessee", "Henry County, Tennessee", "Manley Chapel (Old Campground) Cemetery, Henry County, Tennessee"],
+  "Carroll County": ["Huntingdon, Tennessee", "McKenzie, Tennessee"],
+  "Lauderdale County": ["Lauderdale County, Tennessee", "Ripley, Tennessee"],
+  "Davidson County": ["Nashville, Tennessee", "Donelson, Tennessee"],
+  "Maury County": ["Maury County, Tennessee", "Culleoka, Tennessee"],
+  "Orange County": ["Orange County, North Carolina", "Orange (now Alamance) County, North Carolina", "Haw Creek, Orange County, North Carolina", "Hawfields, North Carolina", "Hawfields, Orange County, North Carolina", "Hawfields Presbyterian Church, near Mebane, North Carolina", "New Hope, North Carolina", "New Hope Creek, Orange County, North Carolina"],
+  "Saline County": ["Saline County, Arkansas", "Bryant Township, Saline County, Arkansas"],
+  "Wiltshire": ["Westbury, England", "Westbury Leigh, England"]
+ },
  "places": {
   "Alabama": [32.8, -86.8],
   "Alpharetta, Georgia": [34.08, -84.29],

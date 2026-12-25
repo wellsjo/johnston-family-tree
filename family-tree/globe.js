@@ -60,7 +60,7 @@ export class Globe {
     const wide = Math.log(Math.max(this.home, Math.min(this.w, this.h) * .5 / Math.max(.004, Math.sin(Math.min(gap, 1.5))))), dip = Math.max(0, (r0 + r1) / 2 - wide);
     if (ms <= 0 || matchMedia('(prefers-reduced-motion:reduce)').matches) { this.cam = { ...to }; tick?.(1); this.ask(); done?.(); return; }
     const t0 = performance.now(), step = now => {
-      const t = Math.min(1, (now - t0) / ms), e = t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2; this.cam = { at: geo(slerp(a, b, e)), R: Math.exp(r0 + (r1 - r0) * e - dip * 4 * e * (1 - e)) };
+      const t = Math.max(0, Math.min(1, (now - t0) / ms)), e = t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2; this.cam = { at: geo(slerp(a, b, e)), R: Math.exp(r0 + (r1 - r0) * e - dip * 4 * e * (1 - e)) };
       tick?.(e); this.draw(); if (t < 1) this.anim = requestAnimationFrame(step); else { this.anim = null; done?.(); }
     }; this.anim = requestAnimationFrame(step);
   }
@@ -139,13 +139,13 @@ export class Globe {
     list.forEach(s => this.taken.push([s.x - 7, s.y - 7, 14, 14, s])); if (this.tags) for (const s of list) if (s.on || s.been) this.tag(s, s.name, s.on);
   }
   tag(s, text, on, force = on) {
-    const x = this.x; x.font = on ? '600 17px Newsreader,serif' : '500 12.5px "Public Sans",sans-serif'; const tw = Math.ceil(x.measureText(text).width) + (on ? 22 : 14), th = on ? 32 : 22, g = on ? 14 : 10;
-    for (const [px, py] of [[s.x + g, s.y - th / 2], [s.x - g - tw, s.y - th / 2], [s.x - tw / 2, s.y - g - th], [s.x - tw / 2, s.y + g], [s.x + g, s.y - th - 4], [s.x + g, s.y + 4], [s.x - g - tw, s.y - th - 4], [s.x - g - tw, s.y + 4]]) {
-      if (px < this.pad.l + 4 || py < this.pad.t * .5 + 4 || px + tw > this.w - this.pad.r - 4 || py + th > this.h - this.pad.b - 4) continue;
+    const x = this.x; x.font = on ? '600 17px Newsreader,serif' : '500 12.5px "Public Sans",sans-serif'; const tw = Math.ceil(x.measureText(text).width) + (on ? 22 : 14), th = on ? 32 : 22, g = Math.max(on ? 14 : 10, (s.e || 0) + 3), inside = Math.max(this.pad.l + 5, Math.min(this.w - this.pad.r - tw - 5, s.x - tw / 2));
+    for (const [px, py] of [[s.x + g, s.y - th / 2], [s.x - g - tw, s.y - th / 2], [s.x - tw / 2, s.y - g - th], [s.x - tw / 2, s.y + g], [s.x + g, s.y - th - 4], [s.x + g, s.y + 4], [s.x - g - tw, s.y - th - 4], [s.x - g - tw, s.y + 4], [inside, s.y - g - th], [inside, s.y + g]]) {
+      if (px < this.pad.l + 4 || py < (this.pad.clear || this.pad.t * .5) + 4 || px + tw > this.w - this.pad.r - 4 || py + th > this.h - this.pad.b - 4) continue;
       if (this.taken.some(([a, b, c, d, o]) => o !== s && px < a + c + 2 && px + tw + 2 > a && py < b + d + 2 && py + th + 2 > b)) continue;
-      return this.chip(px, py, tw, th, text, on, s);
+      this.chip(px, py, tw, th, text, on, s); return true;
     }
-    if (force) this.chip(Math.max(4, Math.min(this.w - tw - 4, s.x - tw / 2)), s.y - g - th, tw, th, text, on, s);
+    if (!force) return false; this.chip(Math.max(4, Math.min(this.w - tw - 4, s.x - tw / 2)), Math.max(this.pad.clear || 0, s.y - g - th), tw, th, text, on, s); return true;
   }
   chip(px, py, tw, th, text, on, s) { const x = this.x; this.taken.push([px, py, tw, th, s]); x.beginPath(); x.roundRect(px, py, tw, th, on ? 9 : 6); x.fillStyle = on ? T.path : T.tag; x.fill(); x.fillStyle = on ? '#1c2018' : T.tagInk; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, px + tw / 2, py + th / 2 + 1); x.textBaseline = 'alphabetic'; }
 }
